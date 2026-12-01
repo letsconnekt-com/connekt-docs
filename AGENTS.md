@@ -53,7 +53,7 @@ Match the labels in the Connekt app exactly:
 - Plans: document **Pro, Team and Business** only. Never mention Enterprise.
 - Don't state prices. Explain the per-seat model and link to https://www.letsconnekt.com/pricing
 - Free trial: 14 days, one seat (the person who signed up). Inviting teammates requires subscribing with a seat per person.
-- Mobile: iOS is live on the App Store; Android is coming soon.
+- Mobile: live on the App Store (iOS) and Google Play (Android, 7.0 or later).
 - Removed features, don't document: the Business Development pipeline, LinkedIn message sync, Talent Pools.
 - Email integration: synced emails stay in Connekt after an account is disconnected. Gmail and Outlook can both connect and send.
 - Outreach (email sequences) requires the Team plan.

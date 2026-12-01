@@ -1,8 +1,8 @@
 {
   "ja": {
     "billing/plans-compared.mdx": {
-      "source": "2e75938aadae13b0",
-      "output": "b556cae895f7e3b3"
+      "source": "cfa57e956fe87c2c",
+      "output": "ebe15ae6fb3ddc97"
     },
     "account/profile-and-email-signature.mdx": {
       "source": "a8eef1ad4d0ed07c",
@@ -145,16 +145,16 @@
       "output": "6cdd26ab2c977d4a"
     },
     "getting-started/what-is-connekt.mdx": {
-      "source": "937c2660f0abf96e",
-      "output": "60277f50f1bfa880"
+      "source": "d51a35b75b6ad71e",
+      "output": "10272fbb81262ec4"
     },
     "getting-started/workspace-setup.mdx": {
       "source": "290651f7555b045b",
       "output": "0a455e0e0f574d30"
     },
     "index.mdx": {
-      "source": "e1940700709f21c6",
-      "output": "c350b1250fe81d27"
+      "source": "cf6a8bfb38b1406a",
+      "output": "60ca5306ee4cf40d"
     },
     "integrations/connecting-email.mdx": {
       "source": "f2c259e4f5e873cb",
@@ -233,8 +233,8 @@
       "output": "925ec5a49675a502"
     },
     "mobile/using-the-mobile-app.mdx": {
-      "source": "da05dcd6e1f1ab25",
-      "output": "c3df00aac01e9752"
+      "source": "76212111a4218783",
+      "output": "3bf05c14ea99651f"
     },
     "outreach/using-the-inbox.mdx": {
       "source": "e5b2b47ece1f5da3",
