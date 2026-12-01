@@ -97,7 +97,7 @@ Use this page to fix the most common problems with Connekt Notetaker and the **M
 
 <AccordionGroup>
   <Accordion title="The notetaker didn't join a calendar meeting">
-    Check your rule and skip options in **Settings → Calendar & scheduling → Notetaker**. Auto-join is **Off** by default, and **Meetings I've declined** are skipped. You can switch the notetaker on for a single meeting from the **Coming up from your calendar** strip on the **Meetings** page. The meeting also needs a Google Meet or Teams link. See [Notetaker auto-join](/meetings/notetaker-auto-join).
+    Check your rule and skip options in **Settings → Calendar & scheduling → Notetaker**. Auto-join is **Off** by default, and **Meetings I've declined** are skipped. You can switch the notetaker on for a single meeting from the **Coming up from your calendar** strip on the **Meetings** page. The meeting also needs a Google Meet or Teams link. Joining from your calendar needs the **Team** plan or higher, and the notetaker skips calendar meetings when your workspace is out of notetaker hours. See [Notetaker auto-join](/meetings/notetaker-auto-join).
   </Accordion>
   <Accordion title="“All notetaker slots were busy when this meeting started, so the notetaker couldn't join.”">
     Every notetaker was in use when your call started. Connekt keeps trying for 5 minutes after the start, then marks the meeting **Recording failed** with this message. For an important call, record it with the Chrome extension in Stealth mode as a backup.
@@ -126,7 +126,10 @@ Use this page to fix the most common problems with Connekt Notetaker and the **M
     Meetings are private to the organizer by default. Ask them to click **Share** on the meeting and add you on the **Team access** tab.
   </Accordion>
   <Accordion title="“Out of notetaker hours”">
-    This appears on **Settings → Billing → Usage** when your workspace has used its monthly notetaker hours and has no purchased hours left. Connekt doesn't block recordings when this happens. Click **Buy more hours** to top up. See [Usage and add-ons](/billing/usage-and-add-ons).
+    This appears on **Settings → Billing → Usage** when your workspace has used its monthly notetaker hours and has no purchased hours left. Until the allowance resets or an Administrator tops up, nobody can start a recording in the Chrome extension, send the notetaker to a meeting or upload a recording, and the notetaker skips calendar meetings. Recordings already in progress carry on. Click **Buy more hours** to top up. See [Usage and add-ons](/billing/usage-and-add-ons).
+  </Accordion>
+  <Accordion title="“Your workspace has used all of its notetaker hours for this period.”">
+    The full message is "Your workspace has used all of its notetaker hours for this period. Buy more hours in Settings > Billing > Usage." It appears when you start a recording, send the notetaker or upload a recording after your workspace has run out of hours, or after you've reached your per-user monthly cap. Ask an Administrator to buy more hours in **Settings → Billing → Usage**. When you upload, the message has a **Buy hours** button that opens that page. See [Usage and add-ons](/billing/usage-and-add-ons#when-you-run-out-of-hours).
   </Accordion>
 </AccordionGroup>
 
