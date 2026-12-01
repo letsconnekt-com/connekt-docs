@@ -1,10 +1,10 @@
 ---
 title: "Connect Connekt to Zapier and Make"
 sidebarTitle: "Zapier and Make"
-description: "Use your workspace's Zapier API Token to connect Connekt to Zapier or Make, trigger automations from Connekt events and create records."
+description: "Use your workspace's API token to connect Connekt to Zapier or Make, trigger automations from Connekt events and create records."
 ---
 
-Connect Connekt to Zapier or Make to automate work between Connekt and your other tools. Events in Connekt, such as a new candidate or a signed document, can start an automation. Automations can also create candidates, contacts, companies and jobs in Connekt. Both services connect with your workspace's **Zapier API Token**.
+Connect Connekt to Zapier or Make to automate work between Connekt and your other tools. Events in Connekt, such as a new candidate or a signed document, can start an automation. Automations can also create candidates, contacts, companies and jobs in Connekt. Both services connect with your workspace's **API token**.
 
 <Info>
   Zapier and Make need the **Team plan or higher**. See [Plans compared](/billing/plans-compared).
@@ -39,7 +39,7 @@ Super Administrators and Administrators can turn on, copy and reset the token in
     In Zapier, create a Zap. In Make, create a scenario. Add Connekt as the app for your trigger or action step.
   </Step>
   <Step title="Connect your Connekt account">
-    When asked to connect Connekt, paste your Zapier API Token. Use the same token for both Zapier and Make.
+    When asked to connect Connekt, paste your API token. Use the same token for both Zapier and Make.
   </Step>
   <Step title="Choose a trigger or action">
     Pick one of the Connekt triggers or actions listed below, then finish setting up the step.
@@ -104,8 +104,11 @@ To pause all automations, turn off **Enable API Token**. Connected apps can't re
 ## Troubleshooting
 
 <AccordionGroup>
-  <Accordion title="I can't see API Key in Settings">
-    Only Super Administrators and Administrators see **Settings → API**, and only on the Team plan or higher. Ask an administrator, or see [Plans compared](/billing/plans-compared).
+  <Accordion title="I can't see API in Settings">
+    Only Super Administrators and Administrators see **Settings → API**. Ask an administrator.
+  </Accordion>
+  <Accordion title="The API page shows a lock">
+    On the Pro plan, **Settings → API** shows **API is available on the Team plan and above**. Click **View plans** to upgrade, or see [Plans compared](/billing/plans-compared).
   </Accordion>
   <Accordion title="Zapier or Make says &quot;API access requires the Team plan or higher&quot;">
     Your workspace is on a plan without API access. Upgrade to Team or Business in **Settings → Billing → Plan**.

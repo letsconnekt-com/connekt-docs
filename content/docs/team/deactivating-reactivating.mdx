@@ -7,7 +7,7 @@ description: "Deactivate a user to block their login while keeping their data, f
 When someone leaves or takes an extended break, deactivate their account. They can't log in, but everything they created stays in Connekt. You can reactivate them at any time if you have a free seat.
 
 <Info>
-  Super Administrators, Administrators and Operations users can deactivate and reactivate users.
+  Super Administrators, Administrators and Operations users can deactivate and reactivate users at or below their own rank. Nobody can deactivate a Super Administrator. See [User roles](/team/user-roles#role-rank).
 </Info>
 
 ## Deactivate a user
@@ -17,7 +17,7 @@ When someone leaves or takes an extended break, deactivate their account. They c
     Go to **Settings → Users**.
   </Step>
   <Step title="Find the person">
-    Search by name or email, or filter by role.
+    Search by name or email, or filter by role with **All Roles**.
   </Step>
   <Step title="Deactivate them">
     Click **⋯** next to them and choose **Deactivate User**. Click **Deactivate User** again to confirm.
@@ -41,6 +41,15 @@ To pay for fewer seats, lower your seat count in **Settings → Billing → Plan
 <Warning>
   If you lower your seat count below your number of active users, deactivate people yourself before the change takes effect. Otherwise, Connekt deactivates the least recently active non-admin users when the new seat count starts.
 </Warning>
+
+## Filter the user list
+
+The status filter in **Settings → Users** shows **Active Only** by default. You can switch it to:
+
+- **All Users**
+- **Active Only**
+- **Inactive Only**: deactivated users.
+- **Resigned Only**
 
 ## Reactivate a user
 

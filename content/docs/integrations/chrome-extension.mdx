@@ -17,7 +17,7 @@ The Connekt Extension adds a Connekt side panel to Chrome. While you browse Link
     In Connekt, go to **Settings → Apps & Guides**.
   </Step>
   <Step title="Add it to Chrome">
-    Under **Connekt Chrome extension**, click **Add to Chrome**. The Chrome Web Store opens. Click **Add to Chrome** there and confirm.
+    Under **Browser extensions**, find **Connekt for Chrome** and click **Add to Chrome**. The Chrome Web Store opens. Click **Add to Chrome** there and confirm.
   </Step>
   <Step title="Pin the extension">
     Pin the Connekt icon to your Chrome toolbar so it's easy to open.
@@ -26,11 +26,21 @@ The Connekt Extension adds a Connekt side panel to Chrome. While you browse Link
 
 ## Sign in and give consent
 
-The extension doesn't have its own login. It follows your Connekt web session.
+The extension has its own session, which you connect to your Connekt account once.
 
-- If you're signed in to Connekt in Chrome, the extension signs you in automatically.
-- If you're not, the panel shows **Sign in on Connekt**. Click it, sign in on the Connekt website, and the panel picks up your session.
-- When you sign out of the Connekt website, the extension signs out too. The extension has no separate sign-out button.
+<Steps>
+  <Step title="Open the panel">
+    Open the extension's side panel. The first time, it asks you to connect the extension to your Connekt account.
+  </Step>
+  <Step title="Click Connect to Connekt">
+    If you're already signed in to Connekt in Chrome, the extension connects straight away.
+  </Step>
+  <Step title="Sign in if asked">
+    If you're not signed in, Connekt opens in a new tab. Sign in there and come back. The panel moves on by itself.
+  </Step>
+</Steps>
+
+When you sign out of the Connekt website, the extension signs out too. The next time you sign in to Connekt, the extension reconnects. The extension has no separate sign-out button.
 
 The first time you use the extension, you see a **Before you continue** screen. It explains that the extension reads the LinkedIn page you're viewing to create or update records in Connekt. When a page doesn't load everything it needs, Connekt may fill in the record from a third-party data provider. This only happens on pages you visit while the extension is open. Click **Agree and Continue** to start using the extension.
 
@@ -166,24 +176,22 @@ Lock the panel to keep the current profile open while you browse other pages. Cl
 
 The extension uses these Chrome permissions:
 
-- Access to your Connekt sign-in cookie, so the extension can follow your Connekt web session.
-- Access to website data, so the extension can read the LinkedIn profile or company page you're viewing. It runs on every page so the panel knows whether you're on LinkedIn. Off LinkedIn, it only offers search.
-- The Chrome side panel, so Connekt can open next to the page.
-- Local storage, so the extension can remember your consent, theme and the last page it read.
+- **Read and change site data**, so the extension can read the LinkedIn profile or company page you're viewing and connect to Connekt. It runs on every page so the panel knows whether you're on LinkedIn. Off LinkedIn, it only offers search.
+- **Active tab, scripting and navigation**, so the extension can read the page in your current tab and notice when you move to a new LinkedIn page.
+- **Side panel**, so Connekt can open next to the page.
+- **Storage**, so the extension can remember your session, consent, theme and the last page it read.
+- **Alarms**, so the extension can keep your session up to date in the background.
 
-The extension saves records using your own Connekt account, so your role's permissions still apply. Admins can choose which custom fields appear in the extension in **Settings → Fields** with **Show in extension** or **Hide from extension**. See [Custom fields](/advanced/custom-fields).
+The extension saves records using your own Connekt account, so your role's permissions still apply. Admins can choose which fields appear in the extension in **Settings → Fields** with **Show in browser extension** or **Hide from browser extension**. See [Custom fields](/advanced/custom-fields).
 
 ## Troubleshooting
 
 <AccordionGroup>
-  <Accordion title="The panel says &quot;Sign in on Connekt&quot;">
-    You're not signed in to Connekt in this Chrome profile. Click **Sign in on Connekt** and sign in on the website.
-  </Accordion>
-  <Accordion title="&quot;Connekt session needs refreshing&quot;">
-    Your web session has expired. Open Connekt in a Chrome tab to reconnect, then try again.
+  <Accordion title="&quot;Please connect Connekt&quot;">
+    The extension isn't connected to your Connekt account. Open the panel and click **Connect to Connekt**. If Connekt opens in a new tab, sign in there and come back.
   </Accordion>
   <Accordion title="&quot;Extension was reloaded. Please refresh the page and try again.&quot;">
-    Chrome updated or restarted the extension. Refresh the LinkedIn page.
+    Chrome updated or restarted the extension. Refresh the LinkedIn page. You may also see "Extension context invalidated", which means the same thing.
   </Accordion>
   <Accordion title="&quot;Could not check for duplicates. Please verify manually.&quot;">
     The duplicate check couldn't finish. Search for the person in the **Search in Connekt...** bar before you save. If you see "Duplicate check timed out", refresh the page and try again.

@@ -1,0 +1,170 @@
+---
+title: "Invoice a placement"
+sidebarTitle: "Invoices"
+description: "Generate an invoice from a placement, review the draft, issue it with the next number, email it to the client, and track sent, paid and overdue invoices."
+---
+
+You can invoice a placement fee from inside Connekt. Connekt drafts the invoice from the placement, the company's billing entity and your invoice settings. You review the draft, issue it, then send it and record payment. The placement's invoice number and payment status update as you go.
+
+Before your first invoice, an admin needs to set up your offices and bank accounts. See [Invoice settings](/placements/invoice-settings).
+
+## Who can work with invoices
+
+| Permission | What it allows | Default roles |
+|---|---|---|
+| **View Own Invoices** | See invoices on placements you have access to | Admins, Operations, Managers |
+| **View All Invoices** | See the **Invoices** page and the company **Invoices** tab | Admins, Operations, Managers |
+| **Manage Invoices** | Generate, edit, issue, send, mark as sent or paid, and duplicate invoices | Admins, Operations |
+| **Void Invoices** | Void issued invoices | Admins, Operations |
+| **Manage Invoice Settings** | Change **Settings → Invoicing** | Admins, Operations |
+
+Super Admins have every permission. Invoicing is available on every plan. See [Customising permissions](/team/customising-permissions).
+
+## Generate an invoice
+
+<Steps>
+  <Step title="Open the placement">
+    Click **Deals** in the sidebar, open **My Placements** or **All Placements**, and open the placement.
+  </Step>
+  <Step title="Click Generate invoice">
+    Click **Generate invoice** in the placement header, or on the placement's **Invoices** tab.
+  </Step>
+  <Step title="Check the details">
+    Connekt fills in every field and shows where each value came from. See the table below.
+  </Step>
+  <Step title="Create the draft">
+    Click **Create draft**. The draft opens in the editor. If anything needs fixing first, it's listed under **Fix these before creating the draft**.
+  </Step>
+</Steps>
+
+| Field | Where Connekt gets it |
+|---|---|
+| **Issuing office** | The main recruiter's office, or your default office for invoices |
+| **Bill to** | The billing entity on the placement, or the company's billing entity for the placement's billing country, or the company's default entity |
+| **Currency** | The placement's billing currency |
+| **Bank account** | The issuing office's account for that currency |
+| **Invoice date** | The placement's start date, or today |
+| **Due date** | The payment terms of the billing entity or company, or your default terms |
+| **Invoice language** | The billing entity's invoice language |
+
+The fee line uses the placement's fee and your invoice wording. Each placement can have one open draft at a time. If a draft already exists, **Review invoice** opens it.
+
+<Tip>
+  Your admin can have Connekt create the draft automatically on the placement's start date. See [Invoice settings](/placements/invoice-settings#numbering-and-automation).
+</Tip>
+
+## Edit the draft
+
+The draft editor shows a **Live preview** of the PDF next to these sections. Your changes save automatically.
+
+| Section | What you can change |
+|---|---|
+| **Issuer and bank** | The issuing office and bank account. Changing the office picks its bank account and default tax again. |
+| **Bill to** | The billing entity and invoice language. |
+| **Invoice details** | **Currency**, **Issue date**, **Due date** and an optional **PO number**. The invoice number is assigned when you issue. |
+| **Line items** | Add, edit or remove lines with **Add line item**. You can add a negative line, for example for a retainer that's already paid. |
+| **Tax and totals** | The **Tax label** and **Rate %**. Click **Suggest rate** for an AI suggestion. |
+| **Exchange rate** | Turn on **Show equivalent amount** to also print the total in a second currency. |
+| **Payment note** | The note printed on the invoice. |
+
+The **Review** checklist flags anything to check before you issue, such as a missing address or a bank account that doesn't accept the invoice currency.
+
+From the top bar, you can **Download draft** or **Delete draft**. Deleting a draft leaves no gap in your numbering, because no number has been taken yet.
+
+## Issue the invoice
+
+<Steps>
+  <Step title="Click Confirm and issue">
+    In the draft editor, click **Confirm and issue**.
+  </Step>
+  <Step title="Check the number">
+    Leave **Number** blank to use the next number in the office's sequence. You can type a different number if it isn't already used in that office.
+  </Step>
+  <Step title="Issue it">
+    Click **Issue invoice**.
+  </Step>
+</Steps>
+
+Issuing locks the invoice and assigns its number. Connekt also saves the PDF to the placement's attachments and sets the placement's **Invoice Number** and **Invoice Date**. Nothing is emailed yet.
+
+<Note>
+  You can't issue an invoice until the issuing office has a legal name and address, the invoice has at least one line, and a bank account is selected. Issued invoices can't be edited, only voided.
+</Note>
+
+## Send the invoice
+
+<Tabs>
+  <Tab title="Email it from Connekt">
+    1. Open the issued invoice and click **Draft email**.
+    2. Connekt picks the recipients from the billing entity's **Send invoices to** and **CC** addresses. If there are none, AI reads the company's **Invoice Instructions**.
+    3. The email composer opens with the subject, message and invoice PDF filled in. Check it, then click **Send**.
+
+    Nothing is sent until you click **Send**. Once it's sent, the invoice is marked **Sent**. Connekt can also offer to save the recipients as the billing entity's defaults. You need a connected email account. See [Connecting your email](/integrations/connecting-email).
+  </Tab>
+  <Tab title="Sent another way">
+    If you sent the invoice outside Connekt, open it and click **Mark as sent**. Choose the **Sent on** date and how it was **Sent by**: **External email**, **Client portal**, **Post** or **Other**. Add a **Detail** and **Sent to** if you like, then confirm.
+  </Tab>
+</Tabs>
+
+Either way, the placement's payment status changes to **Invoice sent**.
+
+## Record payment
+
+Click **Mark paid** on the invoice or in an invoice list. You can also click **Mark as paid** in the placement header. Pick the **Paid on** date, which can't be in the future. The invoice becomes **Paid**, and the placement's payment status changes to **Payment received** with that date.
+
+If you change the placement's payment status to **Invoice sent** or **Payment received** yourself, its latest invoice is marked **Sent** or **Paid** to match. See [Placement and payment statuses](/placements/placement-statuses).
+
+## Void or duplicate an invoice
+
+Open an issued invoice and click **⋯**. You can also click **Download PDF** to download the issued invoice.
+
+- **Void invoice:** for **Issued** or **Sent** invoices. Enter a **Reason**. The invoice stays on record as void, and its number isn't reused. Tick **Create a new draft from this invoice** to start a replacement straight away. You need the **Void Invoices** permission. Paid invoices can't be voided.
+- **Duplicate as new draft:** copies the office, billing entity, bank account, currency, language, lines, tax and notes into a new draft dated today.
+
+When you void an invoice, the placement's invoice number goes back to its latest remaining issued invoice, or is cleared.
+
+## Invoice statuses
+
+| Status | What it means |
+|---|---|
+| **Draft** | Not issued yet. You can still edit or delete it. |
+| **Issued** | Locked and numbered, but not sent. |
+| **Sent** | Sent to the client. |
+| **Paid** | The client has paid. |
+| **Void** | Cancelled. It stays on record. |
+
+In the invoice lists, an **Issued** or **Sent** invoice past its due date shows **Overdue**.
+
+## See all your invoices
+
+Click **Invoices** in the sidebar. The page lists issued, sent, paid and void invoices across all placements. To see drafts, filter by **Draft**.
+
+- **Search invoices** finds invoices by number, billing entity or candidate.
+- **Filter** narrows the list by status, issue date, client, recruiter and currency.
+- The office menu shows one office's invoices, or **All offices**.
+- The totals cards show **Invoiced**, **Paid**, **Outstanding** and **Overdue**, per currency, for every invoice that matches your filters.
+
+Click a row to open the placement's **Invoices** tab. Each company also has an **Invoices** tab with the invoices issued from its placements.
+
+### Export invoices
+
+Click **Export** to download the invoices that match your filters:
+
+| Option | What you get |
+|---|---|
+| **Spreadsheet (.csv)** | Invoice details only, fine to share with your accountant. Includes voided invoices. |
+| **Internal finance sheet (.csv)** | Adds year and quarter, start date, base salary and recruiter splits. Keep it internal. |
+| **PDFs (.zip)** | Every issued PDF, named as it was sent. |
+
+You can export up to 20,000 invoices as a spreadsheet, or 500 as PDFs. For more, narrow your filters.
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Invoice settings" icon="file-lines" href="/placements/invoice-settings">
+    Set up offices, bank accounts, numbering and email templates.
+  </Card>
+  <Card title="Placement and payment statuses" icon="sterling-sign" href="/placements/placement-statuses">
+    See how invoices update the placement.
+  </Card>
+</CardGroup>

@@ -3,6 +3,8 @@
   "pages": [
     "creating-a-placement",
     "deal-splits",
-    "placement-statuses"
+    "placement-statuses",
+    "invoices",
+    "invoice-settings"
   ]
 }

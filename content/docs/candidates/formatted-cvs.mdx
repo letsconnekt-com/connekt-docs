@@ -1,0 +1,131 @@
+---
+title: "Create formatted CVs"
+sidebarTitle: "Formatted CVs"
+description: "Turn a candidate's resume into a branded CV with your logo and contact details. Edit it, anonymise it, check review flags, and finalise a version to share with clients."
+---
+
+**Format CV** builds a branded CV from a candidate's resume and profile, ready to send to clients. You choose a template and what to include, edit the result, then finalise it as a PDF. Finalised CVs can be shared in projects and attached to intro emails.
+
+<Note>
+  You need the **Edit Candidate Profiles** permission to create and edit formatted CVs. Anyone who can view the candidate can download finalised versions. Formatted CVs are available on every plan.
+</Note>
+
+## Format a CV
+
+<Steps>
+  <Step title="Open the candidate">
+    Go to **Candidates** and open the profile.
+  </Step>
+  <Step title="Click Format CV">
+    Click **Format CV** in the header. You can also click **Format CV** on the **Formatted CVs** card in the **Attachments** tab.
+  </Step>
+  <Step title="Choose what to start from">
+    Under **Start from**, choose **Latest resume** to combine the most recent resume with the profile, or **Profile only** to use the candidate's fields. If there's no resume on file, you can drop one into the dialog. It's added to the candidate's attachments.
+  </Step>
+  <Step title="Choose the layout and content">
+    Pick a **Template** and the **Recruiter on the CV**. Under **Include**, choose whether to show the notice period, salary expectation, candidate contact details and candidate photo. Under **Header and footer**, choose whether to show your logo and name, recruiter contact and footer text.
+  </Step>
+  <Step title="Anonymise (optional)">
+    Turn on **Anonymise** to hide who the candidate is. See [Anonymised CVs](#anonymised-cvs).
+  </Step>
+  <Step title="Click Generate">
+    Click **Generate**. Building the CV usually takes 10 to 20 seconds. It keeps building if you leave, and the draft waits on the candidate's **Attachments** tab.
+  </Step>
+</Steps>
+
+Connekt copies employers, titles and dates exactly from the resume. It only tidies the wording.
+
+### Templates
+
+| Template | Layout |
+|---|---|
+| **Standard** | Section labels in a left column. Clear and modern. |
+| **Classic** | Centred header and full-width sections. The most traditional. |
+| **Two-column** | Skills and education in a side column. Fits more on a page. |
+
+Your admin chooses the default template in **Settings → Branding**. You can switch templates in the editor at any time.
+
+<Note>
+  If Connekt can't read the resume, for example because it's a scanned image or doesn't look like a resume, you can continue with **Use profile only**.
+</Note>
+
+## Edit the CV
+
+The editor opens with a **Preview** of the CV next to its sections: **Header and recruiter**, **Key facts**, **Profile**, **Experience**, **Education**, **Skills**, **Languages** and **Certifications**. Your changes save automatically.
+
+- Edit any text. Bold is the only formatting the CV prints.
+- Move sections up or down, or hide them. Hidden sections stay in the draft. Empty sections are left out automatically.
+- Reorder bullets and skills, and hide individual roles with **Hidden from CV**.
+- Change the **Template** or turn **Anonymise** on or off.
+- Click **Compare with original** to check the CV against the resume.
+
+You can have one unfinished draft per candidate. If you start again, Connekt asks whether to **Continue draft** or **Start again**.
+
+## Review flags
+
+Connekt checks the CV against the candidate's profile and flags anything that needs a look:
+
+- Dates, titles or employer names that differ between the resume and the profile
+- Roles without dates
+- Gaps of more than 6 months
+
+Each flag appears on the role it affects, for example "Resume says … , profile says …". Click **Use resume** or **Use profile** to pick the right value, or **Dismiss** the flag to keep it as is.
+
+Flags don't stop you finalising. Connekt shows how many still need review, and you can finalise anyway.
+
+## Anonymised CVs
+
+When you turn on **Anonymise**, the candidate's name is replaced with a reference such as "Candidate" and their ID. Their contact details, LinkedIn and photo are removed.
+
+Under **Also hide**, you can also hide:
+
+- **Current employer:** shows a description you write instead, such as "UK payments scale-up (Series C)".
+- **Schools:** hides school names. Qualifications and dates still print.
+
+To make an anonymised version of a finalised CV, open its **⋯** menu and click **Create anonymised copy**.
+
+## Finalise a version
+
+<Steps>
+  <Step title="Click Finalize">
+    In the editor, click **Finalize**.
+  </Step>
+  <Step title="Choose the formats">
+    The PDF is always saved. Tick **Word document (.docx)** to also save an editable copy.
+  </Step>
+  <Step title="Set it as the default (optional)">
+    Tick **Use for client sharing and intro emails** to make this the version clients receive.
+  </Step>
+  <Step title="Save">
+    Confirm to save the version.
+  </Step>
+</Steps>
+
+Finalised versions can't be changed. Editing one starts a new draft, which becomes the next version.
+
+## Manage versions
+
+The **Formatted CVs** card on the candidate's **Attachments** tab lists every version, with **Default** and **Anonymised** badges, who finalised it and when. Each version shows where it's been used, such as **Shared in** a project or **Sent in** an email.
+
+From a version you can download the PDF, or the Word file if you saved one. Open the **⋯** menu to:
+
+- **Set as default**. There's one default for named CVs and one for anonymised CVs.
+- **Create anonymised copy**.
+- **New version from this**, to start a new draft from it.
+- **Delete** the version. CVs that were shared with a client or sent in an email can't be deleted.
+
+## Where formatted CVs are used
+
+- **Projects:** when you share a project with a client, the client sees each candidate's default formatted CV. See [Sharing a project with a client](/projects/sharing-a-project#choose-which-cv-clients-see).
+- **Intro emails:** you can attach a formatted CV to an intro email. See [Chat with AI and intro emails](/candidates/ai-chat-and-intro-email#write-an-intro-email).
+
+## Set up your branding
+
+Admins set the look of formatted CVs in **Settings → Branding**. You need the **System Administration** permission.
+
+| Section | Settings |
+|---|---|
+| **Brand** | The **Accent colour** used on formatted CVs, invoices and the client portal header. Your logo comes from **Settings → Organization**. Click **Edit in Organization** to change it. |
+| **CVs** | The **Default template**. **Recruiter contact**: where it's placed (header, footer, both or not shown), the default recruiter (**Candidate owner** or **Person creating the CV**), and whether to show phone, email and photo. **Footer text**, up to 300 characters. **Defaults for new CVs**: whether to include candidate contact details, salary expectation, candidate photo, and your logo and name. |
+
+A **Sample CV** preview updates as you change the settings. Click **Save changes** to apply them. Recruiters can change most of these options on each CV.

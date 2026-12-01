@@ -11,9 +11,9 @@ Every user in Connekt has one role. The role sets their default permissions: whi
 | Role | Default access |
 |---|---|
 | **Super Administrator** | Every permission. Can't be assigned or changed from Settings, and its permissions can't be edited. |
-| **Administrator** | Full access to records and every setting, including **Settings → Billing → Plan** and billing, **Manage Users**, **Permissions** and **Organization**. The person who creates the workspace is an Administrator. |
-| **Operations** | Company-wide visibility for oversight. Sees all candidates, companies, contacts, jobs and deals, plus company and financial dashboards. Can edit records and use **Manage Users**. Can't create candidates, companies, contacts, jobs or deals, and has no access to Plan, Permissions or other admin settings. |
-| **Manager** | Everything the consultant roles can do, plus the team dashboard and team deals, changing record ownership, editing and deleting others' notes, and **Sign**. Can't open **Manage Users**. |
+| **Administrator** | Full access to records and every setting, including **Settings → Billing**, **Users**, **Roles & Permissions** and **Organization**. The person who creates the workspace is an Administrator. |
+| **Operations** | Company-wide visibility for oversight. Sees all candidates, companies, contacts, jobs and deals, plus company and financial dashboards and **Analytics & Reporting**. Can edit records and use **Settings → Users**. Can't create candidates, companies, contacts, jobs or deals, and has no access to **Billing**, **Roles & Permissions** or other admin settings. |
+| **Manager** | Everything the consultant roles can do, plus the team dashboard and team deals, changing record ownership, editing and deleting others' notes, and **Sign**. Can't open **Settings → Users**. |
 | **Principal Consultant** | Same defaults as Consultant. |
 | **Senior Consultant** | Same defaults as Consultant. |
 | **Consultant** | Sees all candidates, companies, contacts and jobs. Can create and edit them, add notes, and work on their own and assigned deals. Can't delete records or use **Sign**. |
@@ -30,6 +30,14 @@ Every user in Connekt has one role. The role sets their default permissions: whi
 - **Billing**: Super Administrators and Administrators can open **Settings → Billing → Plan** and **Settings → Billing → Usage**. See [Plans compared](/billing/plans-compared).
 - **Users**: Super Administrators, Administrators and Operations can invite people, change roles, and deactivate or reactivate users in **Settings → Users**.
 - **Permissions**: only Super Administrators and Administrators can edit role permissions. See [Customising permissions](/team/customising-permissions).
+
+### Role rank
+
+Roles are ranked, from highest to lowest: Super Administrator, Administrator, Operations, Manager, then the consultant, recruiter and researcher roles, then User. Rank limits what you can do to other people:
+
+- **Inviting and changing roles**: you can only give someone a role at or below your own. For example, an Operations user can invite another Operations user, but not an Administrator.
+- **Managing users**: you can only deactivate, reactivate or change the role of people at or below your rank.
+- **Editing role permissions**: you can only edit roles strictly below your own. An Administrator can edit Operations and below, but not the Administrator role.
 
 ## Researchers and jobs
 
@@ -53,7 +61,7 @@ When you invite someone from **Settings → Users → Invite User**, pick their 
     Search by name or email, or filter by role.
   </Step>
   <Step title="Change their role">
-    Click **⋯** next to them and choose **Change Role**. Pick the **New Role** and click **Update Role**.
+    Click **⋯** next to them and choose **Change Role**. Pick the **New Role** and click **Update Role**. You can only pick a role at or below your own.
   </Step>
 </Steps>
 

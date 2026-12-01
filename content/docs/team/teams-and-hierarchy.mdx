@@ -1,82 +1,137 @@
 ---
-title: "Teams and hierarchy"
-sidebarTitle: "Teams & hierarchy"
-description: "Create teams in Settings → Offices & Teams, choose managers and members, and see how teams decide leave approvals and what managers see."
+title: "Offices and teams"
+sidebarTitle: "Offices & teams"
+description: "Set up offices and teams in Settings → Offices & Teams, choose office leaders, team managers and members, and see what leaders and managers can do."
 ---
 
-Teams group people under one or more managers. Connekt uses teams to decide who approves whose leave and whose figures a manager sees in dashboards and deals. You set them up in **Settings → Offices & Teams**.
+Offices and teams describe how your agency is organised. Offices group people by location and set a local currency. Teams group people under one or more team managers. Connekt uses this structure for leave approvals, dashboards, analytics, deals and goals. You set it up in **Settings → Offices & Teams**.
 
 <Info>
-  Organization needs the **Team** plan or higher. You also need the **System Administration** permission, which Super Administrators and Administrators have by default.
+  You need the **System Administration** permission to open **Settings → Offices & Teams**. Super Administrators and Administrators have it by default. Offices are available on every plan. Teams need the **Team** plan or higher. On the Pro plan, the page shows offices only.
 </Info>
 
-## How teams work
+## How offices and teams fit together
 
-Each person on a team is either a **Manager** or a **Member**.
+The page shows your structure as a tree:
 
-- A team can have several managers.
-- A person can be on more than one team.
-- A team can belong to an office. See [Offices and currency](/advanced/offices-and-currency).
+- **Office**: every office, each with its **Office Leadership**, **Members** and **Teams**.
+- Each team inside an office has its **Team Manager** and **Members**.
+- **Teams without office**: teams that aren't linked to an office.
+- **Not on a team**: active users who aren't on any team.
+
+Each office card shows its location, currency, code, and how many teams, office leaders and people it has. Use **Search people, teams or offices...** to find someone or something quickly.
+
+| Where | Positions |
+|---|---|
+| Office | **Office leader** or **Member** |
+| Team | **Team manager** or **Member** |
+
+- An office or team can have several leaders or managers.
+- A person can belong to more than one office and more than one team.
+- A team can belong to one office, or to none.
 
 <Note>
-  A team **Manager** is different from the **Manager** role. The role sets someone's permissions. The team position sets whose work they oversee. See [User roles](/team/user-roles).
+  A **Team manager** is different from the **Manager** role. The role sets someone's permissions. The team position sets whose work they oversee. See [User roles](/team/user-roles).
 </Note>
 
-The top of the page shows **Active teams**, **Managers**, **On a team** and **Unassigned** counts.
+## Create an office
+
+Each office has a country, an optional city and its own currency. Connekt names the office from its location, such as "London, United Kingdom".
+
+<Steps>
+  <Step title="Start an office">
+    Go to **Settings → Offices & Teams** and click **New office**.
+  </Step>
+  <Step title="Enter the details">
+    Choose the **Country** and **Currency**. Both are required. Add a **City (optional)** if you have more than one office in the same country. You can also add a short **Code (optional)**, such as "NYC".
+  </Step>
+  <Step title="Create it">
+    Click **Create**.
+  </Step>
+</Steps>
 
 ## Create a team
 
 <Steps>
   <Step title="Start a team">
-    Go to **Settings → Offices & Teams** and click **New team**.
+    Click **New team**. You can also open the **⋯** menu on an office and choose **Add team**.
   </Step>
   <Step title="Name it">
     Enter a **Name**, for example "APAC Delivery". Optionally choose an **Office (optional)**.
   </Step>
   <Step title="Create it">
-    Click **Create**. The team appears in the list, ready for people.
+    Click **Create**. You can add a team manager and members straight away.
   </Step>
 </Steps>
 
-## Add managers and members
+## Add people
 
 <Steps>
-  <Step title="Add a person">
-    On the team, click **Add person**.
+  <Step title="Start adding">
+    On an office or team, click **Add leader**, **Add manager** or **Add member** in the matching section. You can also open the office's or team's **⋯** menu and choose **Add person**.
   </Step>
-  <Step title="Choose the person and role">
-    Pick the **Person**, then choose **Manager** or **Member** under **Role**.
+  <Step title="Choose the person and position">
+    Pick the **Person**. If you're an admin, choose their **Role**: office leader or member for an office, team manager or member for a team.
   </Step>
   <Step title="Save">
     Click **Add person**.
   </Step>
 </Steps>
 
-To change someone's position, click **⋯** next to them and choose **Make manager** or **Make member**. To take them off the team, choose **Remove from team**.
+To change someone's position, click **⋯** on their row and choose **Make office leader**, **Make team manager** or **Make member**. To take them off, choose **Remove from office** or **Remove from team**.
 
-Only Super Administrators and Administrators can make someone a manager.
+## Assign people who aren't on a team
+
+The **Not on a team** section lists active users who aren't on any team. Assign them so their work rolls up to a team manager.
+
+- **One person**: click **Assign to team** on their row. Optionally pick an office to narrow the list, choose the team and click **Assign**.
+- **Several people**: click **Bulk assign**. Choose the office and team, select the **People**, then click **Assign**.
+
+People you assign this way join the team as members.
+
+## Edit or delete an office
+
+Open the office's **⋯** menu:
+
+- **Edit office**: change the country, city, code or currency, then click **Save**.
+- **Delete**: confirm to delete the office. Historical data is kept.
 
 <Tip>
-  The **Not on a team** list shows active users who aren't on any team. Add them to a team so their work rolls up to a manager.
+  Before you delete an office, use **Assign office** to move its teams to another office, or choose **No office**.
 </Tip>
 
-## Rename, move or deactivate a team
+## Rename, move or delete a team
 
-Click **⋯** on the team and choose:
+Open the team's **⋯** menu:
 
-- **Rename team**: members keep their positions.
-- **Assign office**: link the team to an office, or choose **No office**.
-- **Deactivate team**: the team moves to **Inactive teams**. It stays on historical deals. Click **Reactivate** to use it again.
+- **Rename team**: members keep their positions. Only the team name changes.
+- **Assign office**: link the team to an office for reporting and goals, or choose **No office**.
+- **Delete team**: deletes the team straight away, without a confirmation step. Historical data is kept.
 
-## How teams affect leave approvals
+There's no deactivate or reactivate option for offices or teams.
 
-Operations and Manager users approve leave for people on teams where they're a manager. Super Administrators and Administrators can approve leave regardless of teams.
+## Who can do what
 
-For example, to let a Manager approve their team's leave, make them a **Manager** of that team. See [Approving leave requests](/time-off/approving-leave).
+By default, only Super Administrators and Administrators can open **Settings → Offices & Teams**, so they manage the whole structure. A few actions are limited to them even if you give another role the **System Administration** permission:
 
-## How teams affect dashboards and deals
+- Creating, editing and deleting offices.
+- Making someone an office leader or team manager.
+- Changing their own offices and teams. Nobody else can change their own membership.
 
-- Users with the **Manager** role see figures for members of the teams they manage in their dashboard and deal views.
-- Administrators and Operations users see everyone. They can narrow their view to an office, a team or a person.
+If another role has **System Administration**, its office leaders can add and remove members of their own office. Team managers can add and remove members of their own team.
 
-See [Understanding dashboard metrics](/dashboard/understanding-metrics).
+## What office leaders and team managers get
+
+| | Office leaders | Team managers |
+|---|---|---|
+| **Dashboards, analytics and deals** | See figures for the offices they lead, the teams inside them and the people in them. | See figures for the teams they manage and the people in them. |
+| **Goals** | Set goals for the offices and teams they lead in **Settings → Goals & Targets → Goals**. | Set goals for the teams they manage. |
+| **Leave approvals** | No. Office leadership doesn't give approval rights. | Approve leave for their team's members, if their role is **Manager** or **Operations**. |
+
+What they see still depends on their role's permissions. For example, someone needs a team dashboard permission to see team figures. Administrators and Operations users see everyone, and can narrow their view to an office, a team or a person.
+
+See [Approving leave requests](/time-off/approving-leave), [Understanding dashboard metrics](/dashboard/understanding-metrics), [Analytics and reporting](/dashboard/analytics-and-reporting) and [Goal progress](/dashboard/goal-progress).
+
+## Offices and currency
+
+Each office has its own local currency. Dashboards can show figures in an office's currency, and placement splits can be credited to an office. See [Reporting currency and exchange rates](/advanced/offices-and-currency).

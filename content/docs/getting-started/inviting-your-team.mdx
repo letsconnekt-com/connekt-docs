@@ -18,12 +18,17 @@ By default, Administrators and Operations users can invite people. You need a fr
     Click **Invite User** to open the invite form.
   </Step>
   <Step title="Enter their details">
-    Fill in the required fields: **Email Address**, **First Name**, **Last Name**, **Temporary Password**, **Role**, **Currency** and **Employment Type**. You can also add a **Mobile Number**, **Job Title**, **Region**, **Office** and **Team**.
+    Fill in the required fields: **Email Address**, **First Name**, **Last Name**, **Temporary Password** (at least 8 characters), **Role**, **Currency** and **Employment Type**.
 
-    **Employment start date** defaults to today. If the person already works for you, change it to their real start date — Connekt uses it to calculate their leave.
+    You can also add a **Mobile Number**, **Job Title**, **Region** and **Timezone**. If you leave **Timezone** empty, it's detected when they sign in.
+
+    **Employment start date** defaults to today. If the person already works for you, change it to their real start date. Connekt uses it to calculate their leave.
+  </Step>
+  <Step title="Add them to offices and teams (optional)">
+    Choose one or more offices under **Office**, then pick their **Office role**: **Manager** (office leader) or **Member**. Choose one or more teams under **Team**, then pick their **Team role**: **Manager** or **Member**. Only Super Administrators and Administrators can make someone an office leader. See [Offices and teams](/team/teams-and-hierarchy).
   </Step>
   <Step title="Send the invite">
-    Click **Send Invite**. The new user receives their invitation email straight away.
+    Click **Send Invite**. The account is created straight away, and the new user receives an email with the login link, their email address and the temporary password.
   </Step>
 </Steps>
 
@@ -33,7 +38,7 @@ By default, Administrators and Operations users can invite people. You need a fr
 
 ## Choose a role
 
-Pick the role that best fits each person's work. You can change it later from **Settings → Users**. These are the default permissions for each role.
+Pick the role that best fits each person's work. You can change it later from **Settings → Users**. You can only give someone a role at or below your own. For example, an Operations user can't invite an Administrator. These are the default permissions for each role.
 
 | Role | Default access |
 |---|---|
@@ -53,7 +58,7 @@ On the Team plan or higher, Administrators can change what each role can do from
 
 ## Seats
 
-Your plan includes a number of purchased seats. Every active user takes one seat. When all your seats are in use, you see a **Seat limit reached** message and can't invite anyone else until you free up or add a seat.
+Your plan includes a number of purchased seats. Every active user takes one seat. When all your seats are in use, clicking **Invite User** shows **No seats available** instead of the form. Click **Add seats in Billing**, or free up a seat first.
 
 - **Add seats.** Administrators can increase the seat count from **Settings → Billing → Plan**. See [Adding or removing seats](/billing/adding-removing-seats).
 - **Deactivate someone who no longer needs access.** Deactivating a user frees their seat for someone new. See [Deactivating and reactivating users](/team/deactivating-reactivating).

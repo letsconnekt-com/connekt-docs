@@ -34,7 +34,7 @@ Go to **Settings → Leave Policies**. There are three tabs:
   <Step title="Set the initial entitlement">
     - **Initial Days Granted**: the days granted each period.
     - **Eligibility Wait Days**: how long new starters wait before they can take leave, for example a 90-day probation.
-    - **Accrual Period Type**: **Anniversary** (granted on each person's hire date anniversary), **Calendar Year** (granted on 1 January) or **Fiscal Year**.
+    - **Accrual Period Type**: **Anniversary** (granted on each person's hire date anniversary) or **Calendar Year** (granted on 1 January, the default).
     - **Pro-Rate First Year**: give mid-year starters a proportional amount. This applies to **Calendar Year** policies.
     - **Bonus Days** and **Bonus Eligibility Days**: extra days after someone reaches a length of service.
   </Step>
@@ -51,15 +51,27 @@ Go to **Settings → Leave Policies**. There are three tabs:
 
 The form also has a **Cash Out & Special Features** section with optional advanced settings.
 
+<Note>
+  **Fiscal Year** is a legacy period type. It only appears when you edit a policy that already uses it, and those policies aren't renewed automatically. Use **Anniversary** or **Calendar Year** for new policies.
+</Note>
+
 <Tip>
   Create one policy per leave type for each region you employ people in. For someone with a special arrangement, create a user-specific override instead of a new region-wide policy.
 </Tip>
+
+## Change someone's region
+
+People get the policies for their **Region**, unless they have a user-specific override. To change someone's region, go to **Settings → Users**, click **⋯** next to them and choose **Edit Profile**.
+
+<Warning>
+  Changing a person's region resets their leave entitlements. Their current balances expire, and new ones are created from the new region's policies. This can't be undone. To skip the new region's wait period, turn on **Bypass leave entitlement wait** when you confirm.
+</Warning>
 
 ## Give people their balances
 
 Connekt sets up leave balances automatically for people you invite. For everyone else, and after you add a policy, use the **Admin** tab.
 
-Leave balances are calculated from each person's **start date**. Anyone without one can't get balances until it's added: the **Admin** tab lists them under **Users Missing a Hire Date**, and you can set it in **Settings → Users → Edit**.
+Leave balances are calculated from each person's **start date**. Anyone without one can't get balances until it's added: the **Admin** tab lists them under **Users Missing a Hire Date**. To add it, go to **Settings → Users**, click **⋯** next to the person, choose **Edit Profile** and set their **Start Date**.
 
 | Button | When to use it |
 |---|---|

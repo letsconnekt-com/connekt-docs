@@ -13,20 +13,16 @@ To open Outreach, click **Outreach** in the sidebar, or press **G** then **O**. 
 Outreach sends email through your own connected account. You need:
 
 - The **Team** plan or higher. See [Plans compared](/billing/plans-compared).
-- A connected Gmail account with sending enabled. See [Connect your email](/integrations/connecting-email).
+- A connected Google or Microsoft email account with sending enabled. See [Connect your email and calendar](/integrations/connecting-email).
 - Candidates in a [project](/projects/creating-a-project), because you enroll candidates from a project.
 
-If your account isn't connected, Outreach shows **Connect email** instead of your sequences. If it's connected but sending isn't enabled, you see **Sending isn't enabled yet**. Reconnect and grant sending access.
-
-<Warning>
-  Outreach currently sends with Gmail only. An Outlook account can sync emails to records, but it can't send sequence emails.
-</Warning>
+If your account isn't connected, Outreach shows **Connect your Google or Microsoft account to use Outreach** instead of your sequences. Click **Connect email**. If your account is connected but sending isn't enabled, you see **Sending isn't enabled yet**. Click **Reconnect** and grant sending access.
 
 ## The Sequences tab
 
-The **Sequences** tab lists the sequences you created. Your teammates can't see or edit your sequences. The cards at the top show **Active sequences**, **Candidates in-flight**, **Total enrolled** and **Avg. reply rate** across your workspace.
+The **Sequences** tab lists the sequences you created. Your teammates can't see or edit your sequences. The cards at the top show **Active sequences**, **Candidates sent**, **Total enrolled** and **Avg. reply rate** across your workspace.
 
-For each sequence, the list shows its status, **Owner**, **Enrolled**, **In-flight** and **Reply rate**. Use **Search sequences...** and the status filter to find a sequence.
+For each sequence, the list shows its status, **Owner**, **Enrolled**, **Sent** (candidates still in the sequence) and **Reply rate**. Use **Search sequences...** and the status filter to find a sequence.
 
 ### Sequence statuses
 
@@ -83,7 +79,7 @@ To rename a sequence, hover over its name in the builder and click the pencil ic
 An email step has these settings:
 
 - **Step name**: a label for the step, such as "Intro email".
-- **Delay (days)**: how long to wait after the previous step before sending.
+- **Delay after previous step (days)**: how long to wait after the previous step before sending. The step shows the delay as a badge, such as **+2 days**.
 - **Subject** and message: use the token buttons to add personalization. Click **Preview** to see the email with sample details.
 - **Attachments**: click **Attach file**. You need to save the sequence once before you can attach files to a new step.
 - **Include sender's email signature**: adds your signature to the end of the email. See [Profile and email signature](/account/profile-and-email-signature).
@@ -95,7 +91,7 @@ When you add an **Email from template** step, Connekt copies the template's name
 
 ### Manual steps
 
-Manual steps have a **Step name**, a **Delay (days)** and a **Message**. When a manual step runs, Connekt:
+Manual steps have a **Step name**, a **Delay after previous step (days)** and a **Message**. When a manual step runs, Connekt:
 
 1. Creates a task assigned to you, the sequence owner. The task is linked to the candidate and includes the message, with tokens filled in.
 2. Sends you a notification straight away.
@@ -121,10 +117,12 @@ Choose a rule under **Continue only if the candidate…**:
 
 If the candidate meets the rule (**Yes**), they continue to the next step. If not (**No**), they exit the sequence.
 
+Set **Check after (days)** to give the candidate time to open or click the previous email before the rule is checked. It's 1 day by default. With 0, the rule is checked within about 15 minutes.
+
 The condition checks the most recent email step before it. If there's no email step before the condition, it always continues.
 
 <Tip>
-  Connekt tracks opens and link clicks in sequence emails. Some email apps block open tracking, so treat open counts as a guide.
+  Connekt tracks opens and link clicks in sequence emails. Some email apps block open tracking, and some load images automatically, so treat open counts as a guide. Sequence opens show in [Outreach analytics](/outreach/templates-and-analytics), not as chips in the Inbox. For opens on emails you send from the Inbox, see [Email tracking](/outreach/email-tracking).
 </Tip>
 
 ## Personalization tokens
@@ -191,16 +189,19 @@ Delays only count allowed days. For example, with Monday to Friday selected, a 2
 
 ## Enrollment statuses
 
-Each enrolled candidate has a status. You can see it in the [Inbox](/outreach/using-the-inbox) when you open a conversation with them.
+Each enrolled candidate has a status. To see everyone in a sequence, open it and click the **Enrollments** tab. It lists each **Person**, their **Email**, **Status** and the date they were **Enrolled**. Use the status filter to show one status. You also see the status in the [Inbox](/outreach/using-the-inbox) when you open a conversation with an enrolled candidate.
+
+The status shows how far the candidate got, such as **Sent 2 of 4** or **Replied after 1 of 3**.
 
 | Status | What it means |
 |---|---|
-| **In flight** | The candidate is moving through the sequence. |
+| **Sent** | The candidate is moving through the sequence. The count shows how many emails have been sent so far. |
 | **Completed** | The candidate reached the end of the sequence. |
 | **Replied** | The candidate replied. Their remaining steps were cancelled. |
 | **Opted out** | The candidate clicked the unsubscribe link. Their remaining steps were cancelled. |
 | **Bounced** | An email couldn't be delivered. Their remaining steps were cancelled. |
 | **Exited (condition)** | The candidate left the sequence. This happens when they don't meet a condition, or when an email can't be sent to them, such as when they have no email address. |
+| **Stopped** | The enrollment was stopped before the end. Their remaining steps were cancelled. |
 
 ## Replies, bounces and opt-outs
 
@@ -210,7 +211,7 @@ Each enrolled candidate has a status. You can see it in the [Inbox](/outreach/us
 
 ## Daily sending limit
 
-Each user can send up to 400 sequence emails per day. When you reach the limit, the remaining emails wait and send after the limit resets the next day.
+Each user can send up to 400 sequence emails in any rolling 24-hour period. When you reach the limit, the remaining emails wait. Connekt tries them again an hour later, within your delivery schedule, and sends them as soon as you're back under the limit.
 
 ## Edit a running sequence
 

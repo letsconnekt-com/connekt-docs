@@ -10,10 +10,10 @@ Connekt gives you four ways to find records. Global search and list filters find
 
 | | Global search | Filters and Boolean search | Ask AI | AI job matching |
 |---|---|---|---|---|
-| **Where** | **Search everything...** bar at the top of every page, or **⌘K** / **Ctrl+K** | Search box and **Filter** button on each list page | **Ask AI** button next to the search bar | **Matching candidates** card on a job, **Matching open jobs** card on a candidate |
-| **What you enter** | A name, email, company or title | Keywords with AND / OR / NOT, plus field conditions | A plain-language request or question | Nothing. Click **Find matches** |
+| **Where** | **Search everything...** bar at the top of every page, or **⌘K** / **Ctrl+K** | Search box and filter bar on each list page | **Ask AI** button next to the search bar | **Matching Candidates** card on a job, **Matching Open Jobs** card on a candidate |
+| **What you enter** | A name, email, company or title | Keywords with AND / OR / NOT, plus field conditions | A plain-language request or question, plus an optional job or job description | Nothing. Review the generated criteria if you like, then click **Find matches** |
 | **What it searches** | Candidates, companies, contacts, jobs and placements | One list at a time | Candidates, plus questions about companies, contacts, jobs, submissions and placements | Candidates for one job, or open jobs for one candidate |
-| **Results** | Records grouped by type | A filtered table you can sort and bookmark | Ranked candidates with reasons and flags, or a written answer | A ranked list with a match score and reasoning |
+| **Results** | Records grouped by type | A filtered table you can sort, bookmark and save as a view | Ranked candidates with match levels and evidence, or a written answer | A ranked list with match levels and evidence for each criterion |
 | **Best for** | Jumping straight to a record you know | Building a precise, repeatable list | Open-ended sourcing and quick data questions | Shortlisting for a specific role |
 
 ## Global search
@@ -28,13 +28,13 @@ When the box is empty, **Recent Searches** shows the records you opened from sea
 
 Use list filters when you need an exact, repeatable list. For example: candidates with `python OR golang` in their profile, **Country** is "Singapore", and **Status** is any of your active statuses.
 
-On Candidates, Companies, Contacts and Jobs, your search and filters stay in the page URL, so you can bookmark the view. You can also choose and save which columns the table shows.
+Your search and filters stay in the page URL, so you can bookmark the list. You can also save them as a [view](/search/saved-views) and share it with your team. Connekt saves your column layout automatically.
 
 [Learn more about filters and Boolean search](/search/filters-and-boolean-search)
 
 ## Ask AI
 
-Use Ask AI when you'd rather describe what you need than build a query. For example: "Senior React developers in London with fintech experience." Ask AI returns a ranked shortlist with the reasons behind each match. You can refine it with follow-up questions, attach a job for context, and add candidates straight to a project.
+Use Ask AI when you'd rather describe what you need than build a query. For example: "Senior React developers in London with fintech experience." Ask AI turns your request into filters and ranking criteria you can edit, then returns a ranked shortlist with the evidence behind each match. You can refine it with follow-up questions, link a job or upload a job description, and add candidates straight to a project.
 
 Ask AI also answers questions about your data, such as "Which jobs have the most active submissions?"
 
@@ -44,10 +44,10 @@ Ask AI also answers questions about your data, such as "Which jobs have the most
 
 Use AI job matching when you're working on one job or one candidate.
 
-- On a job, the **Matching candidates** card ranks candidates against the job's title, skills and description.
-- On a candidate, the **Matching open jobs** card ranks open jobs against the candidate's profile and CV.
+- On a job, the **Matching Candidates** card ranks candidates against criteria generated from the job description.
+- On a candidate, the **Matching Open Jobs** card ranks open jobs against criteria generated from the candidate's CV and expectations.
 
-Choose how many results you want, such as **Top 5**, then click **Find matches**. Click **Regenerate** to run it again after the job or profile changes.
+Review or edit the criteria under **Criteria**, choose how many results you want, such as **Top 50**, then click **Find matches**. The ranking runs in the background, and the results stay on the card for your team. Click **Update ranking** to rank again later.
 
 [Learn more about AI job matching](/candidates/matching-candidates-to-jobs)
 
@@ -64,7 +64,7 @@ Choose how many results you want, such as **Top 5**, then click **Find matches**
     Use Ask AI and refine the shortlist in conversation.
   </Card>
   <Card title="I'm filling one specific job" icon="wand-magic-sparkles" href="/candidates/matching-candidates-to-jobs">
-    Use the **Matching candidates** card on the job.
+    Use the **Matching Candidates** card on the job.
   </Card>
 </CardGroup>
 

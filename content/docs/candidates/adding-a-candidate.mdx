@@ -1,7 +1,7 @@
 ---
 title: "Add a candidate to Connekt"
 sidebarTitle: "Add a candidate"
-description: "Add candidates with the form, upload up to 50 resumes for AI parsing, import a CSV, or save LinkedIn profiles with the Chrome extension."
+description: "Add candidates with the form, upload up to 50 resumes for AI parsing, import a CSV, save LinkedIn profiles with the Chrome extension, or convert a contact."
 ---
 
 You can add candidates four ways: fill in the form, upload resumes for AI parsing, import a CSV, or save a LinkedIn profile with the Chrome extension. Use the form for a single referral, resume upload when you have CVs in hand, and CSV import when you're moving data from another system.
@@ -25,6 +25,9 @@ On the **Candidates** page, the **Add** button has a dropdown arrow next to it. 
 
     - **Singapore:** **ID Type** (NRIC or FIN) and **ID Number** are required.
     - **Hong Kong:** **ID Type** (HK ID Card or Passport) and **ID Number** are required.
+  </Step>
+  <Step title="Add work experience (optional)">
+    Under **Work Experience**, add each role with its **Job Title**, **Company**, dates and a **Description** of what they did, such as responsibilities, achievements and tools used. Resume parsing fills these in for you.
   </Step>
   <Step title="Attach documents (optional)">
     In **Candidate Documents**, add up to 5 files, 25 MB each. You can add more later on the **Attachments** tab.
@@ -97,14 +100,26 @@ The Connekt Chrome extension saves LinkedIn profiles straight into Connekt. Open
 
 See [Chrome extension](/integrations/chrome-extension) to install it and learn how duplicate checks work.
 
+## Create a candidate from a contact
+
+If someone you know as a client contact is also looking for a role, open the contact, click the **⋯** menu and click **Save as Candidate**. Connekt creates a candidate with the contact's details. If a matching candidate already exists, you see **Open Candidate** instead. See [Contacts](/companies/managing-contacts#turn-a-contact-into-a-candidate).
+
+It works the other way too. On a candidate's profile, click **⋯** and then **Add as Contact** to create a contact, or **Open Contact** if one already exists.
+
 ## After you add a candidate
 
 <CardGroup cols={2}>
+  <Card title="Format a CV" icon="file-lines" href="/candidates/formatted-cvs">
+    Build a branded CV to send to clients.
+  </Card>
+  <Card title="Chat with AI" icon="sparkles" href="/candidates/ai-chat-and-intro-email">
+    Ask questions about the candidate or draft an intro email.
+  </Card>
   <Card title="Notes and attachments" icon="paperclip" href="/candidates/attachments-and-notes">
     Add notes, upload files and log calls or meetings on the candidate's record.
   </Card>
-  <Card title="Matching open jobs" icon="briefcase" href="/candidates/matching-candidates-to-jobs">
-    Use the **Matching open jobs** card to find roles the candidate fits.
+  <Card title="Matching Open Jobs" icon="briefcase" href="/candidates/matching-candidates-to-jobs">
+    Use the **Matching Open Jobs** card to find roles the candidate fits.
   </Card>
   <Card title="Enrich contact details" icon="envelope" href="/candidates/enriching-contact-details">
     Look up a work email, personal email or phone number.

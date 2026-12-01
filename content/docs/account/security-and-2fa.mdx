@@ -1,10 +1,10 @@
 ---
 title: "Account security: password, 2FA and active devices"
 sidebarTitle: "Security and 2FA"
-description: "Change your password, turn on two-factor authentication, sign out other devices and manage Screenshot Protection from Settings → Security."
+description: "Change your password, turn on two-factor authentication and sign out other devices from Settings → Security."
 ---
 
-You manage your account security from **Settings → Security**. There you can change your password, turn on two-factor authentication (2FA) and see every device signed in to your account. Administrators can also turn Screenshot Protection on or off for the mobile app.
+You manage your account security from **Settings → Security**. There you can change your password, turn on two-factor authentication (2FA) and see every device signed in to your account.
 
 ## Change your password
 
@@ -26,7 +26,7 @@ You manage your account security from **Settings → Security**. There you can c
 When you change your password, Connekt signs you out of all your devices. Connekt also emails you to confirm the change.
 
 <Tip>
-  Forgot your password? On the sign-in page, click **Forgot your password?**, enter your email and click **Send reset email**. Follow the link in the email to set a new password.
+  Forgot your password? Reset it from the login page with **Forgot your password?**. See [Signing in](/account/signing-in#reset-a-forgotten-password).
 </Tip>
 
 ## Turn on two-factor authentication
@@ -48,7 +48,7 @@ With 2FA turned on, you need a 6-digit code from an authenticator app as well as
   </Step>
 </Steps>
 
-Once 2FA is on, the **Password & Security** card shows an **Enabled** badge. Next time you sign in, enter your password, then the 6-digit code from your app, and click **Verify**.
+Once 2FA is on, the **Password & Security** card shows an **Enabled** badge. From then on, Connekt asks for the 6-digit code from your app every time you sign in, whether you use an email link, your password, Google or Microsoft. Enter the code and click **Verify**.
 
 <Warning>
   Connekt doesn't provide backup codes. If you lose access to your authenticator app, you can't complete sign-in yourself. Contact the Connekt team for help. See [Getting help](/getting-started/getting-help).
@@ -60,7 +60,7 @@ Once 2FA is on, the **Password & Security** card shows an **Enabled** badge. Nex
 2. Click **Disable Two-Factor Authentication**.
 3. Click **Disable 2FA** to confirm.
 
-After you turn off 2FA, you only need your password to sign in. We recommend keeping 2FA turned on.
+After you turn off 2FA, Connekt no longer asks for a code when you sign in. We recommend keeping 2FA turned on.
 
 ## Review your active devices
 
@@ -85,11 +85,6 @@ Signed-out devices must sign in again before they can use Connekt.
   If you see a device you don't recognise, sign it out and then change your password. Changing your password also signs out every device.
 </Tip>
 
-## Screenshot Protection (Administrators)
+## Screenshot Protection
 
-Administrators can block screenshots and screen recordings in the Connekt mobile app for everyone in the workspace. Screenshot Protection is on by default.
-
-1. Go to **Settings → Security** and find the **Organisation Security** card.
-2. Turn the **Screenshot Protection** switch on or off.
-
-The setting applies to every member of your workspace on the mobile app. Only Administrators see the **Organisation Security** card. See [Signing in and security on mobile](/mobile/signing-in-and-security).
+Screenshot Protection for the mobile app is a workspace setting. Administrators manage it in **Settings → Organization → Mobile app security**. See [Organization settings](/advanced/organization-settings#mobile-app-security).

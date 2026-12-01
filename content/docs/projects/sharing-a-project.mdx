@@ -1,7 +1,7 @@
 ---
 title: "Sharing a project with a client"
 sidebarTitle: "Share with a client"
-description: "Email your client a secure link to review a project shortlist, choose what they see, and track their decisions and feedback on each candidate."
+description: "Email your client a secure link to review a project shortlist, choose what they see, anonymise candidates, pick which CVs they get, and track their decisions and feedback."
 ---
 
 You can share a project with a client through a secure link. Connekt emails the link to your client, and they open the shortlist in their browser without a Connekt account. Clients can review candidates, give a decision on each one, leave feedback, view CVs and export the list as a CSV.
@@ -38,17 +38,19 @@ The email includes the project name, the link, the expiry date and your name. On
 
 ## Choose what the client can see
 
-All seven options are on by default. They save as soon as you switch them, and they apply to every client link for the project.
+The seven options below are on by default. They save as soon as you switch them, and they apply to every client link for the project.
 
 | Option | What the client sees |
 |---|---|
 | **Contact info** | Email, mobile and LinkedIn URL |
 | **Salary** | Current salary and currency |
-| **Resume** | A button to view the candidate's CV |
+| **Resume** | A button to view the candidate's CV. See [Choose which CV clients see](#choose-which-cv-clients-see). |
 | **Client Feedback** | The feedback thread on each candidate, where the client can post comments |
 | **Status** | Each candidate's stage in the project |
 | **Status history** | A timeline of status changes and the client's past decisions |
 | **Last Update** | Your update log for each candidate |
+
+Above these options, **Anonymise candidates** is off by default. Turn it on to show clients a candidate reference instead of each candidate's name, and anonymised CVs.
 
 <Warning>
   Contact details and salary are shared by default. Turn off **Contact info** and **Salary** before you click **Generate & Send** if the client shouldn't see them.
@@ -57,6 +59,17 @@ All seven options are on by default. They save as soon as you switch them, and t
 <Warning>
   Your team's candidate **Notes** in the project are always visible to the client as **Recruiter Notes**. There's no option to hide them. Only add notes you're happy for the client to read.
 </Warning>
+
+## Choose which CV clients see
+
+When **Resume** is on, choose which CV clients see:
+
+- **Formatted CV (recommended):** each candidate's default formatted CV. This is the default. If a candidate has no finalised formatted CV, the client sees their most recently uploaded CV instead.
+- **Original upload:** the CV most recently uploaded to the candidate.
+
+If **Contact info** is off, formatted CVs never include the candidate's email or phone.
+
+When **Anonymise candidates** is on, clients never see original uploads, because they show the name. Clients see each candidate's anonymised formatted CV. If a candidate only has a named formatted CV, Connekt creates an anonymised copy for the client. Candidates with no finalised formatted CV show "CV not available yet". See [Formatted CVs](/candidates/formatted-cvs).
 
 ## One link per email address
 
@@ -114,12 +127,16 @@ Your client can:
 Clicking a candidate opens a details panel with their contact details, compensation, feedback, update log, recruiter notes, status history and the client's decision history, depending on your settings.
 
 <Note>
-  The **View** button opens the most recently uploaded file on the candidate's record. If you upload other documents after the CV, the client sees the newest one instead.
+  With **Original upload**, the **View** button opens the most recently uploaded file on the candidate's record. If you upload other documents after the CV, the client sees the newest one instead. Use **Formatted CV** to control exactly which CV the client sees.
 </Note>
 
 <Info>
   The CSV includes each candidate's name, current title and company. It includes contact details, salary and stage only when those options are on. A **Remarks** column holds the latest recruiter note.
 </Info>
+
+### Reports in the client portal
+
+If you publish a client report for the project, your client sees a **Reports** card when they open the link. They click **Open** to read each report. The card only appears once you've published a report. See [Client reports](/projects/client-reports).
 
 A client's decision applies to the candidate's current stage. When you change the candidate's status in the project, the decision resets so the client can decide again.
 

@@ -26,10 +26,12 @@ When Connekt emails an external signer, their 14-day window starts.
 |---|---|
 | 3 | The signer gets a first reminder. |
 | 7 | The signer gets a second reminder. |
-| 10 | The signer gets a final reminder, and the document's creator gets an alert. |
-| 14 | If they still haven't signed, the document becomes **Expired**. The creator is emailed. |
+| 10 | The signer gets a final reminder. The document's creator gets an **Expiring soon** notification. |
+| 14 | If they still haven't signed, the document becomes **Expired**. The creator gets a **Document expired** notification. |
 
 If you click **Resend** for a signer, they get a new link and the 14 days start again.
+
+**Expiring soon** and **Document expired** notifications come by push and email by default. You can turn them off, or choose push or email only, in **Settings → Notifications** under **Documents**. See [Manage your notifications](/integrations/notification-preferences).
 
 <Note>
   Internal signers don't get reminders, and their links don't expire the document. Their links stay valid for 30 days.

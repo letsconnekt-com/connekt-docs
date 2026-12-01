@@ -1,0 +1,132 @@
+---
+title: "Set up invoicing"
+sidebarTitle: "Invoice settings"
+description: "Set up the offices that issue invoices, your bank accounts, invoice numbering, start-date drafts and the invoice email, then add billing entities to your clients."
+---
+
+Before you invoice a placement, set up who issues the invoice, where clients pay, how invoices are numbered and what the invoice email says. Then add a billing entity to each client company. Connekt uses these details to fill in every new invoice. See [Invoices](/placements/invoices).
+
+<Note>
+  You need the **Manage Invoice Settings** permission to change **Settings → Invoicing**. Super Admins, Admins and Operations have it by default.
+</Note>
+
+**Settings → Invoicing** has four pages: **Offices**, **Bank accounts**, **Numbering & automation** and **Email template**.
+
+## Offices
+
+Each office issues invoices as its own legal entity, with its own number sequence. These are the same offices you set up in **Settings → Offices & Teams**. See [Offices and teams](/team/teams-and-hierarchy).
+
+Go to **Settings → Invoicing → Offices** and edit an office to set:
+
+| Field | What it's for |
+|---|---|
+| **Legal entity name** and **Address** | Printed on the invoice. Both are required before the office can issue an invoice. |
+| **Phone** and **Billing email** | Contact details printed on the invoice. |
+| **Time zone** | Decides when start-date drafts are created for this office. |
+| **Billing contact** | Gets a notification when an invoice draft is ready or can't be created. |
+| Identifiers | Numbers such as your tax ID. Turn on **Include on invoice** to print one. |
+| **Tax label** and **Default tax %** | The tax new invoices start with. You can change it on each invoice. |
+| **Invoice numbers** | The **Prefix**, the **Last issued number** and the **Next invoice number**. |
+
+An office that's missing its legal name or address shows **Missing legal name or address** in the list.
+
+### How invoice numbers work
+
+Each office has its own sequence. A number is the office's prefix followed by the next number, for example `KT-001`. The sequence never resets, and a number is only taken when an invoice is issued, so deleting a draft leaves no gap.
+
+### Default office for invoices
+
+Invoices come from the main recruiter's office. Turn on **Default office for invoices** on one office to use it when the main recruiter has no office.
+
+## Bank accounts
+
+Go to **Settings → Invoicing → Bank accounts**. Bank accounts are printed on page 2 of the invoice. Connekt picks the issuing office's account that accepts the invoice currency.
+
+Click **Add bank account**, then fill in:
+
+- **Office** and **Accepts currencies**. Leave the currencies empty to accept any currency.
+- **Display name**, for your team only. It isn't printed.
+- The bank details: **Bank name**, **Branch name**, **Branch number**, **Bank code**, **Account number**, **Account type**, **Name on account**, **SWIFT code**, **IBAN** and **Bank address**. Fill in the ones your clients need.
+
+You can add **Local-language bank details**. They're printed as a third column on invoices in that language. Turn on **Make this the default account** for the office's main account.
+
+If you delete an account that's on issued invoices, Connekt deactivates it instead, so past invoices keep their details.
+
+## Numbering and automation
+
+Go to **Settings → Invoicing → Numbering & automation**.
+
+**Start-date automation:** turn on **Create a draft invoice on the placement start date** to have Connekt draft invoices for you. It's off by default.
+
+- **Run time:** when the drafts are created, in each issuing office's time zone. The default is 06:00.
+- **Notify when a draft is ready or can't be created:** the office's billing contact gets the notification. **Also notify the placement's main recruiter** is on by default.
+
+Users can turn the **Invoice draft ready** and **Invoice draft failed** notifications on or off in their [notification preferences](/integrations/notification-preferences).
+
+**Default payment terms:** the number of days used for the due date when the billing entity and company don't set their own. If you leave it empty, Connekt uses 30 days.
+
+**Invoice wording:**
+
+- **Line wording:** the fee line on every invoice. The default is `Placement fee - {Candidate Name}, {Position}`.
+- **Payment note:** printed at the bottom of every invoice. The default asks the client to use the invoice number as the payment reference.
+
+## Email template
+
+Go to **Settings → Invoicing → Email template** to set what's used when you send an invoice from Connekt:
+
+- **Invoice email:** the **Subject** and **Body**. The default subject is `Invoice {Invoice Number} from {Agency Name}`.
+- **PDF file name:** the name of the attached PDF. The default is `Invoice {Invoice Number} - {Client Billing Entity} - {Issue Date}`.
+
+Insert tokens for details that change on each invoice, such as the invoice number or candidate name.
+
+## Add billing entities to a company
+
+A billing entity is the legal entity a client pays invoices from. A company can have several, for example one per country.
+
+<Steps>
+  <Step title="Open the company">
+    Go to **Companies** and open the company.
+  </Step>
+  <Step title="Find Billing & Invoicing">
+    In the **Billing & Invoicing** card, find **Billing entities** and click **Add entity**.
+  </Step>
+  <Step title="Fill in the details">
+    Enter the **Legal name**, **Address** and **Country**, plus any of **Tax ID**, **Currency**, **Payment terms (days)**, **Invoice language**, **Send invoices to**, **CC**, **Greeting name** and **Payment note**.
+  </Step>
+  <Step title="Save">
+    Turn on **Default billing entity** if this is the one to use when a placement doesn't match another entity. Then click **Save entity**.
+  </Step>
+</Steps>
+
+Connekt matches a placement to the entity whose **Country** is the placement's billing country. **Send invoices to** and **CC** are used as the recipients when you draft an invoice email.
+
+You need permission to edit company profiles, or the **Manage Invoices** permission, to add or change billing entities. If you remove an entity, new invoices can't use it, but issued invoices keep the details they were issued with.
+
+### Read billing details from an agreement
+
+If you have the client's signed terms, AI can add the billing entities for you.
+
+<Steps>
+  <Step title="Upload the agreement">
+    On the company's **Attachments** tab, upload the agreement as a PDF or Word file.
+  </Step>
+  <Step title="Click Read billing details">
+    In the **Billing details** column, click **Read billing details**. Connekt tells you when the details are ready to review.
+  </Step>
+  <Step title="Review the suggestions">
+    In **Billing & Invoicing**, check the **Contract suggestions**. Click **Apply** to add new billing entities and update matching ones, or **Dismiss** to ignore them.
+  </Step>
+</Steps>
+
+You can also read billing details from a completed document in **Sign**.
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Invoices" icon="file-lines" href="/placements/invoices">
+    Generate, issue, send and track invoices.
+  </Card>
+  <Card title="Add a company" icon="building" href="/companies/adding-a-company">
+    Set up a client's billing details.
+  </Card>
+</CardGroup>

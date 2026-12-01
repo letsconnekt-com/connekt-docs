@@ -1,0 +1,195 @@
+---
+title: "Analytics & Reporting"
+sidebarTitle: "Analytics & Reporting"
+description: "See how the business is performing across pipeline, revenue, clients, team and sources, compare periods, export tables and find client and business reports."
+---
+
+**Analytics & Reporting** shows how your business is performing over any date range, and holds the reports you send to clients and leadership. Click **Analytics & Reporting** in the sidebar to open it.
+
+The **Overview** tab is available on every plan. The **Pipeline**, **Revenue**, **Clients**, **Team**, **Sources** and **Reports** tabs, and **Ask your data**, need the **Business** plan. On other plans, locked tabs show a lock icon and a **View plans** button. See [Plans compared](/billing/plans-compared).
+
+## Who can open it
+
+What you see depends on your permissions:
+
+| Access | Permissions you need | Roles with it by default |
+|---|---|---|
+| **Company-wide** | **View Operations Dashboard**, or **View Company Dashboard** with **View Reports** | Super Administrator, Administrator, Operations |
+| **Your offices and teams** | **View Reports** together with **View Team Dashboard** | Manager |
+
+With team access, every figure covers only the offices and teams you manage. If you don't have either combination, **Analytics & Reporting** doesn't appear in the sidebar.
+
+Money figures, such as revenue, fees and billing, also need the **View Financial Data** permission. Without it, the **Revenue** tab is hidden, and other tabs show counts and rates instead of amounts. See [Customising permissions](/team/customising-permissions).
+
+## Filter the page
+
+The controls at the top apply to every tab except **Reports**.
+
+<Steps>
+  <Step title="Pick offices and teams">
+    At the top right, choose an office in **All offices** and a team in **All teams**. You only see the offices and teams within your view.
+  </Step>
+  <Step title="Pick the currency">
+    Click the currency button. Under **Show figures in**, choose **Company currency**, **My currency** or, when you've picked an office, that office's currency. The currency only changes how amounts display, not which deals count.
+  </Step>
+  <Step title="Choose the date range">
+    In the date range menu, choose **This month**, **Last month**, **This quarter**, **Last quarter**, **This year**, **Last 12 months** or **Custom range**. The default is **This quarter**.
+  </Step>
+  <Step title="Choose a comparison">
+    In the comparison menu, choose **vs previous period**, **vs same period last year**, **vs custom range** or **No comparison**. The dates being compared appear next to the menu.
+  </Step>
+</Steps>
+
+**vs previous period** follows the calendar. For example, this month so far compares with the same days last month, and a custom range compares with the same number of days just before it. Tiles show the change against the comparison period, coloured green when it's good news.
+
+<Note>
+  Revenue counts each placement in its reporting month: the **Month** and **Year** under **Fiscal Information** on the placement, or the month it was created if those aren't set. Backed-out placements are left out. When you filter by office or team, revenue counts only the split amounts credited to them, so a shared deal counts once.
+</Note>
+
+## Overview
+
+The **Overview** tab gives a summary of the period.
+
+**Key figures** across the top:
+
+| Tile | What it shows |
+|---|---|
+| **Revenue placed** | Fee value of placements in the period. Needs **View Financial Data**. |
+| **Billings per head** | Revenue placed divided by the number of recruiters and consultants employed in the period. Needs **View Financial Data**. |
+| **Placements** | Placements in the period. |
+| **CVs sent** | CVs sent to clients in the period. |
+| **CV to first interview** | The share of CVs sent that reached a first interview. |
+| **Median time to fill** | The median number of days to fill a job. A drop is good news. |
+
+Below them you'll find:
+
+- **Revenue by month**: fee value by placement month, with the current month still in progress. Without **View Financial Data**, you see the **Hiring funnel** here instead.
+- **Needs attention**: things to act on now. See below.
+- **Team billing**: the share of recruiters and consultants who were credited with a placement in the period, with a six-month trend.
+- **Revenue concentration**: the share of revenue from your top 3 clients and top 3 recruiters. It warns you when more than half of revenue comes from them.
+- **Fall-offs**: placements that backed out, by placement month, and the fees lost. They're already left out of revenue.
+- **Hiring funnel**: every CV sent in the period and how far it got, from **CV sent** to **Accepted**.
+- **Top clients**: by revenue placed, or by placements if you can't see financial data.
+- **Company Overview**: candidates added, companies signed and placements this year.
+
+### Needs attention
+
+**Needs attention** lists anything that needs a follow-up. Click an item to open the matching page.
+
+| Item | When it shows |
+|---|---|
+| **Invoices overdue** | Placements with payment past its due date. |
+| **Candidates stuck** | Candidates with no stage change in 14+ days. |
+| **Jobs open 90+ days** | Jobs still open and not filled after 90 days. |
+| **Offers awaiting an answer** | Candidates with an offer extended. |
+| **Accepted offers with no placement yet** | Create the placement so it counts toward revenue. |
+| **Open deals with no estimated fee** | Add a fee so the forecast counts it. |
+| **Revenue is concentrated** | More than half of the period's revenue comes from the top 3 clients or recruiters. |
+| **Recruiters behind** | Recruiters behind on this week's CVs or meetings, or on their revenue target. |
+
+When there's nothing to act on, you see **Nothing needs attention right now.**
+
+## Pipeline
+
+The **Pipeline** tab shows how candidates move through your process.
+
+- **Stage-to-stage conversion**: the share of each stage that moved on to the next, and the median days from CV sent to reaching each stage. With a comparison on, bars show this period against the comparison period.
+- **Why candidates dropped out**: the reasons recorded when candidates were rejected or withdrew. Connekt now asks for a reason when a candidate is rejected or withdraws.
+- **Stuck candidates**: candidates with no stage change in 14+ days, longest first, with the job, client, stage, days in stage and owner.
+
+## Revenue
+
+The **Revenue** tab needs the **View Financial Data** permission.
+
+- **Billed**, **Paid**, **Outstanding** and **Overdue**: invoice totals for the period.
+- **Company goal**: progress towards the active organization-wide goal, with **Placed so far**, the **Weighted forecast of open deals** and a **Projected** finish. If no company goal covers today, click **Set a goal**. The card is hidden while an office or team filter is on, or if you can only see your own teams. See [Goals and metric targets](/dashboard/goal-progress).
+- **Weighted forecast**: the estimated fee on each open deal multiplied by its probability, by stage. A blank probability uses the stage default.
+- **Revenue by office**: split amounts by office, so a shared deal counts once.
+- **Fees**: **Average fee**, **Average fee rate** (fee as a share of base salary) and the number of placements.
+
+## Clients
+
+The **Clients** tab lists every client with CVs sent or placements in the period. Columns include **Open jobs**, **CVs sent**, **CV to interview**, **Placements**, **Revenue**, **Median time to fill** and **Client feedback time**.
+
+**Client feedback time** is the median time from sending a CV to the client's first answer. Clients who answer more slowly than most are flagged.
+
+Click a client to open a panel with their revenue, placements, open jobs, funnel and feedback time. From there, click **Open company**, or **New client report** to draft a report for them. See [Client reports](/projects/client-reports).
+
+## Team
+
+The **Team** tab shows how each recruiter's activity turns into results.
+
+### Weekly activity
+
+**Weekly activity** tracks each recruiter against their weekly targets for **Candidate meetings**, **CVs sent**, **BD reach-outs**, **Client meetings** and **Clients signed**. Switch between **This week** and **Last week**.
+
+Each figure shows one of these statuses:
+
+| Status | Meaning |
+|---|---|
+| **Target hit** | The weekly target is reached. |
+| **On pace** | On track for the week so far. |
+| **Behind pace** | Below what's expected by the end of yesterday. |
+| **Missed** | Last week's target wasn't reached. |
+
+Pacing expects about a quarter of the weekly target by the end of Monday and all of it by the end of Friday. Weeks follow your organisation's timezone. Targets come from **Settings → Goals & Targets → Metric Targets**. If none is set, a default weekly target applies.
+
+<Info>
+  Candidate meetings count logged meetings linked to a candidate, not calls. Client meetings and reach-outs count activity linked to a company or contact. Calendar events count once they're linked to a record.
+</Info>
+
+### Recruiter scorecard
+
+The **Recruiter scorecard** lists each recruiter's **Calls**, **Meetings**, **CVs sent**, **Interviews**, **Offers**, **Placements** and **CV to interview** rate. With **View Financial Data**, it also shows **Revenue** and **Avg fee**.
+
+When the date range is a calendar quarter or year, the scorecard compares revenue with each recruiter's quarterly or yearly revenue target. **Revenue vs target** shows progress with a marker for what's expected by today, and **Pace** shows how far ahead or behind they are. Bars are coloured **Good**, **Okay** or **Poor** against pace.
+
+**Ramp time** shows how many months a recruiter took from their start date to their first placement. Set a start date on their profile to see it.
+
+Click a recruiter to see their funnel for the period and their stuck candidates. Below the scorecard, charts compare each recruiter's **CV to interview rate** and **Calls per placement**.
+
+## Sources
+
+The **Sources** tab shows which candidate sources work best.
+
+- **Placements by source**: placements in the period, by the candidate's source.
+- **By source**: **Candidates added**, **CVs sent**, **Placements**, **Added to placed** and **Revenue** for each source.
+
+## Reports
+
+The **Reports** tab lists your client reports. Click **New report** to create one. See [Client reports](/projects/client-reports).
+
+If you have company-wide access and **View Financial Data**, a switch lets you move between **Client reports** and **Business reports**. See [Business reports](/dashboard/business-reports).
+
+## Export a table
+
+Click **Export CSV** on a table to download it as a CSV file. It uses the filters and date range on screen. You can export:
+
+- **Stuck candidates** on the **Pipeline** tab
+- **Weighted forecast** on the **Revenue** tab
+- The clients table on the **Clients** tab
+- The **Recruiter scorecard** on the **Team** tab
+- **By source** on the **Sources** tab
+
+## Ask your data
+
+Click **Ask your data** at the top right to ask a question about your data in plain English. Pick a suggestion under **Try asking**, such as "Who brought in the most fees this quarter?", or click **Ask your own question**. The answer opens in an AI chat.
+
+Answers only use records your permissions let you see. See [Ask AI](/search/ask-ai).
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Home dashboard" icon="chart-bar" href="/dashboard/understanding-metrics">
+    Your personal dashboard of targets, activity and revenue.
+  </Card>
+  <Card title="Goals and metric targets" icon="star" href="/dashboard/goal-progress">
+    Set revenue goals and weekly activity targets.
+  </Card>
+  <Card title="Business reports" icon="chart-pie" href="/dashboard/business-reports">
+    Monthly, quarterly and yearly review decks.
+  </Card>
+  <Card title="Client reports" icon="file-lines" href="/projects/client-reports">
+    AI-drafted reports on a project for your client.
+  </Card>
+</CardGroup>

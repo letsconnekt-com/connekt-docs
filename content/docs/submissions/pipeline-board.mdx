@@ -14,6 +14,8 @@ The **Deals** page shows every active submission as a deal, with its stage, prob
 | **My Placements** | Placements you're the main recruiter on. | **View Personal Deals** or **View Assigned Deals** |
 | **All Placements** | Every placement in the company. | **View Company Deals** |
 
+On **My Placements**, users who can see their team's or the company's deals get a person selector. Choose **My Placements**, **All Team Members** or a single person. With company-wide access, you can also choose **All Placements**.
+
 For the placement tabs, see [Create a placement](/placements/creating-a-placement) and [Placement and payment statuses](/placements/placement-statuses).
 
 ## Which deals appear
@@ -46,20 +48,20 @@ Use the currency button at the top right to choose how amounts display. The **Sh
 
 | Control | What it does |
 |---|---|
-| **Search deals...** | Finds deals by candidate name, job name, company name or **Submitted To**. |
+| **Search candidate, job or company** | Finds deals by candidate name, job name, company name or **Submitted To**. |
 | Team member picker | Chooses whose pipeline you see. Managers get **My Pipeline**, **All Team Members** and each team member. Users with **View Company Deals** get **All Pipeline**, **My Pipeline Only** and any user. It only appears if you can see other people's deals. |
 | Status filter | Shows **All Statuses** or a single status, including closed ones. |
-| **Full view** / **Company View** / **Candidate View** | Chooses which ownership counts. See below. |
+| **Perspective** | Chooses which ownership counts: **Full view**, **Company view** or **Candidate view**. See below. Connekt remembers your choice on this browser. |
 | Office and team menu | At the top right, admins and managers can narrow the pipeline to an office or team. |
 
 The ownership views work like this for the person you've selected:
 
 - **Full view:** every deal related to the person, as deal owner, candidate owner or company owner.
-- **Company View:** anyone's candidates in process with the person's companies.
-- **Candidate View:** the person's candidates in process with anyone's companies.
+- **Company view:** anyone's candidates in process with the person's companies.
+- **Candidate view:** the person's candidates in process with anyone's companies.
 
 <Note>
-  **Company View** and **Candidate View** have no effect while you're viewing **All Pipeline**. Choose a person first.
+  **Company view** and **Candidate view** have no effect while you're viewing **All Pipeline**. Choose a person first.
 </Note>
 
 ## Switch between Table and Kanban
@@ -85,11 +87,23 @@ If you have the **Manage Deal Pipeline** permission, you can edit these fields d
 
 | Field | How to edit |
 |---|---|
-| **Status** | Click the badge and pick a status. Choosing **Process Ended** asks you to confirm. |
+| **Status** | Click the badge and pick a status. Closing statuses ask for a reason. See below. |
 | **Deal Type** | Choose **Solo Deal** or **Split Deal**. |
 | **Probability** | Click the percentage, enter a value from 0 to 100 and click **Save**. |
 | **Deal Value** | Click the value, choose the **Currency** and **Amount**, then press Enter. Press Escape to cancel. |
 | **Comments** | Click the comment to open **Edit Comments**. |
+
+### Record why a candidate left
+
+When you move a deal to **Rejected**, **Withdrawn**, **Offer Declined** or **Process Ended**, Connekt asks why the candidate left the process. Pick a **Reason**, add a **Note (optional)** and click **Save reason**. If you choose **Other**, the note is required. Click **Cancel** to leave the status unchanged.
+
+The reasons are:
+
+- **Client: skills gap**, **Client: experience level**, **Client: team fit** and **Client chose another candidate**
+- **Candidate took another offer**, **Candidate accepted a counter-offer** and **Candidate withdrew**
+- **Salary mismatch**, **Role closed or on hold** and **Other**
+
+The reasons feed the drop-off analysis in Analytics. See [Analytics and reporting](/dashboard/analytics-and-reporting).
 
 ### How probability works
 

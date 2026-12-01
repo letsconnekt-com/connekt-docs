@@ -35,7 +35,7 @@ There are two places to start an import:
   <Step title="Upload files">
     Upload a CSV file for each record type you're importing. Click **Download sample CSV** to get a template with the right columns.
 
-    To import files such as CVs or contracts, also upload a ZIP. You can upload a ZIP per record type, or one **Shared attachments** ZIP for everything. Then click **Continue to field mapping**.
+    To import files such as CVs or contracts, upload a ZIP under **Document files**. One ZIP is used for every record type. If one ZIP would be over 500 MB, or your files are already split by record type, turn on **Upload a separate ZIP for each module** and upload a ZIP for each one. See [Import attachments with a ZIP](#import-attachments-with-a-zip). Then click **Continue to field mapping**.
   </Step>
   <Step title="Map fields">
     Connekt matches your CSV columns to Connekt fields and uses AI to suggest the rest. The **Status** column shows how each column was mapped:
@@ -46,6 +46,8 @@ There are two places to start an import:
     - **Skipped**: the column won't be imported.
 
     You can change any mapping. The required field for each record type must be mapped before you can continue.
+
+    If you uploaded a ZIP, the **Documents check** shows how many of the files named in your CSV were found in it, and lists any that are missing.
   </Step>
   <Step title="Set duplicate rules">
     Under **Match existing records on**, choose the field that identifies a record that's already in Connekt. Then choose what happens under **When a row already exists**:
@@ -59,7 +61,9 @@ There are two places to start an import:
   <Step title="Run the import">
     Check the row counts for each record type, then click **Start import**. You can close the import panel while it runs. The progress moves to a small panel in the corner of the screen.
 
-    When the import finishes, Connekt emails you a summary with the number of rows processed, created, updated, skipped and failed.
+    When the import finishes, the panel shows a summary for each record type, including rows **Skipped (already exist)**, **Not imported**, **Files attached** and **Files not attached**. Under **What needs attention**, the **Files not attached** and **Rows with problems** tabs list each issue. Click **Download issues (CSV)** to save the full list.
+
+    Connekt also emails you a summary with the number of rows processed, created, updated, skipped and failed.
   </Step>
 </Steps>
 
@@ -70,22 +74,26 @@ There are two places to start an import:
 ## Limits
 
 - **CSV only.** Save spreadsheets as `.csv` before you upload. Each CSV can be up to 20 MB.
-- **ZIP files** can be up to 1 GB, and up to 500 MB once unzipped.
-- **No error file.** Connekt doesn't produce a downloadable list of failed rows. Use the counts in the summary email to check the result.
+- **ZIP files** can be up to 1 GB, and up to 500 MB of files once unzipped. For more files, use a separate ZIP for each record type.
+- **Missing files don't stop the import.** Rows still import if a file isn't in the ZIP. Connekt lists what was skipped.
 
 ## Import attachments with a ZIP
 
 <Steps>
   <Step title="Add filenames to your CSV">
-    Add a column that lists each record's files by name, for example `jane-doe-cv.pdf`. To attach several files to one record, separate the filenames with a comma, semicolon or pipe (`|`).
+    Add a column that lists each record's files by name, for example `jane-doe-cv.pdf`. To attach several files to one record, separate the filenames with a semicolon (`;`) or a pipe (`|`). Commas only work if the cell is in quotes.
   </Step>
   <Step title="Zip the files">
-    Put all the files into a ZIP. The filenames in the ZIP must match the names in your CSV.
+    Put all the files into a ZIP. Use each file name exactly as it is in the ZIP. Upper and lower case don't matter. Folders are fine: write the path, like `candidates/cv.pdf`, or just the file name if no other file in the ZIP has it.
   </Step>
   <Step title="Map the column">
     During field mapping, map the filename column to **Documents**.
   </Step>
 </Steps>
+
+<Note>
+  Links, such as URLs or Google Drive and Dropbox links, aren't downloaded. Put the files in the ZIP instead. Users can't have attachments.
+</Note>
 
 ## Tips for a clean import
 
