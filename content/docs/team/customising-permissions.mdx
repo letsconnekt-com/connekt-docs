@@ -1,23 +1,23 @@
 ---
 title: "Customising role permissions"
 sidebarTitle: "Permissions"
-description: "Change what each role can do in Settings → Permissions, and grant or deny individual permissions for one person with permission overrides."
+description: "Change what each role can do in Settings → Roles & Permissions, and grant or deny individual permissions for one person with permission overrides."
 ---
 
 Each role comes with default permissions. If they don't match how your team works, you can change them for a whole role, or override them for one person. See [User roles](/team/user-roles) for the defaults.
 
 <Info>
-  Editing role permissions needs the **Team** plan or higher. Only Super Administrators and Administrators can open **Settings → Permissions**.
+  Editing role permissions needs the **Team** plan or higher. On the Pro plan, **Roles & Permissions** shows a lock in Settings. Only Super Administrators and Administrators can change role permissions.
 </Info>
 
 ## Change a role's permissions
 
 <Steps>
-  <Step title="Open Permissions">
-    Go to **Settings → Permissions**.
+  <Step title="Open Roles & Permissions">
+    Go to **Settings → Roles & Permissions**.
   </Step>
   <Step title="Pick a role">
-    Choose the role from the dropdown at the top. You can edit every role except Super Administrator.
+    Choose the role from the dropdown at the top. You can only edit roles below your own. Administrators can edit Operations and every role below it. Super Administrators can also edit Administrator. Nobody can edit Super Administrator's permissions.
   </Step>
   <Step title="Find the permissions">
     Open a category to see its permissions, or type in **Search permissions…**. The summary shows how many permissions are enabled for the role.
@@ -44,13 +44,26 @@ Saved changes apply to everyone with that role.
 | **Candidates** | Viewing, creating, editing and deleting candidates, ownership, notes and attachments. |
 | **Companies** | Viewing, creating, editing and deleting companies, ownership, notes and attachments. |
 | **Contacts** | Viewing, creating, editing and deleting contacts, primary contacts, notes and attachments. |
-| **Jobs** | Viewing all or assigned jobs, creating, editing and deleting jobs, notes, attachments and submissions. |
+| **Jobs** | Viewing all or assigned jobs, creating, editing and deleting jobs, notes, attachments and submissions. Also the careers page: **Publish Jobs**, **View Applications**, **Manage Applications**, **Send Booking Links** and **Manage Application Forms**. |
 | **Deals** | Seeing personal, team, company or assigned deals, deal financial data, and creating, editing and deleting deals. |
 | **Placements** | Notes and attachments on placements. |
-| **System** | **System Administration** (admin settings such as Plan, Permissions and Organization), **Team Management** (**Manage Users**), **User Settings**, **View Reports** and **Advanced Analytics**. |
-| **Operations** | **View Operations Dashboard**. |
+| **Invoices** | **View Own Invoices**, **View All Invoices**, **Manage Invoices**, **Void Invoices** and **Manage Invoice Settings**. See [Invoices](/placements/invoices). |
+| **System** | **System Administration** (admin settings such as **Billing**, **Roles & Permissions** and **Organization**), **Team Management** (**Settings → Users**), **User Settings**, **View Reports** and **Advanced Analytics**. |
+| **Operations** | **View Operations Dashboard**, which gives company-wide access to **Analytics & Reporting**. |
 | **E sign** | **Create Documents**, which shows **Sign** in the sidebar. |
 | **Checklist** | Which steps appear on the getting-started checklist on Home. |
+
+## Who can open Analytics & Reporting
+
+**Analytics & Reporting** in the sidebar depends on these permissions:
+
+| Permissions | What the person sees |
+|---|---|
+| **View Operations Dashboard** or **View Company Dashboard** | Company-wide analytics. |
+| **View Reports** and **View Team Dashboard** | Analytics for the people they manage. |
+| **View Financial Data** | Adds the **Revenue** tab. |
+
+Without one of the first two combinations, **Analytics & Reporting** doesn't appear. Super Administrators, Administrators and Operations users have **View Operations Dashboard** by default. Some tabs also need the Business plan. See [Analytics and reporting](/dashboard/analytics-and-reporting).
 
 ## Examples
 
@@ -71,8 +84,8 @@ Saved changes apply to everyone with that role.
 Use permission overrides when one person needs different access from the rest of their role. Overrides don't change the person's role.
 
 <Steps>
-  <Step title="Open Manage Users">
-    Go to **Settings → Manage Users** and find the person.
+  <Step title="Open Users">
+    Go to **Settings → Users** and find the person.
   </Step>
   <Step title="Open their overrides">
     Click **⋯** next to them and choose **Manage Permission Overrides**.

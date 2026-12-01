@@ -6,7 +6,15 @@ description: "Set revenue goals for your company, offices or teams, and metric t
 
 Connekt has two ways to measure performance against expectations. **Goals** are revenue targets for the whole company, an office or a team over a date range. **Metric targets** set benchmarks for individual metrics, such as CV send-outs per week, and appear on each person's dashboard cards.
 
-You manage both in **Settings**, under **System**. You need the **System Administration** permission, which Admins have by default.
+You manage both in **Settings → Goals & Targets**, which has a **Goals** tab and a **Metric Targets** tab.
+
+| Who | Goals | Metric targets |
+|---|---|---|
+| Super Administrators and Administrators | Every goal, including organization-wide goals | Yes, with the **System Administration** permission |
+| Office leaders | Goals for the offices they lead | No |
+| Team managers | Goals for the teams they manage | No |
+
+Office leaders and team managers only see goals for their own offices and teams in **Settings**. Only Super Administrators and Administrators can create or change an organization-wide goal.
 
 ## Goals
 
@@ -14,7 +22,7 @@ You manage both in **Settings**, under **System**. You need the **System Adminis
 
 <Steps>
   <Step title="Open Goals">
-    Go to **Settings → Goals**.
+    Go to **Settings → Goals & Targets → Goals**.
   </Step>
   <Step title="Click Create Goal">
     Click **Create Goal**. The **Create New Goal** dialog opens.
@@ -26,7 +34,7 @@ You manage both in **Settings**, under **System**. You need the **System Adminis
     Choose the **Start Date** and **End Date**. The end date must be after the start date.
   </Step>
   <Step title="Choose the scope">
-    Under **Scope**, choose **Organization-wide**, **Specific office(s)** or **Specific team(s)**. For an office or team goal, select one or more offices or teams. For example, select several offices to model a region like APAC.
+    Under **Scope**, choose **Organization-wide**, **Specific office(s)** or **Specific team(s)**. For an office or team goal, select one or more under **Office(s)** or **Team(s)**. For example, select several offices to model a region like APAC. Office leaders and team managers can only pick the offices and teams they manage.
   </Step>
   <Step title="Create the goal">
     Click **Create Goal**. The new goal is active straight away.
@@ -44,12 +52,12 @@ You can have many goals, but only one active goal for any overlapping scope:
 Goals that don't overlap, such as goals for two different offices, can be active at the same time.
 
 <Note>
-  You can only activate a goal while its end date hasn't passed and its progress is under 100%. Only Admins can change an organization-wide goal.
+  You can only activate a goal while its end date hasn't passed and its progress is under 100%. Only Super Administrators and Administrators can change an organization-wide goal.
 </Note>
 
 ### Manage goals
 
-The **Goals** page groups goals into **Organization**, **Offices** and **Teams**, with active goals listed first. On each goal you can:
+The **Goals** tab has three tabs: **Organization**, **Offices** and **Teams**. Each lists its **Active** goals first, then **Inactive** ones. On each goal you can:
 
 - Use the switch to activate or deactivate it.
 - Click the edit icon to change its name, target, currency, dates or scope.
@@ -57,30 +65,41 @@ The **Goals** page groups goals into **Organization**, **Offices** and **Teams**
 
 ### What counts towards a goal
 
-- Placements reported between the goal's start and end dates count towards it.
+- Placements count by their reporting month: the **Month** and **Year** under **Fiscal Information** on the placement, or the month the placement was created if those aren't set. Every month from the goal's start month to its end month counts.
+- If a goal starts or ends partway through a month, that month only counts placements created on or after the start date, or on or before the end date.
 - Backed-out placements don't count.
 - An organization-wide goal adds up the full fee of each placement.
-- An office or team goal adds up only the split amounts credited to that office or team. Referral splits don't count. See [Deal splits](/placements/deal-splits).
+- An office goal adds up the split amounts credited to that office, plus splits for anyone in the office, directly or through one of its teams.
+- A team goal adds up the split amounts credited to that team.
+- Referral splits don't count towards office or team goals. See [Deal splits](/placements/deal-splits).
 - Amounts are converted into the goal's currency.
+
+These are the same rules **Analytics & Reporting** uses for revenue, so the two match. See [Analytics & Reporting](/dashboard/analytics-and-reporting).
 
 ## Track goal progress on the dashboard
 
-The **Goal Progress** block on **Home** shows your active goals. The header shows the number of active goals and how much of the combined target has been achieved. If there are goals at more than one level, tabs let you switch between **Company**, **Offices** and **Teams**.
+The **Goals** card on **Home** shows your active goals.
 
-Each goal shows its **Progress**, **Target Amount**, **Achieved** and **Remaining** amounts, plus the days left. A goal shows **Achieved** once it reaches its target, or how many days overdue it is once its end date passes.
+- The first goal is shown large, with a progress ring, its scope, the days left and its **Achieved**, **Target** and **Remaining** amounts. The organization-wide goal comes first when there is one.
+- Other goals are listed below it, each with a progress bar and how much of the target is achieved.
+- A goal shows **Achieved** instead of the days left once it reaches its target.
+- If there are goals at more than one level, a menu at the top right of the card filters them: **All**, **Company**, **Offices** or **Teams**.
+- With the **System Administration** permission, click **Manage goals** to open **Settings → Goals & Targets**.
 
 Which goals you see:
 
-- By default, you see the organization-wide goal plus the active office and team goals within your view. For most people, that's the goals for their own office and teams. Admins see every goal. Office managers and team leads also see goals for the offices and teams they manage.
-- If you pick an office, team or person in the scope menu, the block shows the goals for that scope.
+- By default, you see the organization-wide goal plus the active office and team goals within your view. For most people, that's the goals for their own office and teams. Admins see every goal. Office leaders and team managers also see goals for the offices and teams they manage.
+- If you pick an office, team or person in the scope menu, the card shows the organization-wide goal plus the goals for that scope.
+
+If no goals are active, the card shows **No active goals**.
 
 <Note>
-  The block needs the **Dashboard: Goal Progress** permission. If no goals are active, the block doesn't appear.
+  The card needs the **Dashboard: Goal Progress** permission.
 </Note>
 
 ## Metric targets
 
-Metric targets set the benchmark shown on metric cards, such as **Revenue (QTD)** or **CV Send Outs**. Each card shows the **Target** and a rating of **GOOD**, **OKAY** or **POOR**.
+Metric targets set the benchmark shown on metric cards, such as **Revenue (QTD)** or **CV Send Outs**. Each card shows the **Target** and a rating of **GOOD**, **OKAY** or **POOR**. Weekly targets also drive **Weekly activity**, and revenue targets drive the **Recruiter scorecard**, on the **Team** tab of [Analytics & Reporting](/dashboard/analytics-and-reporting).
 
 Targets work in two layers:
 
@@ -102,7 +121,7 @@ Targets work in two layers:
 
 <Steps>
   <Step title="Open Metric Targets">
-    Go to **Settings → Metric Targets**.
+    Go to **Settings → Goals & Targets → Metric Targets**.
   </Step>
   <Step title="Click Add target">
     In **Org-Level Defaults**, click **Add target**. The **Add org default** dialog opens.

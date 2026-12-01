@@ -1,59 +1,72 @@
 ---
 title: "Meeting sharing and privacy"
 sidebarTitle: "Sharing and privacy"
-description: "Control who can see a recorded meeting, give teammates access, share a password-protected public link and permanently delete recordings."
+description: "Control who can see a recorded meeting, give teammates access, share a password-protected public link with video or audio only, and permanently delete recordings."
 ---
 
 Meetings are private by default. As the organizer, you decide which teammates can see a meeting, whether to share a public link, and when to delete it.
 
-The organizer is the person who recorded or uploaded the meeting.
+The organizer is the person who recorded or uploaded the meeting. When the notetaker joins a call from your calendar, it's the teammate who organised the calendar meeting. See [Notetaker auto-join](/meetings/notetaker-auto-join).
 
 ## Who can see a meeting
 
 A meeting is visible to:
 
 - The organizer.
-- Teammates the organizer adds in **Manage access**.
+- Teammates who sent the notetaker to the same call, for example through their own auto-join rule. They're listed as **Attendee**.
+- Teammates the organizer adds on the **Team access** tab.
 - Everyone in your organization, if the organizer turns on **Visible to everyone in the org**.
 
-Teammates who were on the call don't get access automatically. There's no admin override either: admins can't see other people's meetings unless they've been given access.
+Other teammates who were on the call don't get access automatically. There's no admin override either: admins can't see other people's meetings unless they've been given access.
 
-This applies everywhere a meeting appears, including the **Meetings** page and the **Meetings** tab on candidates, companies, contacts and jobs.
+Everyone who can see a meeting sees the same things: the recording, transcript, AI summary, the organizer's notes, linked records and tasks. This applies everywhere a meeting appears, including the **Meetings** page and the **Meetings** tab on candidates, companies, contacts and jobs.
 
 <Note>
   Meetings shared with other people show a **Shared** badge. Hover over it to see who has access and who added them.
 </Note>
 
-## Give teammates access
+## Share a meeting
 
-Only the organizer can manage access.
+Open the meeting and click **Share**. The **Share meeting** dialog has two tabs:
+
+- **Team access**: choose which teammates can see the meeting.
+- **Public link**: share the recording and transcript with anyone, including people outside Connekt.
+
+Only the organizer sees both tabs. Anyone else who can see the meeting sees only the public link, so they can copy it once the organizer has created one.
+
+### Give teammates access
 
 <Steps>
-  <Step title="Open Manage access">
-    Open the meeting, click the **⋯** menu and choose **Manage access**.
+  <Step title="Open Team access">
+    Open the meeting, click **Share** and stay on the **Team access** tab.
   </Step>
   <Step title="Add a teammate">
     Under **Add a teammate**, search for a team member, select them and click **Add**.
   </Step>
   <Step title="Review who has access">
-    The **Who has access** list shows everyone who can see the meeting. Click **×** next to a teammate to remove their access.
+    The **Who has access** list shows everyone who can see the meeting. Click **×** next to a teammate to remove their access. Teammates marked **Attendee** can't be removed.
   </Step>
 </Steps>
 
-To share the meeting with your whole organization, turn on **Visible to everyone in the org** in the same dialog. This skips the list, so every member of your organization can view the meeting. Turn it off to go back to the list.
+Teammates you add get a **Meeting shared with you** notification. They can turn it off with **Meeting shared** in their notification settings. See [Notification preferences](/integrations/notification-preferences).
 
-## Share a public link
+To share the meeting with your whole organization, turn on **Visible to everyone in the org** on the same tab. This skips the list, so every member of your organization can view the meeting. Turn it off to go back to the list.
 
-A public link lets anyone view the meeting's video and transcript without signing in to Connekt. People with the link don't see the AI summary, the **Ask AI** chat, attendees or tasks.
+### Share a public link
 
-Only the organizer can create or revoke a public link.
+A public link lets anyone view the meeting's recording and transcript without signing in to Connekt. People with the link don't see the AI summary, the **Ask AI** chat, attendees or tasks.
+
+Only the organizer can create, change or revoke a public link.
 
 <Steps>
-  <Step title="Open Share meeting">
-    Open the meeting, click the **⋯** menu and choose **Share meeting**.
+  <Step title="Open Public link">
+    Open the meeting, click **Share** and choose the **Public link** tab.
   </Step>
   <Step title="Add a password (optional)">
     Turn on **Require password** and enter a password. Viewers must enter it to open the link.
+  </Step>
+  <Step title="Choose audio only (optional)">
+    Turn on **Audio only** to share the audio and transcript instead of the video.
   </Step>
   <Step title="Set an expiry">
     Under **Link expires**, choose **7 days**, **30 days**, **90 days** or **Never**. The default is 30 days.
@@ -63,17 +76,19 @@ Only the organizer can create or revoke a public link.
   </Step>
 </Steps>
 
-Once a link exists, **Share meeting** shows the link, whether it's password protected, when it expires and how many times it's been viewed. Anyone who can see the meeting can copy the link from here.
+Once a link exists, the **Public link** tab shows the link, whether it's password protected, when it expires and how many times it's been viewed. You can turn **Audio only** on or off for an existing link without changing the link.
+
+Meetings recorded as audio only are always shared as audio. **Audio only** doesn't appear for meetings without a recording.
 
 ### Revoke a link
 
-Open **Share meeting**, click **Revoke link** and confirm with **Yes, revoke**. The link stops working straight away.
+On the **Public link** tab, click **Revoke link** and confirm with **Yes, revoke**. The link stops working straight away.
 
 To change a link's password or expiry, revoke it and generate a new one. Each meeting has one public link at a time.
 
 ### What viewers see
 
-People who open the link see the meeting title, the video and the transcript. If the link has a password, they see **Password required** first and enter the password to continue. If the link has expired or been revoked, they see **Unable to open this link**.
+People who open the link see the meeting title, the video or audio, and the transcript. If the link has a password, they see **Password required** first and enter the password to continue. If the link has expired or been revoked, they see **Unable to open this link**.
 
 ## Delete a meeting
 

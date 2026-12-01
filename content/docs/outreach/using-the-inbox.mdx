@@ -1,48 +1,102 @@
 ---
 title: "Use the Inbox to email candidates and contacts"
 sidebarTitle: "Using the inbox"
-description: "Read and reply to your email threads with candidates and contacts in one place, and compose new emails with templates, attachments and your signature."
+description: "Read your mail in Connekt, filter conversations with candidates and contacts, reply, and compose new emails with templates, attachments, tracking and your signature."
 ---
 
-The Inbox shows your email threads with candidates and contacts in one place. You can read conversations, reply, and start new emails without leaving Connekt. To open it, click **Inbox** in the sidebar, or press **G** then **I**. The number next to **Inbox** shows how many conversations you haven't read yet.
+The Inbox shows your email in Connekt. You can read conversations, reply, archive, add new people to your CRM and start new emails without leaving Connekt. To open it, click **Inbox** in the sidebar, or press **G** then **I**. The number next to **Inbox** shows how many conversations you haven't read yet.
 
 ## Before you start
 
-The Inbox sends and receives through your own email account. Connect your account first. See [Connect your email](/integrations/connecting-email).
+The Inbox reads and sends through your own Google or Microsoft email account. Connect it first. See [Connect your email and calendar](/integrations/connecting-email).
 
-If your account isn't connected, the Inbox shows **Connect email** instead of your conversations. If it's connected but sending permissions weren't granted, you see **Sending isn't enabled yet**. Click the reconnect button and grant sending access.
+- If no account is connected, the Inbox shows **Connect your Google or Microsoft account to use Inbox**. Click **Connect email** and sign in.
+- If your account is connected but sending permissions weren't granted, you see **Sending isn't enabled yet**. Click **Reconnect** and grant sending access.
 
-<Warning>
-  Sending from the Inbox currently works with Gmail only. You can connect an Outlook account to sync emails to records, but you can't send from Connekt with it yet.
-</Warning>
+The Inbox only shows your own mailbox. Your teammates can't see your Inbox, and you can't see theirs. Emails synced to a candidate or contact are still shared with your team on that record's **Conversations** tab.
 
-## What you see in the Inbox
+## Choose which emails to show
 
-The Inbox shows conversations from your own connected mailbox only. Your teammates' conversations don't appear in your Inbox.
+Use the menu at the top of the conversation list to switch between two views:
 
-Connekt syncs only emails to or from candidates and contacts in your workspace. Emails with people who aren't in Connekt don't appear. See [How email sync works](/integrations/connecting-email#how-email-sync-works).
+| View | What it shows |
+|---|---|
+| **All mail** | Everything in your mailbox, including people who aren't in Connekt. This is the default. |
+| **Linked to CRM** | Only conversations with candidates and contacts in your workspace. |
 
-The conversation list shows each person's name, the latest message, and a dot for unread threads. Opening a conversation marks it as read.
+Connekt remembers your choice in this browser. Switching views clears your filters.
 
-- Use **Search conversations...** to find a thread by the person's name.
-- Use the filter chips to narrow the list. **All** shows every conversation. **Replied** and **Opted out** show people in your [email sequences](/outreach/email-sequences) who replied or unsubscribed.
+<Note>
+  If you don't see the menu, your Inbox shows **Linked to CRM** only.
+</Note>
+
+### Inbox, Unread and Sent
+
+The tabs under the menu narrow the list:
+
+- **Inbox** shows your incoming conversations.
+- **Unread** shows conversations you haven't read. The tab shows how many there are.
+- **Sent** shows emails you sent. In **Linked to CRM**, it shows emails that are still waiting on a reply.
+
+### Gmail categories
+
+If you use Gmail with inbox categories turned on, **All mail** also shows **Primary**, **Promotions**, **Social**, **Updates** and **Forums**, just like Gmail. **Primary** is selected first. Categories don't show on the **Sent** tab, and Outlook accounts don't have them.
+
+### Filter conversations
+
+In **Linked to CRM**, click the filter icon to narrow the list:
+
+- **Email type**: **All emails**, **Sequence emails** (conversations from your [email sequences](/outreach/email-sequences)) or **Direct emails**.
+- **Sequence activity**: **Any**, **Opened** or **Opted out**.
+
+Active filters show as chips after **Filtered by**. Click the **x** on a chip to clear it.
+
+### Search
+
+Type in the search box at the top of the list.
+
+- In **All mail**, **Search mail** searches your mailbox, like searching in Gmail or Outlook.
+- In **Linked to CRM**, **Search name, company or subject** matches the person's name, their company and the subject.
+
+## The conversation list
+
+Each row shows the person's name, their company (or email address if they aren't in Connekt), the subject, the start of the latest message and when it arrived. Unread conversations are bold and have a dot. If the person is in one of your sequences, the row also shows the sequence and their enrollment status.
+
+Hover over a row for quick actions:
+
+- **Reply** opens the conversation with the reply box ready.
+- **View profile** opens their candidate or contact record. It appears when the person is in Connekt.
+- **More actions** has **Add as contact** and **Add as candidate**. It appears when the person isn't in Connekt yet.
+
+Opening a conversation marks it as read.
 
 ## Read a conversation
 
-Click a conversation to open the thread. Messages you sent appear on the right, and messages you received appear on the left. Click an attachment to preview it.
+Click a conversation to open the thread. Older messages are collapsed. Click **View earlier messages** to expand them. Click an attachment to preview it.
 
-The header shows the person's name, title and company. Click **View profile** to open their candidate or contact record.
+The header shows the person's name, title and company, and these actions:
 
-If the person is enrolled in one of your sequences, a bar under the header shows the sequence name and their enrollment status. Click the sequence name to open it.
+| Action | What it does |
+|---|---|
+| **Mark as unread** | Marks the conversation as unread and closes it. Only in **All mail**. |
+| **Archive** | Archives the conversation in your mailbox. Only in **All mail**. |
+| **View profile** | Opens the person's candidate or contact record. |
+| **Add to CRM** | Choose **Add as contact** or **Add as candidate** to create a record for someone who isn't in Connekt yet. The form opens with their name and email filled in. |
+
+If the person is enrolled in one of your sequences, the header shows the sequence name and their enrollment status, such as **Sent 2 of 4**. Click the sequence name to open it. See [Enrollment statuses](/outreach/email-sequences#enrollment-statuses).
+
+<Tip>
+  When you add someone to the CRM, Connekt looks through connected mailboxes for past emails with their address and files them on the new record.
+</Tip>
 
 ## Reply to a conversation
 
 <Steps>
   <Step title="Open the reply box">
-    Click **Reply to** at the bottom of the thread.
+    Click **Reply** under the latest message. If other people were on the last message, you can click **Reply all** instead.
   </Step>
-  <Step title="Check the subject and recipients">
-    Connekt fills in the subject with **Re:** and the original subject. If other people were copied on the last message, Connekt adds them to **Cc** for you. Click **Cc/Bcc** to add more people. Separate several addresses with commas.
+  <Step title="Check the recipients and subject">
+    The **To** field is filled in for you, and you can edit it. Separate several addresses with commas. **Reply all** adds the other people to **Cc**. Click **Cc/Bcc** to add more people. The subject starts with **Re:** and the original subject.
   </Step>
   <Step title="Write your reply">
     Type your message, or click **Templates** and choose a template. Click **Attach file** to add attachments.
@@ -56,10 +110,13 @@ If the person is enrolled in one of your sequences, a bar under the header shows
 
 <Steps>
   <Step title="Start a new email">
-    Click **Compose** at the top of the conversation list.
+    Click **Compose** at the top of the conversation list. The **Compose email** dialog opens.
   </Step>
-  <Step title="Choose the recipient">
-    Choose **Candidate** or **Contact**, then search for the person and select them. To pick someone else, click **Change**.
+  <Step title="Add recipients">
+    In **To:**, type a name or email address and pick a candidate or contact from the list. To email someone who isn't in Connekt, type their full email address and choose **Send to this address**. Press Enter, a comma or Tab to add each person.
+  </Step>
+  <Step title="Choose Work or Personal">
+    If a person has both a work and a personal email, click their chip and choose **Work** or **Personal**. Candidates start on their personal email, and contacts on their work email.
   </Step>
   <Step title="Write the email">
     Enter a **Subject** and your message. Add **Cc/Bcc**, a template or attachments if you need them.
@@ -69,9 +126,27 @@ If the person is enrolled in one of your sequences, a bar under the header shows
   </Step>
 </Steps>
 
-For candidates, Connekt sends to the personal email first, then the work email. For contacts, it sends to the work email first, then the personal email. If the record has no email address, you can't send.
+An email can go to at most 50 people, counting **To**, **Cc** and **Bcc** together. If your Inbox shows **Linked to CRM** only, you can only pick candidates and contacts from the list.
 
 You can also email someone from their record. Open the **Conversations** tab on a candidate or contact and click **Compose**.
+
+### If you can't send
+
+While **Send** is unavailable, a hint next to it tells you why:
+
+| Hint | What to do |
+|---|---|
+| **Connect your Google or Microsoft account to send email** | Connect your account. See [Connect your email and calendar](/integrations/connecting-email). |
+| **Add a recipient to send** | Add at least one person in **To:**. |
+| **(Name) has no email on file** | Add an email address to the person's record, or remove them. |
+| **Add a subject to send** | Enter a subject. |
+| **Write a message to send** | Type your message. |
+
+If a person's chip shows **no email** in red, their record has no email address. In the search list, **Email not visible with your access** means you can't see that person's email address.
+
+## Track opens and clicks
+
+The **Track opens and clicks** checkbox below the message is on by default. Tracked emails show when they were opened and which links were clicked. See [Email tracking](/outreach/email-tracking).
 
 ## Use email templates
 

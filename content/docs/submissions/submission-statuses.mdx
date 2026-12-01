@@ -51,7 +51,7 @@ Every submission has a status that shows where the candidate is in the hiring pr
 
 ## Change a submission's status
 
-You can change the status in three places. In each one, the change saves as soon as you pick a status. There's no **Save** button and no note field.
+You can change the status in three places. In each one, the change saves as soon as you pick a status. The only exception is a closing status, which asks for a reason first.
 
 <Tabs>
   <Tab title="Job Submissions tab">
@@ -60,13 +60,13 @@ You can change the status in three places. In each one, the change saves as soon
         Go to **Jobs**, open the job and click the **Submissions** tab.
       </Step>
       <Step title="Click the status">
-        In the **Interview Stage** column, click the candidate's status badge.
+        In **Table** view, click the candidate's status badge in the **Interview Stage** column. In **Kanban** view, drag the candidate's card to another column.
       </Step>
       <Step title="Pick the new status">
-        Choose a status from the **Update Status** menu.
+        In **Table** view, choose a status from the **Update Status** menu.
       </Step>
     </Steps>
-    You need the **Edit Jobs** permission. The menu is disabled if the job isn't **Open**, **In Progress** or **Partially Filled**.
+    Use the **Table** and **Kanban** buttons above **Candidate Submissions** to switch views. You need the **Edit Jobs** permission. The menu is disabled if the job isn't **Open**, **In Progress** or **Partially Filled**.
   </Tab>
   <Tab title="Candidate Submissions tab">
     <Steps>
@@ -91,9 +91,11 @@ You can change the status in three places. In each one, the change saves as soon
         In **Table** view, click the badge in the **Status** column and pick a status. In **Kanban** view, drag the card to another column.
       </Step>
     </Steps>
-    You need the **Manage Deal Pipeline** permission. If you choose **Process Ended**, Connekt asks you to confirm, because the candidate leaves the active pipeline.
+    You need the **Manage Deal Pipeline** permission.
   </Tab>
 </Tabs>
+
+When you move a submission to **Rejected**, **Withdrawn**, **Offer Declined** or **Process Ended**, Connekt asks for the reason the candidate left. Pick a **Reason** and click **Save reason**. See [Record why a candidate left](/submissions/pipeline-board#record-why-a-candidate-left).
 
 When a status changes to **Offer Accepted** or **Hired**, Connekt shows a message that the submission is ready for placement conversion. On the **Submissions** tabs, that message has a **Create Placement** button.
 

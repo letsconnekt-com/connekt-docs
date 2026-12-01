@@ -1,7 +1,7 @@
 ---
 title: "Reviewing meetings, summaries and transcripts"
 sidebarTitle: "Reviewing meetings"
-description: "Find recorded meetings, read and regenerate AI summaries, search the transcript, ask AI about a call, translate it and download the files."
+description: "Find recorded meetings, read and regenerate AI summaries, add your own notes, search the transcript, ask AI about a call, translate it and download the files."
 ---
 
 Every recording you can access appears on the **Meetings** page. Open a meeting to watch the recording, read the AI summary and transcript, check which questions were covered and ask AI about the call.
@@ -12,21 +12,23 @@ Click **Meetings** in the sidebar. The page is titled **Meeting Notes** and show
 
 - **Search by title**: type in the search box to filter by meeting title.
 - **Source**: filter by **All Sources**, **Stealth**, **Meeting Bot** or **Uploaded**.
-- **Load more**: the page shows 12 meetings at a time. Click **Load more** to see older ones.
+- **Pages**: the page shows 25 meetings at a time. Use the page controls at the bottom to see older meetings or show more per page.
 
-Each card shows a source badge (**Stealth**, **Meeting Bot**, **Uploaded** or **Mobile App**) and a **Shared** badge if the meeting has been shared with teammates.
+Each card shows a source badge (**Stealth**, **Meeting Bot**, **Uploaded** or **Mobile App**) and a **Shared** badge if the meeting has been shared with teammates. Meetings recorded without video show **Audio only** or **Transcript only**. Meetings the notetaker recorded from your calendar use the **Meeting Bot** label.
+
+If your calendar is connected, the **Coming up from your calendar** strip at the top lists today's remaining video calls, with a switch to send the notetaker to each one. See [Notetaker auto-join](/meetings/notetaker-auto-join).
 
 ### Meeting statuses
 
 Meetings that aren't finished yet show a status badge on the card and a banner on the detail page.
 
-| Status | What it means |
-| --- | --- |
-| **Recording** | The recording is still in progress. The transcript and summary appear once it finishes. |
-| **Processing** | Connekt is transcribing and summarising the recording. This can take a few minutes. |
-| **Completed** | The meeting is ready. No badge is shown. |
-| **Failed** | The recording couldn't be processed. The banner explains why, where possible. |
-| **Interrupted** | Connekt stopped receiving the recording partway through, for example after a dropped connection or a browser crash. |
+| Status | Banner on the meeting | What it means |
+| --- | --- | --- |
+| **Recording** | **Recording in progress** | The recording is still in progress. The transcript and summary appear once it finishes. |
+| **Processing** | **Finishing up** | Connekt is transcribing and summarising the recording. This can take a few minutes. |
+| **Completed** | None | The meeting is ready. No badge is shown. |
+| **Failed** | **Recording failed** | The recording couldn't be processed. The banner explains why, where possible. |
+| **Interrupted** | **Recording interrupted** | Connekt stopped receiving the recording partway through, for example after a dropped connection or a browser crash. |
 
 A completed meeting can also show **Recording saved with issues**. This means part of the recording had a problem, for example the video has no sound, but the transcript is complete. See [Troubleshooting](/meetings/troubleshooting).
 
@@ -36,19 +38,33 @@ Click a meeting card to open it. Click **Back to Notes** to return to the list.
 
 ### Recording and title
 
-The video player sits at the top. To rename the meeting, click its title, type a new one and press Enter.
+The video player sits at the top. Until the video is ready, you see one of these instead:
+
+| Message | What it means |
+| --- | --- |
+| **Uploading recording** or **Processing recording** | The video appears in a few minutes. The transcript may already be ready. |
+| **Recording unavailable** | The video couldn't be processed. The transcript is saved. |
+| **Transcript only** | The meeting was recorded as transcript only, so no audio or video was kept. |
+
+When a meeting finishes processing, Connekt gives it a short title written by AI, based on the people, companies and topics discussed. Meetings the notetaker joins from your calendar keep the calendar event's title. To rename a meeting, click its title, type a new one and press Enter.
 
 ### AI summary
 
-The **AI summary** card shows the summary for the selected template.
+The **AI summary** card shows the summary for the selected template. It's written from the transcript and the organizer's notes.
 
 - **Switch template**: pick another template from the dropdown to see the meeting summarised a different way. Connekt generates it the first time and remembers it. Click **New template** to create one. See [Summary templates](/meetings/summary-templates).
 - **Regenerate**: click **Regenerate** to write a fresh summary with the selected template.
 - **Copy**: click the copy icon to copy the summary to your clipboard.
 
+### Your notes
+
+The organizer can type their own notes in the **Your notes** card. Click **Write notes** to start. Notes save automatically as you type, and the card shows **Saving…** and then **Saved**.
+
+The AI summary uses these notes alongside the transcript. If you change your notes after the summary was written, click **Regenerate summary** to include them. Other people who can see the meeting can read the notes but not edit them.
+
 ### Attendees
 
-The **Attendees** card lists the people Connekt identified on the call, from your Google Calendar event or from the names shown in the meeting.
+The **Attendees** card lists the people Connekt identified on the call, from the calendar invite or from the names shown in the meeting.
 
 ### Question coverage
 
@@ -64,8 +80,9 @@ Below the summary you'll also find **Linked Records**, **Suggested by AI** and *
 
 The **Transcript** tab on the right shows the full conversation with speaker names. For recorded calls, each line also shows a timestamp.
 
+- **Search**: type in **Search transcript...** to highlight every match. Use the arrows to move to the next or previous match, and the × to clear the search.
 - **Jump to a moment**: click any line to play the video from that point. The line being spoken is highlighted as the video plays.
-- **Rename a speaker**: hover over a speaker's name, click the pencil icon, type the correct name and press Enter. Every line from that speaker updates. Only the meeting organizer can rename speakers.
+- **Rename a speaker**: hover over a speaker's name, click the pencil icon, type the correct name and press Enter. Every line from that speaker updates. Only the meeting organizer can rename speakers. If you're viewing a translation, switch back to the original language first.
 
 ## Ask AI about the meeting
 
@@ -79,14 +96,17 @@ When a meeting has a transcript, a language button appears at the top of the pag
   The first language you pick becomes the meeting's translation language. After that, the button switches between the original and that language only.
 </Note>
 
-## Download and copy
+## Share, download and copy
 
-Click the **⋯** menu at the top of the meeting for these options:
+Click **Share** at the top of the meeting to give teammates access or create a public link. See [Sharing and privacy](/meetings/sharing-and-privacy).
+
+Click the **⋯** menu next to it for these options:
 
 - **Download transcript**: saves the transcript as a `.txt` file.
 - **Copy full transcript**: copies the transcript to your clipboard.
-- **Download video**: saves the recording as an `.mp4` file.
-- **Share meeting**: creates a public link. See [Sharing and privacy](/meetings/sharing-and-privacy).
+- **Download video**: saves the recording as an `.mp4` file. This is greyed out when the meeting has no video.
+- **Linked records**: link the meeting to candidates, companies, contacts and jobs. Organizer only. See [Linking and AI actions](/meetings/linking-and-ai-actions).
+- **Delete meeting**: organizer only. See [Delete a meeting](/meetings/sharing-and-privacy#delete-a-meeting).
 
 If you translated the meeting, the transcript you download or copy is in the language you're viewing.
 

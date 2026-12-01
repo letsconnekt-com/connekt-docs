@@ -1,18 +1,18 @@
 ---
 title: "Custom fields and field configuration"
 sidebarTitle: "Custom fields"
-description: "Add custom fields to candidates, companies, contacts, jobs and placements, and hide, require, rename or reorder built-in fields and sections."
+description: "Add custom fields to candidates, companies, contacts, jobs and placements, let AI fill a field for you, and hide, require, rename or reorder built-in fields and sections."
 ---
 
-**Settings → Field Configuration** controls the fields on your records. You can add custom fields to capture data that Connekt doesn't track by default, such as visa status or a contract tier. You can also adjust the built-in system fields: hide them, make them required, and rename or reorder their sections.
+**Settings → Fields** controls the fields on your records. You can add custom fields to capture data that Connekt doesn't track by default, such as visa status or a contract tier. You can also adjust the built-in system fields: hide them, make them required, and rename or reorder their sections.
 
 <Note>
-  Field Configuration needs the **System Administration** permission. Super Admins and Admins have it by default.
+  **Settings → Fields** needs the **System Administration** permission. Super Admins and Admins have it by default.
 </Note>
 
 ## Choose a record type
 
-1. Go to **Settings → Field Configuration**.
+1. Go to **Settings → Fields**.
 2. Pick the record type at the top: **Candidates**, **Companies**, **Contacts**, **Jobs** or **Placements**.
 
 The page lists the system fields for that record type, grouped by section, plus any custom fields. Use **Search fields…** to find a field quickly.
@@ -36,7 +36,7 @@ The page lists the system fields for that record type, grouped by section, plus 
     Depending on the type, add a placeholder, the options for a dropdown or multi-select, or the target module for a relation. You can also set a default value.
   </Step>
   <Step title="Set the options">
-    Turn on **Required field** if people must fill it in before saving the record. Leave **Show this field to AI search & chat** on if Ask AI should be able to use this field.
+    Turn on **Required field** if people must fill it in before saving the record. Leave **Show this field to AI search & chat** on if Ask AI should be able to use this field. To have AI fill the field for you, see [AI-filled fields](#ai-filled-fields).
   </Step>
   <Step title="Save">
     Click **Create field**. The field is available on the record type straight away.
@@ -68,6 +68,60 @@ The page lists the system fields for that record type, grouped by section, plus 
 </Warning>
 
 If your workspace moves to a plan with a lower limit, your existing custom fields keep working. You can't create new ones until you're back under the limit.
+
+## AI-filled fields
+
+An AI-filled field fills itself in. You write a prompt that says what to look for, and AI reads each record's documents, notes and meetings to fill in the value. For example, a candidate field "Hands-on technologies" with the prompt "Technologies the candidate has actively worked with, hands-on only".
+
+### Set up an AI-filled field
+
+<Steps>
+  <Step title="Create or edit the field">
+    Go to **Settings → Fields**, pick the record type, and click **New custom field**, or open the **⋯** menu on an existing field and click **Edit field**.
+  </Step>
+  <Step title="Choose a supported field type">
+    AI can fill **Text**, **Text area**, **Number**, **Currency**, **Date**, **Dropdown**, **Multi-select** and **Toggle** fields.
+  </Step>
+  <Step title="Turn on Use AI to fill this column">
+    Turn on **Use AI to fill this column**.
+  </Step>
+  <Step title="Write the prompt">
+    In **Prompt**, describe what the AI should fill in, up to 2,000 characters. Be specific about what counts as evidence. The AI leaves the field empty when it finds no evidence.
+  </Step>
+  <Step title="Choose whether to fill existing records">
+    Leave **Fill existing records** on to fill the field for records you already have. Connekt does this in the background, newest records first. Turn it off to only fill new and updated records.
+  </Step>
+  <Step title="Save">
+    Click **Create field**, or save your changes.
+  </Step>
+</Steps>
+
+Each record type, such as Candidates or Jobs, can have one AI-filled field. If the record type already has one, you can't turn the switch on, and Connekt names the field that uses it. AI-filled fields work on **Candidates**, **Companies**, **Contacts**, **Jobs** and **Placements**.
+
+### When values are filled in
+
+Connekt fills in or updates the value when something the AI reads changes. For example, when someone:
+
+- Updates the record's details
+- Adds or edits a note on it
+- Uploads a document, such as a CV
+- Links a meeting to it, or a linked meeting finishes
+
+### Fill or stop filling existing records
+
+To fill the field for records you already have, go to **Settings → Fields**, pick the record type, and click **Backfill AI field**. Connekt fills the records in the background. To stop it, click **Stop backfill**.
+
+Like the rest of **Settings → Fields**, this needs the **System Administration** permission.
+
+### Edit an AI-filled value
+
+You can edit an AI-filled value on the record like any other field. Once someone edits a value by hand, the AI doesn't overwrite it for that record.
+
+### How AI-filled values are marked
+
+- In **Settings → Fields**, AI-filled fields show an **AI filled** label.
+- In list tables, the field's column heading shows a sparkles icon.
+- On a record, an AI-filled value shows a sparkles icon. Hover over it to see **Filled by AI** and the date.
 
 ## Manage custom fields
 

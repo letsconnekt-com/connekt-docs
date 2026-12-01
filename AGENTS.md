@@ -23,9 +23,18 @@ Match the labels in the Connekt app exactly:
 | **Projects** | Lists, Talent Pools |
 | **Share with Company** | Share with Client |
 | **Add …** (Add Candidate, Add Job) | Create … |
-| **Settings → Integrations** | Settings → Communication |
-| **Settings → Plan** / **Settings → Usage** | Billing |
-| **Settings → Data Import/Export** | Data Import |
+| **Settings → Connected accounts** | Settings → Integrations, Settings → Communication |
+| **Settings → Billing → Plan** / **Settings → Billing → Usage** | Settings → Plan, Settings → Usage |
+| **Settings → Users** | Settings → Manage Users |
+| **Settings → Roles & Permissions** | Settings → Permissions |
+| **Settings → Offices & Teams** | Settings → Organization (for teams), Settings → Offices |
+| **Settings → Organization** (profile, revenue reporting, default timezone, AI language, mobile app security) | Settings → Revenue & FX, Security → Screenshot Protection |
+| **Settings → Fields** | Field Configuration |
+| **Settings → Import & Export** | Data Import/Export, Data Import |
+| **Settings → API** | API Key, Zapier API Token |
+| **Settings → Meeting Templates** | Templates |
+| **Settings → Apps & Guides** | Downloads & Guides |
+| **Settings → Goals & Targets → Goals** / **Metric Targets** | Settings → Goals, Settings → Metric Targets |
 | **Meetings** / **Meeting Notes**, **Connekt Notetaker**, **Stealth**, **Meeting Bot** | Meeting Intelligence (except as the overview page) |
 
 ## Style preferences
@@ -46,8 +55,9 @@ Match the labels in the Connekt app exactly:
 - Free trial: 14 days, one seat (the person who signed up). Inviting teammates requires subscribing with a seat per person.
 - Mobile: iOS is live on the App Store; Android is coming soon.
 - Removed features, don't document: the Business Development pipeline, LinkedIn message sync, Talent Pools.
-- Email integration: synced emails stay in Connekt after an account is disconnected. Outlook can connect but can't send.
+- Email integration: synced emails stay in Connekt after an account is disconnected. Gmail and Outlook can both connect and send.
 - Outreach (email sequences) requires the Team plan.
+- Data retention: when a trial or subscription ends, workspace data is kept for 30 days, then deleted (`billing/data-retention.mdx`). Don't mention plan or internal exemptions.
 - Support: only `getting-started/getting-help.mdx` lists contact details (in-app chat and support@letsconnekt.com). Other pages link to it.
 - Pages about recording meetings (web Notetaker and mobile) must include the recording-consent warning.
 - Security claims: only what the marketing site states (2FA, role permissions, audit log, screenshot blocking on mobile, encryption in transit and at rest, daily backups). No SOC 2, GDPR or ISO claims.

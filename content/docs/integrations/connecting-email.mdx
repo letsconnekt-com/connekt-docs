@@ -1,68 +1,135 @@
 ---
-title: "Connect your email (Gmail or Outlook)"
-sidebarTitle: "Email"
-description: "Connect Gmail or Outlook to Connekt so emails with your candidates and contacts sync to their records automatically."
+title: "Connect your email and calendar"
+sidebarTitle: "Email and calendar"
+description: "Connect your Google or Microsoft account so Connekt can sync and send your email and show your calendar."
 ---
 
-Connect your email account so your conversations with candidates and contacts appear on their records in Connekt. You can connect a Gmail or Outlook account. Each team member connects their own mailbox, and you can connect one account at a time.
+Connect your Google or Microsoft account so Connekt can work with your email and calendar. With email connected, your conversations with candidates and contacts appear on their records, and you can send from the [Inbox](/outreach/using-the-inbox) and [Outreach](/outreach/email-sequences). With calendar connected, you see your events in Connekt, create meeting links and send the notetaker to your calls.
+
+Each team member connects their own account. You manage it in **Settings → Connected accounts**.
+
+## Before you start
+
+- **One account at a time.** You can connect one Google or one Microsoft account. It's used for both email and calendar.
+- **Google** works with Google Workspace and Gmail. You get Gmail email, Google Calendar and Google Meet links.
+- **Microsoft** works with Microsoft 365 and Outlook. You get Outlook email, Outlook calendar and Microsoft Teams links. Teams links need a work or school Microsoft 365 account. Personal Outlook.com accounts still get email and calendar.
+- Both Google and Microsoft accounts can sync and send email.
 
 ## Connect your account
 
 <Steps>
-  <Step title="Open Integrations">
-    Go to **Settings → Integrations**. The **Email** card shows your connection status.
+  <Step title="Open Connected accounts">
+    Go to **Settings → Connected accounts**. The **Email and calendar** section shows a card for **Google** and one for **Microsoft**.
   </Step>
-  <Step title="Start the connection">
-    Click **Connect** on the **Email** card, then click **Connect Email** in the dialog.
+  <Step title="Click Connect">
+    Click **Connect** on the provider you use.
   </Step>
-  <Step title="Choose your provider and sign in">
-    A sign-in window opens. Choose Google or Outlook, sign in to the account you want to sync, and grant the requested access.
+  <Step title="Choose what Connekt can use">
+    In the dialog, keep **Email**, **Calendar** or both selected. Both are selected by default, and you need at least one. You can add the other one later without connecting again.
+  </Step>
+  <Step title="Sign in">
+    Click **Continue to Google** or **Continue to Microsoft**. A sign-in window opens. Sign in to the account you want to use and allow the access it asks for.
   </Step>
   <Step title="Confirm the connection">
-    When the window closes, you see **Email account connected successfully!** Your account appears on the card, and the first sync starts.
+    When the window closes, you see **Google account connected** or **Microsoft account connected**, and your account card appears. The first sync starts straight away.
   </Step>
 </Steps>
 
 <Note>
-  Only one email account can be connected at a time. To switch accounts or providers, disconnect the current account first, then connect the new one.
+  Make sure your browser allows pop-ups from Connekt. If the sign-in window is blocked or you close it early, you see **Sign-in was cancelled or timed out**. Click **Connect** and try again.
 </Note>
 
-## Check your connection status
+## Your account card
 
-The **Email** card shows one of three statuses:
+The card shows your provider, the email address and a **Connected** or **Needs attention** badge. It has a row for **Email** and a row for **Calendar**, each with its own switch.
+
+### Email status
 
 | Status | What it means |
 |---|---|
-| **Connected** | Your account is connected and syncing normally. |
-| **Needs attention** | A sync failed, the account reported an error, or sending isn't enabled. Check the account row for details. |
-| **Not connected** | No email account is connected. |
+| **Connected. Sending is on.** | Email is connected, and you can send from Connekt. |
+| **Syncing now. Sending is on.** | A sync is running. |
+| **Synced 5 minutes ago. Sending is on.** | The last sync finished at the time shown. |
+| **Syncing, but sending isn't allowed yet.** | Emails sync, but you can't send. Click **Reconnect** and allow sending. |
+| **The last sync failed.** | Try syncing again with the sync button. If it keeps failing, reconnect. |
+| **Paused. Connekt isn't syncing or sending.** | You turned email off. Turn the switch back on to resume. |
+| **Not set up.** | You didn't choose email when you connected. Click **Add email**. |
 
-Under your account name, you also see the current sync state:
+### Calendar status
 
-| Sync state | What it means |
+| Status | What it means |
 |---|---|
-| **Pending sync** | The account is connected and waiting to sync. |
-| **Syncing...** | A sync is running now. |
-| **Synced** | The last sync finished. Connekt shows when it ran. |
-| **Sync failed** | The last sync didn't complete. The error appears below the account. |
-| **Paused** | Syncing is paused for this account. |
+| **Synced 5 minutes ago.** | Your calendar is connected. It may also show how many calendars Connekt reads, such as **2 calendars**. |
+| **Syncing your events.** | A calendar sync is running. |
+| **Paused. Events and auto-join are off.** | You turned calendar off. Turn the switch back on to resume. |
+| **Not set up.** | You didn't choose calendar when you connected. Click **Add calendar**. |
 
-The top of the page shows totals for **Messages**, **Conversations**, and **Last sync**.
+Click **Choose calendars** to pick which calendars Connekt shows. See [Using the calendar](/calendar/using-the-calendar).
 
-## Manage your connected account
+### Account actions
 
-Use the controls on your account row:
+- **Add email** or **Add calendar** adds the missing part to the same account. Sign in as the same account when asked. You don't need to connect again.
+- **Reconnect** or **Reauthenticate** signs you in to the same account again. Use it when sync has stopped or sending isn't allowed. Email or calendar pauses for a few seconds while it reconnects, and nothing is lost.
+- The email and calendar switches turn each part on or off. Turning one off stops Connekt using it. To revoke access completely, remove the account.
+- **Sync email now** (the refresh icon) appears while a sync is running or after a sync failed. Click it to sync straight away.
+- **Remove account** (the trash icon) disconnects the account. See [Remove your account](#remove-your-account).
 
-- **Sync this account** (the refresh icon) starts a sync straight away.
-- **Resume integration** (the play icon) appears when the account is **Paused**. Click it to restart syncing.
-- **Reauthenticate** lets you sign in to the same account again. Use it when the connection has expired or the account shows an error.
-- **Disconnect account** (the trash icon) removes the connection. Confirm in the dialog that opens.
+When email has been set up, the top of the page also shows totals for **Messages**, **Conversations** and **Last sync**.
+
+## If your provider signs Connekt out
+
+Sometimes Google or Microsoft ends Connekt's access to your account. Your card then shows **Google signed Connekt out of this account** or **Microsoft signed Connekt out of this account**. Sync stops, so new emails and meetings are missing and the notetaker won't auto-join.
+
+Click **Reconnect** and sign in to the same account. Connekt picks up where it left off.
+
+## Switch to the other provider
+
+Connekt uses one email and calendar account at a time. To move from Google to Microsoft, or the other way:
+
+<Steps>
+  <Step title="Start the switch">
+    On the other provider's card, click **Switch to Microsoft** or **Switch to Google**.
+  </Step>
+  <Step title="Confirm">
+    Read what happens, then click **Remove and connect Microsoft** (or **Google**). Connekt removes your current account first.
+  </Step>
+  <Step title="Connect the new account">
+    The **Connect** dialog opens for the new provider. Choose **Email**, **Calendar** or both, and sign in.
+  </Step>
+</Steps>
+
+To use a different account with the same provider, remove your current account first, then connect the new one.
+
+## Remove your account
+
+<Steps>
+  <Step title="Open Connected accounts">
+    Go to **Settings → Connected accounts**.
+  </Step>
+  <Step title="Remove the account">
+    On your account card, click the trash icon (**Remove account**).
+  </Step>
+  <Step title="Confirm">
+    Read what happens, then click **Remove account**.
+  </Step>
+</Steps>
+
+When you remove an account:
+
+- Outreach stops sending from that address, and active sequences pause.
+- Your calendar disappears from Connekt. The events stay in Google Calendar or Outlook.
+- Scheduled notetaker joins are cancelled.
+- Booking pages stop offering times until a calendar is connected again. See [Availability and booking pages](/calendar/availability-and-booking-pages).
+
+<Info>
+  Past emails, meeting notes and activity stay in Connekt. Only new emails and events stop syncing.
+</Info>
 
 ## How email sync works
 
-Connekt syncs new mail in near real time. It also runs a scheduled catch-up sync once a day.
+Connekt syncs new mail in near real time. It also runs a catch-up sync once a day.
 
-- **Only relevant mail syncs.** Connekt only syncs emails to or from the email address of an existing candidate or contact in your workspace. Personal emails and messages with unknown people aren't synced.
+- **Only relevant mail is saved to records.** Connekt files emails to or from the email address of a candidate or contact in your workspace. Emails with other people don't appear on records.
 - **Full history for known people.** On your first sync, Connekt brings in your past email history with every candidate and contact already in Connekt.
 - **Backfill for new records.** When you add a candidate or contact with an email address, Connekt looks back through connected mailboxes in your workspace for past emails with that address.
 - **Work and personal addresses both count.** Connekt matches on both the work email and the personal email on a record.
@@ -77,56 +144,31 @@ Connekt syncs new mail in near real time. It also runs a scheduled catch-up sync
 - Synced emails are shared with your team. Anyone who can see the record can see its conversations, not just the person whose mailbox they came from.
 - Emails you send are also logged on the record's **Activity** timeline. If the contact belongs to a company, the email also appears on that company's **Activity** timeline.
 
-You can also see all your candidate and contact conversations in one place in the Inbox. See [Using the inbox](/outreach/using-the-inbox).
-
-## Sending email from Connekt
-
-Your connected account is also used to send email from Connekt, such as Outreach sequences and Inbox replies.
-
-If your connection doesn't have sending access, a **Sending not enabled** banner appears on the Integrations page. Click **Upgrade connection** and sign in to the same account again to grant sending access.
-
-<Warning>
-  Sending from Connekt currently works with Gmail only. You can connect Outlook to sync your emails, but Outlook accounts can't send Outreach sequence emails or reply and compose from Connekt. Outlook conversations on a record are read-only. See [Email sequences](/outreach/email-sequences).
-</Warning>
-
-## Disconnect your email
-
-<Steps>
-  <Step title="Open Integrations">
-    Go to **Settings → Integrations**.
-  </Step>
-  <Step title="Disconnect the account">
-    On your account row, click **Disconnect account** (the trash icon).
-  </Step>
-  <Step title="Confirm">
-    Confirm in the dialog.
-  </Step>
-</Steps>
-
-<Info>
-  Emails that have already synced stay in Connekt after you disconnect. Only new emails stop syncing.
-</Info>
+Your full mailbox, including people who aren't in Connekt, is in the [Inbox](/outreach/using-the-inbox). Only you can see your Inbox.
 
 ## Troubleshooting
 
 <AccordionGroup>
-  <Accordion title="The status says Needs attention">
-    Look at the account row for a **Sync failed** state or an error message. Click **Reauthenticate** and sign in to the same account again. If the **Sending not enabled** banner appears, click **Upgrade connection**.
+  <Accordion title="The card says Needs attention">
+    Look at the card for a signed-out message or a failed sync. Click **Reconnect** or **Reauthenticate** and sign in to the same account again.
+  </Accordion>
+  <Accordion title="Your browser blocked the sign-in window">
+    Allow pop-ups for Connekt in your browser, then click **Connect** again.
+  </Accordion>
+  <Accordion title="I picked a different account when reconnecting">
+    Connekt keeps one account. When you add email or calendar, or reconnect, sign in as the account already shown on the card. To use a different account, remove the current one first.
+  </Accordion>
+  <Accordion title="Microsoft Teams links aren't created">
+    Teams links need a work or school Microsoft 365 account. Personal Outlook.com accounts still get email and calendar, but not Teams links.
   </Accordion>
   <Accordion title="An email with a candidate or contact isn't showing">
-    Check that the person's email address on their Connekt record matches the address they emailed from. Connekt only syncs mail with addresses already saved on a candidate or contact. You can also click **Sync this account** to run a sync straight away.
-  </Accordion>
-  <Accordion title="I see &quot;Email connection cancelled or timed out&quot;">
-    The sign-in window closed before the connection finished. Click **Connect** again and complete the sign-in. Make sure your browser allows pop-ups from Connekt.
-  </Accordion>
-  <Accordion title="I see &quot;Missing account information for this integration&quot;">
-    Connekt can't reauthenticate this account. Disconnect it, then connect it again from scratch.
+    Check that the person's email address on their Connekt record matches the address they emailed from. Connekt only files mail on records with matching addresses.
   </Accordion>
   <Accordion title="An attachment is missing from a synced email">
     Attachments over 25 MB aren't synced. Open the email in Gmail or Outlook to get the file.
   </Accordion>
-  <Accordion title="I can't send or reply from Connekt">
-    Sending needs a connected Gmail account with sending access. If you use Outlook, you can read synced emails but can't send from Connekt. If you use Gmail and see **Sending not enabled**, click **Upgrade connection**.
+  <Accordion title="I can't send from Connekt">
+    Check that **Email** is on and the status says **Sending is on**. If it says sending isn't allowed yet, click **Reconnect** and allow sending.
   </Accordion>
 </AccordionGroup>
 

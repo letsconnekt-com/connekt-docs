@@ -1,7 +1,9 @@
 {
   "title": "アカウントとセキュリティ",
   "pages": [
+    "signing-in",
     "profile-and-email-signature",
+    "language",
     "security-and-2fa",
     "security-faq"
   ]

@@ -1,0 +1,183 @@
+---
+title: "Connect AI apps to Connekt (MCP)"
+sidebarTitle: "Connect AI apps (MCP)"
+description: "Connect Claude, Claude Code, Cursor, VS Code and other AI apps to your Connekt data with MCP. Approve the connection, manage connected apps and create personal keys."
+---
+
+MCP (Model Context Protocol) lets AI apps such as Claude, Cursor and VS Code look things up in Connekt while you chat with them. For example, you can ask Claude "Which of our open jobs have no submissions yet?" or "Summarise the notes on Jane Tan" and it answers from your Connekt data.
+
+<Info>
+  Connecting AI apps needs the **Team or Business plan**. Anyone in the workspace can connect their own apps. See [Plans compared](/billing/plans-compared).
+</Info>
+
+## What a connected app can do
+
+- **It's read-only.** A connected app can look up candidates, jobs, companies, contacts, notes and reports, but it can't change anything in Connekt.
+- **It acts as you.** The app sees only what your role allows. If your role can only see your own contacts or your assigned jobs, so can the app.
+- **It's personal.** Each person connects their own apps. Your connections don't give anyone else access.
+
+A connected app can:
+
+| It can | For example |
+|---|---|
+| Check who it's connected as | Your name, role and which areas you can view |
+| Count, list and break down records | "How many candidates did we add this month, by source?" |
+| Total up placements and fees | "What's our total fee value this year, by quarter?" |
+| Rank recruiters, companies and jobs | "Which recruiters made the most placements this year?" |
+| Show the submission funnel | "How many submissions reached interview last month?" |
+| Find companies without active jobs | "Which clients have no open roles right now?" |
+| Search records by meaning | "Find candidates with experience in payments compliance" |
+| Get a candidate, job, company or contact | "Show me the profile of candidate Jane Tan" |
+| Read notes on a record | "What did we last discuss with Acme Corp?" |
+
+## Open the MCP settings
+
+Go to **Settings → MCP**. The page has four parts:
+
+- **MCP server address**: the address AI apps use to reach Connekt, with a copy button. Copy it from here when an app asks for it.
+- **Connect an app**: setup steps for each AI app.
+- **Connected apps**: apps you've approved by signing in.
+- **Personal keys**: keys for apps that can't sign in.
+
+On the Pro plan, **MCP** shows a lock and a link to view plans.
+
+## Connect an app
+
+Under **Connect an app**, pick your AI app to see its steps. Most apps sign in with your Connekt account, so you don't need a key.
+
+<Tabs>
+  <Tab title="Claude">
+    Use these steps for Claude on the web or the Claude desktop app.
+
+    1. In Claude, open **Customize**, then **Connectors**, then **Add custom connector**.
+    2. Paste the MCP server address you copied from **Settings → MCP**.
+    3. Sign in with your Connekt account when asked, then approve the connection. See [Approve the connection](#approve-the-connection).
+  </Tab>
+  <Tab title="Claude Code">
+    1. On **Settings → MCP**, select **Claude Code** and copy the command shown.
+    2. Run it in your terminal.
+    3. In Claude Code, run `/mcp`, select **connekt** and choose to authenticate.
+    4. Sign in with your Connekt account in the browser, then approve the connection.
+  </Tab>
+  <Tab title="Cursor">
+    Cursor connects with a personal key.
+
+    1. On **Settings → MCP**, select **Cursor** and click **Add to Cursor**.
+    2. Connekt creates a personal key named "Cursor" that lasts 90 days, and opens Cursor so you can add Connekt.
+    3. If Cursor doesn't open, click **Open Cursor** in the **Your key is ready** window, or copy the configuration shown there into `~/.cursor/mcp.json`.
+
+    To set it up by hand instead, copy the configuration under **Set it up by hand** into `~/.cursor/mcp.json`, and replace `YOUR_MCP_KEY` with one of your [personal keys](#personal-keys).
+  </Tab>
+  <Tab title="VS Code">
+    VS Code connects with a personal key.
+
+    1. On **Settings → MCP**, select **VS Code** and click **Add to VS Code**.
+    2. Connekt creates a personal key named "VS Code" that lasts 90 days, and opens VS Code so you can add Connekt.
+    3. If VS Code doesn't open, click **Open VS Code** in the **Your key is ready** window, or copy the configuration shown there into `.vscode/mcp.json`.
+
+    To set it up by hand instead, copy the configuration under **Set it up by hand** into `.vscode/mcp.json`, and replace `YOUR_MCP_KEY` with one of your [personal keys](#personal-keys).
+  </Tab>
+  <Tab title="Other app">
+    You can connect any app that supports remote MCP servers.
+
+    1. Copy the MCP server address from **Settings → MCP** and add it in your app.
+    2. If the app supports signing in (OAuth) for remote MCP servers, sign in with your Connekt account and approve the connection.
+    3. If it doesn't, create a [personal key](#personal-keys) and set it in the app as a Bearer token.
+  </Tab>
+</Tabs>
+
+<Note>
+  ChatGPT shows **Coming soon**. It can't connect to Connekt yet.
+</Note>
+
+<Warning>
+  The key in the **Your key is ready** window is only shown once. Copy it before you close the window if you need it again.
+</Warning>
+
+## Approve the connection
+
+When an app signs in with your Connekt account, Connekt opens a page titled **Connect *app name* to Connekt**. It shows:
+
+- The account you're signed in as
+- That the app can view your Connekt records (candidates, jobs, companies, contacts, notes and reports) as you, limited to what your role allows
+- That the app can't change anything in Connekt
+
+Click **Approve** to connect the app, or **Deny** to refuse. Connekt then sends you back to the app.
+
+If you're not signed in to Connekt, you're asked to sign in first. If your account has two-factor authentication turned on, complete the 2FA check when you sign in before you approve.
+
+<Note>
+  If the page says **Your plan does not include API access**, your workspace is on a plan without MCP. Upgrade, then start the connection again from the app. If it says **Connection cancelled**, the app isn't one Connekt can connect to, and nothing was shared with it.
+</Note>
+
+## Manage connected apps
+
+**Connected apps** lists the apps you've approved, with the date you connected each one. Each app acts as you and can only see what your role allows.
+
+To disconnect an app:
+
+1. Click **Revoke** next to the app.
+2. Click **Revoke access** to confirm.
+
+The app loses access straight away. It can ask to connect again later, and you'd need to approve it again.
+
+## Personal keys
+
+Personal keys are for apps that can't sign in with your Connekt account. Each key acts as you and can only see what your role allows.
+
+### Create a key
+
+<Steps>
+  <Step title="Start a new key">
+    Under **Personal keys**, click **Create key**.
+  </Step>
+  <Step title="Name it">
+    Enter a **Name** you'll recognise, such as the app or device it's for. For example, "Claude Code on my laptop".
+  </Step>
+  <Step title="Choose when it expires">
+    Under **Expires after**, pick **30 days**, **90 days**, **180 days** or **365 days**. The default is 90 days.
+  </Step>
+  <Step title="Copy the key">
+    Click **Create key**. Connekt shows the key in **Copy your new key**. Click **Copy key** and store it somewhere safe, then click **Done**.
+  </Step>
+</Steps>
+
+<Warning>
+  Connekt shows the full key only once. If you lose it, revoke the key and create a new one.
+</Warning>
+
+You can have up to 10 active keys at a time.
+
+### Check and revoke keys
+
+The **Personal keys** list shows each key's status (**Active**, **Expired** or **Revoked**), when it was created, when it was last used and when it expires.
+
+To revoke a key:
+
+1. Click **Revoke** next to the key.
+2. Click **Revoke key** to confirm.
+
+The key stops working straight away. Any app using it needs a new key.
+
+<Tip>
+  Revoke a key straight away if a device is lost or you think someone else has the key.
+</Tip>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="I can't open Settings → MCP">
+    MCP needs the Team or Business plan. On the Pro plan, the page shows a lock. Ask your administrator to upgrade in **Settings → Billing → Plan**.
+  </Accordion>
+  <Accordion title="The app says it can't find something I can see in Connekt">
+    The app sees only what your role allows, the same as you do in Connekt. Check that it's connected as you by asking it "Who am I in Connekt?".
+  </Accordion>
+  <Accordion title="The app stopped working">
+    The key may have expired or been revoked, or the app's access was revoked. Check **Connected apps** and **Personal keys** on **Settings → MCP**, then reconnect the app or create a new key.
+  </Accordion>
+  <Accordion title="The app asked me to change a record">
+    Connected apps are read-only. Make changes in Connekt itself.
+  </Accordion>
+</AccordionGroup>
+
+Need more help? See [Getting help](/getting-started/getting-help).

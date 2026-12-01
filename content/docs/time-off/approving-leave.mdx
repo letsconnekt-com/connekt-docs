@@ -1,13 +1,13 @@
 ---
 title: "Approving leave requests"
 sidebarTitle: "Approve leave"
-description: "See who can approve leave in Connekt based on roles and teams, then approve or reject requests from the Leave Requests tab in Time Off."
+description: "See who can approve leave in Connekt based on roles, teams and delegations, then approve or reject requests from the Leave Requests tab in Time Off."
 ---
 
-Leave approvals follow your role and your team structure. Admins can approve most requests. Managers and Operations users approve requests from the teams they manage in **Settings → Organization**.
+Leave approvals follow your role and your team structure. Admins can approve most requests. Manager and Operations users approve requests from members of the teams they manage in **Settings → Offices & Teams**, and from teams they cover through a delegation.
 
 <Info>
-  Time Off needs the **Team** plan or higher. Teams are set up in [Teams and hierarchy](/team/teams-and-hierarchy).
+  Time Off needs the **Team** plan or higher. Teams are set up in [Offices and teams](/team/teams-and-hierarchy).
 </Info>
 
 ## Who can approve whose leave
@@ -16,15 +16,17 @@ Leave approvals follow your role and your team structure. Admins can approve mos
 |---|---|
 | **Super Administrator** | Anyone's. |
 | **Administrator** | Anyone's, except a Super Administrator's. |
-| **Operations** | People on teams where you're a manager. You can't approve Administrators, Super Administrators or other Operations users. |
-| **Manager** | People on teams where you're a manager. |
+| **Operations** | Members of teams where you're a team manager, or that you cover as a delegate. You can't approve Administrators, Super Administrators or other Operations users. |
+| **Manager** | Members of teams where you're a team manager, or that you cover as a delegate. |
 | Any other role | No one. |
 
 Nobody can approve their own request.
 
 <Note>
-  Being a team manager in **Settings → Organization** is different from having the **Manager** role. Operations and Manager users need both: the role, and a manager spot on the requester's team.
+  Being a team manager in **Settings → Offices & Teams** is different from having the **Manager** role. Operations and Manager users need both: the role, and a team manager spot on the requester's team, or an active delegation from that team's manager. Office leaders don't get approval rights from leading an office.
 </Note>
+
+While a delegation is active, the delegate can approve requests from members of the delegator's teams. The delegator can still approve them too. See [Delegating leave approvals](/time-off/delegating-approvals).
 
 ## Find requests to review
 
@@ -41,9 +43,9 @@ Each row shows the dates, the requester, the leave type, the number of days and 
 
 ## Approve a request
 
-On a **Pending** row, click **Approve**.
+On a **Pending** row, click **Approve**. You can only approve pending requests.
 
-The days are taken from the person's balance, and they get a notification.
+The days are taken from the person's balance when you approve, not when they submit. The person gets a notification.
 
 <Warning>
   Connekt checks the balance again when you approve. If the person no longer has enough days, the approval fails.

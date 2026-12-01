@@ -3,6 +3,7 @@
   "pages": [
     "meeting-intelligence",
     "recording-meetings",
+    "notetaker-auto-join",
     "reviewing-meetings",
     "linking-and-ai-actions",
     "summary-templates",

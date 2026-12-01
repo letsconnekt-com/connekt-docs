@@ -46,7 +46,7 @@ You request leave from **Time Off** in the sidebar. Connekt shows how many worki
 
 ## Who approves your request
 
-Your request goes to whoever can approve it under your workspace's team structure. Usually that's a manager of your team in **Settings → Organization**, or an Administrator. See [Approving leave requests](/time-off/approving-leave) for the full rules.
+Your request goes to whoever can approve it under your workspace's team structure. Usually that's a team manager of your team in **Settings → Offices & Teams**, someone covering for them, or an Administrator. See [Approving leave requests](/time-off/approving-leave) for the full rules.
 
 Click **View Hierarchy** on the Time Off page to see which roles can approve which requests.
 
@@ -55,7 +55,7 @@ Click **View Hierarchy** on the Time Off page to see which roles can approve whi
 Your **Overview** tab shows:
 
 - **Total available days** across all your leave types.
-- Your balance for each leave type: **Granted this year**, **Carried forward**, **Available this period**, **Taken so far** and **Remaining**.
+- Your balance for each leave type: **Granted this year**, **Carried forward**, **Available this period**, **Taken so far**, **Expired** and **Remaining**. **Expired** only appears when some of your days have expired.
 - **Upcoming leave** with the status of each request.
 - **Public holidays** for your region.
 
@@ -66,18 +66,32 @@ The **Leave History** tab lists all your past requests and holidays.
 | **Pending** | Waiting for approval. |
 | **Approved** | Approved. The days have been taken from your balance. |
 | **Rejected** | Not approved. **Leave History** shows the approver's reason next to the request. |
-| **Cancelled** | You cancelled the request. |
+| **Cancelled** | The request was cancelled. |
 
 You get a notification when your request is approved or rejected.
 
+## How your days are counted
+
+- **Carried-over days are used first.** If you carried days over from last period, the **Carried forward** row shows when they expire, with **use these first**. Connekt takes leave from the days that expire soonest.
+- **Each day comes from its own leave period.** If a request spans two leave years, each day is charged to the period it falls in.
+- **"Today" follows your timezone.** Connekt uses the **Timezone** on your profile to decide which leave period you're in and whether your leave has started. If you haven't set one, it uses your workspace's default timezone. See [Updating your profile](/account/profile-and-email-signature#set-your-preferences).
+
 ## Cancel a request
 
-You can cancel a request that's **Pending** or **Approved**.
+You can cancel your own request if it's **Pending**, or **Approved** but not started yet.
 
 1. Go to **Time Off → Overview**.
-2. Under **Upcoming leave**, click the cancel icon next to the request.
+2. Under **Upcoming leave**, click the **Cancel request** icon next to the request.
 
-The request is cancelled straight away. There's no confirmation step. If the request was already approved, the days go back into your balance.
+The request is cancelled straight away. There's no confirmation step. If the request was already approved, the days go back into your balance. Days from an allowance that has expired in the meantime count as expired instead.
+
+<Note>
+  Once approved leave has started, the cancel icon no longer appears and you can't cancel it yourself. Ask your manager or HR.
+</Note>
+
+## Change a request
+
+You can't edit a request once you've submitted it, and its leave type can't be changed. To change the dates or the leave type, cancel the request and submit a new one.
 
 ## Contractors
 

@@ -1,0 +1,111 @@
+---
+title: "Sending the notetaker to calendar meetings"
+sidebarTitle: "Notetaker auto-join"
+description: "Have the Connekt Notetaker join Google Meet and Microsoft Teams calls from your calendar automatically, choose which meetings it joins, and switch it on or off per meeting."
+---
+
+With your calendar connected, the Connekt Notetaker can join your Google Meet and Microsoft Teams calls without you doing anything. It joins as a participant, records the call, and the transcript and AI summary appear on the **Meetings** page when the call is over.
+
+You decide which meetings it joins with a rule, and you can switch it on or off for any single meeting.
+
+<Warning>
+  Recording laws vary by country and region, and some require every participant's consent. You're responsible for telling participants that the meeting is being recorded and getting consent where required. The notetaker joins as a visible participant and guests see the platform's recording notice, but that doesn't replace asking for consent.
+</Warning>
+
+## Before you start
+
+- **Connect your calendar.** The notetaker can only join meetings it can see on your calendar. See [Connect your email and calendar](/integrations/connecting-email).
+- **Google Meet and Microsoft Teams only.** The notetaker can't join Zoom calls. To record a Zoom call, use the [Connekt Notetaker Chrome extension](/meetings/recording-meetings) in Stealth mode.
+- **The meeting needs a video link.** Meetings without a Meet or Teams link, such as in-person meetings, can't be recorded this way.
+- **Recordings use notetaker hours.** See [Usage and add-ons](/billing/usage-and-add-ons).
+
+## Choose which meetings it joins
+
+Go to **Settings → Calendar & scheduling → Notetaker**. Change what you need, then click **Save changes**.
+
+### Auto-join
+
+Choose which meetings the notetaker joins on its own:
+
+| Option | Joins |
+| --- | --- |
+| **All meetings with a video link** | Every Meet and Teams call on your calendar. |
+| **Meetings with guests outside** your company | Calls with at least one guest whose email domain isn't used by anyone in your workspace. Skips internal meetings like stand-ups. |
+| **Only meetings I organise** | Calls you organised. |
+| **Off** | Nothing on its own. You add the notetaker to each meeting yourself. This is the default. |
+
+### Skip
+
+The notetaker never joins these, even when the auto-join rule matches:
+
+- **Meetings I've declined**. On by default.
+- **Meetings I haven't replied to**. Off by default. This never skips meetings you organise.
+- **Titles containing**: type words or phrases, for example "1:1, Lunch, Personal". Press Enter or a comma after each one. A meeting is skipped when its title contains any of them, in upper or lower case.
+
+### Name in the call
+
+**Notetaker name** is what other people see in the participant list. If you leave it blank, it joins as "Connekt Notetaker". Guests also see the platform's recording notice.
+
+### Platforms
+
+Shows where the notetaker can join today: **Google Meet** and **Microsoft Teams**.
+
+### Notes
+
+Choose the **Default summary template** and **Meeting language** that new recordings start with. These are the same defaults as the **Notetaker defaults** card in **Settings → Meeting Templates**, which the Chrome extension also uses. If you haven't chosen a template, **General Notes** is used. See [Summary templates](/meetings/summary-templates).
+
+## Switch it on or off for one meeting
+
+Your choice for a single meeting always wins over your auto-join rule and skip options.
+
+- **Meetings page**: the **Coming up from your calendar** strip lists today's remaining video calls. Use the switch on a call to send the notetaker or keep it away. It shows **Notetaker joins at** and the time, or why it won't join. Click **Notetaker rules** to open your settings.
+- **New meeting**: turn on **Bot joins meeting** when you schedule a meeting from Connekt. See [Using the calendar](/calendar/using-the-calendar#schedule-a-meeting).
+- **Edit meeting**: as the organizer, open the meeting on the Calendar page, click **Edit details** and change **Bot joins meeting**.
+- **Booking pages**: tick **Send the notetaker** on a booking page to record every meeting booked through it. See [Availability and booking pages](/calendar/availability-and-booking-pages#what-happens-when-someone-books).
+
+The **Today's meetings** block on **Home** also shows your current rule.
+
+## When the notetaker joins
+
+The notetaker joins about a minute before the start time. If you switch it on after a call has already been running for a few minutes, it doesn't join.
+
+On Microsoft Teams, the notetaker joins as a guest, so Teams puts it in the lobby. Someone in the call needs to admit it. The meeting details and the join reminder remind you of this.
+
+### When several teammates are on the same call
+
+Only one notetaker joins each call, even if several people in your workspace have it switched on. They all share one meeting note:
+
+- The teammate who organised the meeting is the note's organizer. If they didn't send the notetaker, one of the others is.
+- Everyone whose rules or switch sent the notetaker can see the note. They show as **Attendee** in the meeting's **Share** dialog.
+
+## After the call
+
+The meeting appears on the **Meetings** page with the **Meeting Bot** source label. Connekt:
+
+- Uses the calendar event's title and the guest names from the invite.
+- Links the note to the records the calendar meeting is linked to. For meetings you schedule in Connekt or that are booked through your booking pages, these are the candidates and contacts matched from guest emails, and the related job. See [Linking and AI actions](/meetings/linking-and-ai-actions).
+- Emails the organizer when the summary is ready.
+
+The meeting is private to the people above until you share it. See [Sharing and privacy](/meetings/sharing-and-privacy).
+
+## If the notetaker didn't join
+
+<AccordionGroup>
+  <Accordion title="It wasn't switched on for that meeting">
+    Check your **Auto-join** rule and **Skip** options in **Settings → Calendar & scheduling → Notetaker**. For example, internal meetings are skipped by **Meetings with guests outside** your company. Switch the notetaker on for the meeting itself to override the rule.
+  </Accordion>
+  <Accordion title="“All notetaker slots were busy when this meeting started”">
+    Every notetaker was in use when your call started. Connekt keeps trying for 5 minutes after the start, then marks the meeting **Recording failed** with this message. For an important call, record it with the Chrome extension in Stealth mode as a backup.
+  </Accordion>
+  <Accordion title="It was stuck in the Teams lobby">
+    Someone in the call has to admit the notetaker from the Teams lobby. If nobody does, it can't record.
+  </Accordion>
+  <Accordion title="Your calendar needs reconnecting">
+    If Google or Microsoft signed Connekt out of your calendar, new meetings don't show and the notetaker won't join. The Calendar page shows **Calendar needs reconnecting**. Click **Reconnect** and sign in again.
+  </Accordion>
+  <Accordion title="It's a Zoom call">
+    The notetaker can't join Zoom yet. Record Zoom calls with the Chrome extension. See [Recording meetings](/meetings/recording-meetings).
+  </Accordion>
+</AccordionGroup>
+
+For more fixes, see [Troubleshooting](/meetings/troubleshooting).

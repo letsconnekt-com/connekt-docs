@@ -6,6 +6,7 @@
     "switching-billing-interval",
     "usage-and-add-ons",
     "payment-failures",
-    "cancelling-subscription"
+    "cancelling-subscription",
+    "data-retention"
   ]
 }

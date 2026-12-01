@@ -1,0 +1,206 @@
+---
+title: "Availability and booking pages"
+sidebarTitle: "Availability and booking pages"
+description: "Set your time zone, working hours and booking rules, create booking pages that candidates and clients use to pick a time, and send booking links to applicants."
+---
+
+Booking pages let candidates and clients pick a time that suits them, without the back-and-forth. Connekt offers times from your working hours, skips anything busy on your calendar, and adds the meeting to your calendar with a video link.
+
+You set this up in **Settings → Calendar & scheduling**, which has three pages: **Availability**, **Booking pages** and **Notetaker**. These settings are personal. Each team member sets their own.
+
+<Note>
+  These settings use your Google or Microsoft calendar. Connect it first in **Settings → Connected accounts**. See [Connect your email and calendar](/integrations/connecting-email).
+</Note>
+
+## Availability
+
+Go to **Settings → Calendar & scheduling → Availability**. Change what you need, then click **Save changes**. The **Calendars** table is the exception: changes there save straight away.
+
+### Time zone
+
+- **Your time zone** is used for your calendar, working hours and reminders.
+- **Ask when I'm in a different time zone**: when your computer's time zone changes, Connekt offers to switch. This is on by default.
+- **While you travel**: choose **Working hours stay in your time zone** (the default), so booking pages keep offering your home hours, or **Working hours follow you**, so the same hours apply wherever you are.
+
+### Calendars
+
+The **Calendars** table lists every calendar in your connected account.
+
+| Column | What it does |
+| --- | --- |
+| **Show** | Shows or hides the calendar on your Connekt calendar. |
+| **Counts as busy** | Blocks the time of its meetings when you schedule and on your booking pages. |
+| **Default** | The calendar new meetings and bookings are added to. Read-only calendars can't be the default. |
+
+Only busy time is checked, not meeting details. **Time off** from Connekt always blocks your booking pages, even when it's hidden from your calendar.
+
+### Working hours
+
+**Working hours** decide when people can book you. The calendar also shades the time outside these hours. The default is 9:00 to 18:00, Monday to Friday.
+
+- Turn a day on or off with its switch.
+- Click **Add hours** to add a second range on the same day, for example a split around lunch.
+- Use **Copy to the other working days** to repeat one day's hours.
+
+### Booking rules
+
+These rules apply to every booking page.
+
+| Setting | Options | Default |
+| --- | --- | --- |
+| **Buffer before** | None, 5, 10, 15 or 30 min | None |
+| **Buffer after** | None, 5, 10, 15 or 30 min | 10 min |
+| **Minimum notice** | None, 1 hour, 4 hours, 1 day or 2 days | 4 hours |
+| **Book up to** | 14, 30, 60 or 90 days ahead | 30 days ahead |
+| **Max bookings per day** | No limit, 2, 3, 4, 6 or 8. Counts booking-page meetings only. | No limit |
+| **Start times** | Every 15 min, every 30 min or on the hour | Every 30 min |
+
+### Reminders
+
+- **Remind me before calls** shows an in-app reminder with a **Join** button. Choose **Off**, or 1, 5, 10 or 15 min before. The default is 5 min. See [Join reminders](/calendar/using-the-calendar#join-reminders).
+- **Email guests a reminder** sets the default for new booking pages: **1 hour before**, **24 hours before**, or both. Each booking page can change it.
+
+Pop-up reminders inside Google Calendar or Outlook follow each person's own calendar settings. Connekt can't change those.
+
+## Booking pages
+
+Go to **Settings → Calendar & scheduling → Booking pages**, or click **Booking pages** on the Calendar page.
+
+### Choose your booking handle
+
+Your handle is part of every booking link. Under **Your booking link**, click **Choose handle**, enter 3 to 40 lowercase letters, numbers and dashes, and click **Save handle**. Each handle can only be used once in your workspace.
+
+**Your booking link** lists all your active booking pages, so you can share one link for everything. Use **Copy** or **Open** next to it.
+
+<Warning>
+  If you change your handle later with **Change handle**, links you've already shared stop working.
+</Warning>
+
+### Create a booking page
+
+<Steps>
+  <Step title="Start a new page">
+    Click **New booking page**.
+  </Step>
+  <Step title="Name the page and its link">
+    Enter a **Name**, for example "30 min intro call". The **Link** is filled in from the name. You can edit it, using lowercase letters, numbers and dashes.
+  </Step>
+  <Step title="Set the length">
+    Under **Length**, choose 15, 30, 45, 60 or 90 min.
+  </Step>
+  <Step title="Check where you meet">
+    Under **Where**, the page uses a video call: Google Meet if you connected Google, Microsoft Teams if you connected Microsoft. The link is added to the invite.
+  </Step>
+  <Step title="Describe the meeting">
+    Add a **Description** that the booker sees on the page.
+  </Step>
+  <Step title="Choose your questions">
+    **Name** and **Email** are always asked. New pages also ask for a **Phone number** and **What would you like to discuss?**. Edit or remove these, and click **Add question** for more. Each question can be a **Short answer**, **Paragraph** or **Phone number**, and you can make it **Required** and reorder it.
+  </Step>
+  <Step title="Choose when you're available">
+    Choose **Use my working hours** to follow your Availability settings, including buffers and minimum notice. Or choose **Custom hours for this page**, for example intake calls only on Tuesday and Thursday mornings.
+  </Step>
+  <Step title="Decide what happens when someone books">
+    See [What happens when someone books](#what-happens-when-someone-books).
+  </Step>
+  <Step title="Save">
+    Click **Create booking page**. The **Preview** next to the form shows how the page looks.
+  </Step>
+</Steps>
+
+### Manage your booking pages
+
+Each page in the list shows its link, length and how many meetings were **booked this month**.
+
+- Use the switch to turn a page on or off. A page that's turned off stops taking bookings, and its link shows "This booking page isn't available".
+- Click **Copy link** to copy the page's link.
+- Click the pencil icon to edit the page, then **Save booking page**.
+- Click the bin icon to delete the page. Its link stops working. Meetings already booked stay on your calendar.
+
+Times on your pages come from your working hours, minus anything busy, time off and buffers. A time disappears as soon as something lands on your calendar.
+
+## What happens when someone books
+
+When someone books a time, Connekt:
+
+1. Adds the meeting to your default calendar with a video link, and sends the booker a calendar invite.
+2. Emails the booker a confirmation with a link to reschedule or cancel, and emails you about the new booking.
+3. Files the meeting on a record, based on the page's **When someone books** settings.
+4. Sends reminder emails to the booker, based on the page's **Reminder emails to the booker**.
+
+**When someone books** has these settings:
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Match them to a candidate or contact by email** | Files the meeting, and the notes from its recording, on the candidate or contact with the booker's email address. | On |
+| **If there's no match, create a** | Creates a **Candidate** or **Contact** from the booker's name and email, or **Nothing**. | Candidate |
+| **Send the notetaker** | The Connekt Notetaker joins the call to record it. See [Notetaker auto-join](/meetings/notetaker-auto-join). | On |
+
+The booking also shows in the record's activity history, as do any reschedules and cancellations.
+
+## What the booker sees
+
+<Steps>
+  <Step title="Open the link">
+    Your booking link shows all your active pages. A page link opens that page directly, with your name, the meeting length and the description.
+  </Step>
+  <Step title="Pick a time">
+    The booker selects a date and a start time. Times show in their time zone, detected from their browser. They can change it.
+  </Step>
+  <Step title="Enter their details">
+    They enter their name, email and any answers to your questions, complete a quick security check, and click **Confirm booking**.
+  </Step>
+  <Step title="Get the confirmation">
+    They see **You're booked**, with buttons to **Add to Google Calendar**, **Add to Outlook** or **Download .ics**. A calendar invite is on its way to their email.
+  </Step>
+</Steps>
+
+If someone else takes the time first, the booker sees "That time was just taken. Pick another one."
+
+### Reschedule or cancel
+
+The confirmation email has a link to **Reschedule or cancel**.
+
+- **Reschedule**: the booker picks a new time and clicks **Move here**. You both get the updated invite.
+- **Cancel meeting**: the booker can add a **Reason**, which you see with the cancellation. The meeting is removed from your calendar and you're both emailed.
+
+Bookers can't reschedule once the meeting has started, or cancel once it has ended.
+
+## Send booking links to applicants
+
+You can send a shortlisted applicant a link to book their interview. The interview is then filed on the application, and on the applicant's candidate record if they have one.
+
+You need:
+
+- The **Send Booking Links** permission. It's on by default for every role except Researcher and User. See [Customising permissions](/team/customising-permissions).
+- A connected calendar and an email account that can send.
+- A booking handle and at least one active booking page.
+
+<Steps>
+  <Step title="Shortlist the applicant">
+    Open the application and set it to **Shortlisted**. Until then, the button says **Shortlist this applicant first**. See [Applications](/jobs/applications).
+  </Step>
+  <Step title="Click Send booking link">
+    In the application, click **Send booking link**.
+  </Step>
+  <Step title="Choose a booking page">
+    Pick one of your active booking pages, or click **Create new booking page** to set one up without leaving the application. Click **Continue**.
+  </Step>
+  <Step title="Review and send the email">
+    An email opens with the link already in it. Edit it if you like, then send it. If you remove the link from the email, click **Insert booking link** to put it back.
+  </Step>
+</Steps>
+
+The application then shows **Link sent on** with the date and page. Once the applicant books, it shows **Interview booked for** with the time, and the interview appears under **Upcoming** on the application.
+
+- **The link is valid for 30 days.** After that, the application shows **Link expired on** and the date. Click **Send new link** to send another.
+- **Resend link** sends a fresh link. The earlier link stops working, and the email tells the applicant so.
+- **One interview per applicant.** An applicant who already has a booked interview can't book another through a link. They can reschedule from their confirmation email.
+
+If you reject an applicant who has an interview booked, Connekt asks whether to **Cancel the meeting** or **Keep the meeting**.
+
+## Related
+
+- [Using the calendar](/calendar/using-the-calendar)
+- [Notetaker auto-join](/meetings/notetaker-auto-join)
+- [Applications](/jobs/applications)

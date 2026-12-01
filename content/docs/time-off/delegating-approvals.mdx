@@ -1,20 +1,26 @@
 ---
 title: "Delegating leave approvals"
 sidebarTitle: "Delegate approvals"
-description: "Record who covers your leave approvals while you're away, set the dates and reason, and edit, pause or delete the delegation in Connekt."
+description: "Let another manager approve your team's leave while you're away. Set the dates and reason, and edit, pause or delete the delegation in Connekt."
 ---
 
-If you're going to be away, you can create a delegation that names a manager to cover your leave approvals for a set period. Connekt keeps the delegation with its dates and reason, and shows it to both of you.
+If you're going to be away, you can create a delegation that names a manager to cover your leave approvals for a set period. While the delegation is active, your delegate can approve and reject leave requests for your team.
 
 <Info>
   Delegation is in **Settings → Leave Policies → Delegation**. It needs the **Team** plan or higher and the **System Administration** permission, which Super Administrators and Administrators have by default.
 </Info>
 
-## Before you delegate
+## What a delegation does
 
-Connekt checks every approval against roles and teams. See [Approving leave requests](/time-off/approving-leave). A delegation doesn't change those checks. It records who is covering for you.
+While a delegation is active, your delegate can approve and reject leave requests from members of the teams you manage in **Settings → Offices & Teams**. They don't need to be a manager of those teams themselves.
 
-Your delegate can only approve requests they already have the rights to approve. To make sure they can cover your team, make them a manager of that team in **Settings → Organization**. See [Teams and hierarchy](/team/teams-and-hierarchy).
+- **It's active between the start and end dates**, including both days, as long as **Active** is on.
+- **You keep your own approval rights.** You can still approve your team's requests during the delegation.
+- **It covers your team manager spots only.** If you don't manage a team, there's nothing to delegate.
+- **Your own leave isn't covered.** Your delegate can't approve your requests through your delegation.
+- **Role rules still apply.** Your delegate needs a role that can approve leave, such as **Manager** or **Operations**. Operations users still can't approve Administrators, Super Administrators or other Operations users.
+
+See [Approving leave requests](/time-off/approving-leave) and [Offices and teams](/team/teams-and-hierarchy).
 
 ## Create a delegation
 
@@ -26,7 +32,7 @@ Your delegate can only approve requests they already have the rights to approve.
     Click **Create Delegation**.
   </Step>
   <Step title="Choose your delegate">
-    In **Delegate To**, select a manager. If no one is listed, you'll see **No eligible managers found**.
+    In **Delegate To**, select a manager. The list shows users with the **Manager** role. If no one is listed, you'll see **No eligible managers found**.
   </Step>
   <Step title="Set the dates">
     Pick a **Start Date** and **End Date**. The start date can't be in the past, and the end date must be after the start date.

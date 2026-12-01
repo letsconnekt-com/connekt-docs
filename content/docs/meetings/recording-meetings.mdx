@@ -14,7 +14,7 @@ You record calls from the Connekt Notetaker popup in Chrome. This page covers in
 
 <Steps>
   <Step title="Install the extension">
-    In Connekt, go to **Settings → Downloads & Guides**. Find **Connekt Notetaker extension** and click **Add to Chrome**. This opens the Chrome Web Store, where you add the extension to Chrome.
+    In Connekt, go to **Settings → Apps & Guides**. Find **Connekt Notetaker extension** and click **Add to Chrome**. This opens the Chrome Web Store, where you add the extension to Chrome.
   </Step>
   <Step title="Pin it (optional)">
     Click the puzzle-piece icon in Chrome's toolbar and pin **Connekt Notetaker** so the popup is one click away.
@@ -63,11 +63,11 @@ Click **Stop & save** in the popup. Connekt Notetaker also stops by itself when 
 
 ## Record with Meeting Bot
 
-Meeting Bot joins the call as its own participant, so everyone can see it's there. It works with Google Meet only.
+Meeting Bot joins the call as its own participant, so everyone can see it's there. It works with Google Meet and Microsoft Teams.
 
 <Steps>
-  <Step title="Open the popup on your Google Meet tab">
-    Join the call in Chrome, then click the Connekt Notetaker icon while the Meet tab is active. The bot joins the meeting in that tab. There's no field for pasting a link.
+  <Step title="Open the popup on your meeting tab">
+    Join the Google Meet or Teams call in Chrome, then click the Connekt Notetaker icon while the meeting tab is active. The bot joins the meeting in that tab. There's no field for pasting a link.
   </Step>
   <Step title="Choose a template and language">
     Pick a **Summary template** and **Meeting language**, as for Stealth mode.
@@ -79,7 +79,7 @@ Meeting Bot joins the call as its own participant, so everyone can see it's ther
     Click **Start with bot**. The popup shows **Bot is joining the meeting…** while the bot asks to join the call.
   </Step>
   <Step title="Admit the bot">
-    If the meeting has a waiting room, the host must admit the bot. Once it's in, the popup shows **The Connekt bot has joined and is recording this meeting.**
+    If the meeting has a waiting room, the host must admit the bot. On Microsoft Teams, the bot joins as a guest, so someone in the call admits it from the lobby. Once it's in, the popup shows **The Connekt bot has joined and is recording this meeting.**
   </Step>
 </Steps>
 
@@ -96,21 +96,26 @@ To end the recording early, click **Stop recording** in the popup.
 
 ## Set your recording defaults
 
-Click the **Settings** (gear) icon in the popup. Under **Recording defaults** you can set:
+Go to **Settings → Meeting Templates**. The **Notetaker defaults** card at the top sets what the extension and bot use each time you start a recording. Changes save straight away.
 
-- **Join with bot**: turn this on to make Meeting Bot the default. You can still switch mode for each meeting before you start.
-- **Meeting language**: the language selected by default for new meetings.
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Meeting language** | The language selected for new recordings. | **Auto-detect** |
+| **Summary template** | The template new recordings start with. Recording with a different template makes it your new default. | **General Notes** |
+| **Recording type** | **Video and audio** keeps the video and audio. **Audio only** keeps the audio, no video. **Transcript only** keeps no audio or video, only the transcript and notes. | **Video and audio** |
+| **Video quality** | **720p** or **1080p**, for **Video and audio** recordings. 1080p records up to the size of the meeting tab on your screen. Bot recordings are 720p. | **720p** |
+| **Notify participants** | Google Meet only. When you start recording, Connekt posts a message in the Meet chat telling everyone the meeting is being recorded. | Off |
+| **Join with bot** | Sends Meeting Bot into Google Meet and Teams calls instead of recording from your browser tab. You can still switch mode for each meeting before you start. | Off |
 
-You can also choose **Light**, **Dark** or **System** under **Appearance**.
+The same **Meeting language** and summary template are used when the notetaker joins calls from your calendar. See [Notetaker auto-join](/meetings/notetaker-auto-join).
 
-## Connect Google Calendar
+In the extension popup, click the **Settings** (gear) icon to choose **Light**, **Dark** or **System** under **Appearance**.
 
-Connecting Google Calendar gives Connekt Notetaker the real meeting title and attendee names for scheduled Google Meet calls.
+## Record meetings from your calendar
 
-1. Open the popup and click the **Settings** icon.
-2. Under **Google Calendar**, click **Connect Google Calendar** and approve access.
+Connect your Google or Microsoft calendar to Connekt, and the notetaker can join your Google Meet and Teams calls without the extension. It uses the meeting title and guest names from the calendar invite, and files the note on the records the meeting is linked to.
 
-When a Meet call matches a calendar event, the popup shows the event title and a **Names from Calendar** badge. This only works for Google Meet links. For Zoom and Teams calls, and for Meet calls with no matching event, Connekt uses the participant names shown in the meeting. To disconnect, click **Disconnect** in the same place.
+You choose which meetings it joins in **Settings → Calendar & scheduling → Notetaker**, or switch it on for a single meeting. See [Notetaker auto-join](/meetings/notetaker-auto-join) and [Using the calendar](/calendar/using-the-calendar).
 
 ## Upload a recording
 
@@ -133,5 +138,6 @@ Uploaded recordings show the **Uploaded** source label. Uploading uses notetaker
 ## Related
 
 - [Reviewing meetings](/meetings/reviewing-meetings)
+- [Notetaker auto-join](/meetings/notetaker-auto-join)
 - [Troubleshooting](/meetings/troubleshooting)
 - [Recording meetings on mobile](/mobile/recording-meetings)

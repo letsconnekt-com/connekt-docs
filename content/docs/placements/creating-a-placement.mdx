@@ -1,7 +1,7 @@
 ---
 title: "Create a placement"
 sidebarTitle: "Create a placement"
-description: "Record a placement from Deals → Add Placement. Choose one of seven placement types, fill in the required fields and set the fee splits."
+description: "Record a placement from Deals → Add Placement. Choose a placement type, or create your own, fill in the required fields and set the fee splits."
 ---
 
 A placement records a deal you've closed, with the fee, splits, dates and invoicing details. You can convert a submission into a placement, or add a placement directly from the **Deals** page. Both create the same record.
@@ -47,6 +47,8 @@ You need the **Create Deals** permission.
 
 ## Placement types
 
+Connekt includes seven predefined types. Your workspace may also have custom types.
+
 | Type | What it's for | Candidate |
 |---|---|---|
 | **Candidate** | A regular contingency placement. | Required |
@@ -58,6 +60,24 @@ You need the **Create Deals** permission.
 | **Shortlist Fee** | A fee for providing a shortlist of qualified candidates. | Not used |
 
 For types that don't use a candidate, the candidate compensation fields are disabled.
+
+### Create your own placement type
+
+If none of these fit, you can add a custom type.
+
+<Steps>
+  <Step title="Open the type list">
+    In **Placement Type**, open the dropdown and click **Create new type**.
+  </Step>
+  <Step title="Describe the type">
+    Enter a **Name** and an optional **Description**. Turn off **Requires a candidate** for fee-only placements that aren't tied to a candidate.
+  </Step>
+  <Step title="Create it">
+    Click **Create type**. The new type is selected on the placement and available to your whole team.
+  </Step>
+</Steps>
+
+Anyone who can create placements can add a type this way. Admins manage all types in **Settings → Fields → Placement Types**. There they can edit, deactivate or delete custom types. If placements already use a type, deleting it deactivates it instead so their history is kept. The seven built-in types are marked **Predefined** and can't be changed.
 
 ## Required fields
 
@@ -73,7 +93,7 @@ For types that don't use a candidate, the candidate compensation fields are disa
 **Status** defaults to **Starting Soon**. **Contract Type** can be **Permanent**, **Contract**, **Temporary**, **Contingent**, **Project** or **Retained**.
 
 <Note>
-  Your admin can rename sections, hide sections or make more fields required in **Settings → Field Configuration**. See [Custom fields](/advanced/custom-fields).
+  Your admin can rename sections, hide sections or make more fields required in **Settings → Fields**. See [Custom fields](/advanced/custom-fields).
 </Note>
 
 ## Optional fields

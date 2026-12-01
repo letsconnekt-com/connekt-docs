@@ -1,10 +1,10 @@
 ---
 title: "Export your workspace data"
 sidebarTitle: "Exporting data"
-description: "Export your Connekt users, companies, candidates, jobs and contacts as CSV files, with their attachments, in a ZIP file sent to your email."
+description: "Export your Connekt workspace as CSV files with their attachments, in a ZIP file sent to your email, or export a filtered list of placements."
 ---
 
-You can export a copy of your workspace data from **Settings → Data Import/Export**. Connekt builds the export in the background and emails you a ZIP file when it's ready.
+You can export a copy of your workspace data from **Settings → Import & Export**. Connekt builds the export in the background and emails you a ZIP file when it's ready.
 
 <Note>
   Data export needs the **System Administration** permission. Super Admins and Admins have it by default.
@@ -13,8 +13,8 @@ You can export a copy of your workspace data from **Settings → Data Import/Exp
 ## Export your data
 
 <Steps>
-  <Step title="Open Data Import/Export">
-    Go to **Settings → Data Import/Export**.
+  <Step title="Open Import & Export">
+    Go to **Settings → Import & Export**.
   </Step>
   <Step title="Start the export">
     Under **Export data**, click **Export**. A message confirms that the export has started.
@@ -32,7 +32,7 @@ You can keep working while the export runs. If you stay on the page, Connekt als
 
 ## What's included
 
-The ZIP file contains one CSV file per record type, plus a folder of attachments for each:
+The ZIP file contains one CSV file per record type, plus a folder of files for each:
 
 | File | Contents |
 |---|---|
@@ -41,12 +41,44 @@ The ZIP file contains one CSV file per record type, plus a folder of attachments
 | `candidates.csv` | Your candidates, including contact details, employment, salary, skills, status and owner |
 | `jobs.csv` | Your jobs, including company, status, positions, location, skills and salary range |
 | `contacts.csv` | Your contacts, including company, job title, stage and owner |
+| `submissions.csv` | Your submissions (deals), with candidate, job and status |
+| `placements.csv` | Your placements, with fees, dates, payment details and splits |
+| `projects.csv` | Your projects, with company, job, visibility and candidates |
+| `notes.csv` | Notes on your records, with the record they belong to and the author |
+| `tasks.csv` | Your tasks, with status, priority, due date and assignee |
+| `meetings.csv` | Your meetings. Transcripts are included as files. |
+| `documents.csv` | Your **Sign** documents. Signed PDFs are included as files. |
 
 Each CSV has a `documents` column that lists the file names of that record's attachments. The files themselves are in the matching folder, such as `candidates/`.
 
 <Info>
-  The export doesn't include placements, deals, notes or custom field values. To import data instead, see [Bulk import](/candidates/bulk-import).
+  The export doesn't include custom field values. To import data instead, see [Bulk import](/candidates/bulk-import).
 </Info>
+
+## Export placements
+
+To export a list of placements, for example for your finance team, you don't need the full export.
+
+<Steps>
+  <Step title="Open All Placements">
+    Click **Deals** in the sidebar, then click **All Placements**. Search and filter the list if you want to.
+  </Step>
+  <Step title="Click Export">
+    Click **Export**. The **Export placements** dialog opens.
+  </Step>
+  <Step title="Pick a date range">
+    Choose **This month**, **This quarter**, **This year** or **Last year**, or pick your own dates. The range uses the date each placement was created. The default is **This year**.
+  </Step>
+  <Step title="Export">
+    Click **Export**. Your browser downloads a CSV file.
+  </Step>
+</Steps>
+
+The export uses your current search, filters and scope on the list. It includes the placement ID, position, status, type, candidate, job, company, start date, salary and fee, billing currency, payment status, invoice number and date, main recruiter, recruiter splits, and fiscal year, quarter and month.
+
+You can export up to 10,000 placements at a time. For more, narrow the date range or filters. You need permission to view all company placements.
+
+To export invoices, see [Invoices](/placements/invoices#export-invoices).
 
 ## If something goes wrong
 

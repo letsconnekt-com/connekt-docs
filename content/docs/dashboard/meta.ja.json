@@ -2,6 +2,8 @@
   "title": "ダッシュボードと分析",
   "pages": [
     "understanding-metrics",
-    "goal-progress"
+    "analytics-and-reporting",
+    "goal-progress",
+    "business-reports"
   ]
 }

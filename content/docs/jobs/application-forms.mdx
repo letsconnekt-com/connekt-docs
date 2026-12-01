@@ -1,0 +1,117 @@
+---
+title: "Build application forms"
+sidebarTitle: "Application forms"
+description: "Choose the questions job seekers answer when they apply on your careers page. Start from a system template or a blank form, and see which answers save to the candidate."
+---
+
+An application form is the set of questions job seekers answer when they apply on your careers page. You can use a system template as it is, or build your own forms. Each job uses your default form unless you pick a different one when you publish it.
+
+<Note>
+  You need the **System Administration** permission to manage application forms. Super Admins and Admins have it by default.
+</Note>
+
+## Open your forms
+
+Go to **Settings → Careers → Application forms**. The list shows **Your forms**, the **System templates** and any **Archived** forms. The form marked **Default form** is the one new jobs use.
+
+## System templates
+
+Connekt includes five templates you can use straight away:
+
+| Template | What it asks for |
+|---|---|
+| **Standard** | Name and email plus phone, LinkedIn and location |
+| **Quick Apply** | Name and email only |
+| **Graduate / Internship** | University, degree and graduation year |
+| **Technical Role** | GitHub, portfolio, experience and stack |
+| **Full Application** | Work authorisation, acknowledgements and voluntary EEO / veteran self-identification |
+
+System templates are read-only. To change one, click **Duplicate** and edit your copy.
+
+If a job has no form and you haven't set a default, Connekt uses **Standard**.
+
+## Create a form
+
+<Steps>
+  <Step title="Click New form">
+    Click **New form**.
+  </Step>
+  <Step title="Name the form">
+    Enter a **Form name**, for example "Design roles".
+  </Step>
+  <Step title="Choose a starting point">
+    Under **Start from**, choose **Blank form** (name, email and resume only) or a system template. You can change everything after it's created.
+  </Step>
+  <Step title="Create it">
+    Click **Create form**. The form opens in the editor.
+  </Step>
+</Steps>
+
+## Add questions
+
+Click **Add to form**. The dialog has three tabs:
+
+<Tabs>
+  <Tab title="Standard fields">
+    Ready-made questions, such as **Phone**, **LinkedIn profile**, **Current job title**, **Notice period**, **Expected salary** and **Cover letter**. Each one shows whether the answer **saves to** a candidate field or is **kept on the application**. See [Which answers save to the candidate](#which-answers-save-to-the-candidate).
+  </Tab>
+  <Tab title="Custom question">
+    Write your own question and choose its type:
+
+    **Short text**, **Long text**, **Email**, **Phone**, **Link**, **Number**, **Date**, **Dropdown**, **Multi-select**, **Yes / No**, **File upload** and **Location**.
+
+    You can add a **Description** shown under the question and a **Placeholder** hint inside the empty field. **Dropdown** and **Multi-select** questions need at least two **Options**.
+  </Tab>
+  <Tab title="Text and declarations">
+    - **Text block:** a heading and some text, such as a note about your hiring process.
+    - **Acknowledgement:** a statement applicants confirm with a checkbox, such as "I understand this role requires a background check." Set the **Checkbox text** shown next to the box.
+  </Tab>
+</Tabs>
+
+Turn on **Required** to stop applicants submitting without answering. Drag questions to reorder them. To keep a question in the form without showing it, click **Hide from form**. Click **Show on form** to bring it back.
+
+The applicant's name and email are part of every form. They show an **Always included** badge and can't be removed.
+
+Your changes save automatically. They apply straight away to live jobs that use the form. To change a question later, open its menu and click **Edit field**.
+
+<Note>
+  A form can have up to 60 questions and text blocks.
+</Note>
+
+## Manage your forms
+
+Use the form's menu to:
+
+- **Preview** the form as applicants see it.
+- **Set as default** to make it the form new jobs use. You can also choose the default in **Settings → Careers → Careers page**.
+- **Duplicate** the form.
+- **Archive form** to stop it being picked for new jobs. Jobs already using it keep their copy. Click **Restore** to bring it back.
+
+## Which answers save to the candidate
+
+When you save an applicant as a new candidate, or submit them to the job as a new candidate, Connekt fills in these candidate fields from their answers:
+
+| Question | Candidate field |
+|---|---|
+| **Full name** | Name |
+| **Email** | Personal email |
+| **Phone** | Mobile |
+| **Where are you currently located?** | City and country |
+| **Current job title** | Current title |
+| **Current company** | Current employer |
+| **Expected salary** | Expected salary |
+| **LinkedIn profile** | LinkedIn |
+| **Portfolio** | Website link |
+
+Uploaded files, including the resume, are added to the candidate's **Attachments**. If the applicant is already in **Candidates**, only their files are added. The existing profile doesn't change. Other answers, such as notice period, start date, right to work, cover letter and your custom questions, stay on the application. See [Applications](/jobs/applications).
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Careers page" icon="building" href="/jobs/careers-page">
+    Set the default form and the rest of your careers page.
+  </Card>
+  <Card title="Publish a job" icon="rocket" href="/jobs/publishing-a-job">
+    Pick the form for each job when you publish it.
+  </Card>
+</CardGroup>

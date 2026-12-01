@@ -1,73 +1,131 @@
 ---
 title: "Ask AI: search candidates and your data in plain language"
 sidebarTitle: "Ask AI"
-description: "Use Ask AI to find ranked candidates in plain language, attach a job for context, save searches, and ask questions about your placements, jobs and companies."
+description: "Describe the candidate you need, review and edit the search criteria, add a job or job description, get a ranked shortlist, and ask questions about your data."
 ---
 
-Ask AI lets you search your Connekt database in plain language. Describe the candidate you need and Ask AI returns a ranked shortlist with the reasons behind each match. You can also ask questions about your companies, contacts, jobs, submissions and placements.
+Ask AI lets you search your Connekt database in plain language. Describe the person you need, and Ask AI turns your request into search criteria you can review before it runs. It then returns a ranked shortlist with the evidence behind each match. You can also ask questions about your companies, contacts, jobs, submissions and placements.
 
 ## Open Ask AI
 
 Click **Ask AI** next to the search bar at the top of any page. You can also open global search (**⌘K** / **Ctrl+K**) and choose **Ask AI** under **Quick Actions**.
 
-Ask AI opens in a full-screen panel. Your searches are listed on the left, the conversation is in the middle, and ranked candidates appear on the right.
+Ask AI opens in a full-screen panel:
+
+- The **AI Search** sidebar on the left lists your searches.
+- The conversation is in the middle.
+- The **Candidates** panel on the right shows ranked candidates.
 
 ## Find candidates
 
 <Steps>
   <Step title="Describe who you're looking for">
-    Type your request in the **Ask anything…** box. For example: "Senior React developers in London with fintech experience."
+    Type your request in the message box. For example: "Senior React developers in London with fintech experience."
+  </Step>
+  <Step title="Add a job or job description (optional)">
+    Click **+** to link an open job or upload a job description. See [Add a job or job description](#add-a-job-or-job-description).
   </Step>
   <Step title="Choose a mode (optional)">
-    Click the mode button below the box to switch between **Fast**, **Auto** and **Deep Thinking**. See [Choose a mode](#choose-a-mode).
+    Click the mode button below the box to switch between **Fast**, **Auto** and **Deep thinking**. See [Choose a mode](#choose-a-mode).
   </Step>
   <Step title="Send your request">
     Press **Enter** or click the send button. Press **Shift+Enter** to add a new line instead.
   </Step>
-  <Step title="Review the ranked candidates">
-    Ask AI writes a short summary and opens **Candidate Results**. Each card shows the candidate's experience, education, salary, skills, projects, highlights, why they match, and any flags to check.
+  <Step title="Review the criteria">
+    Ask AI replies with the search criteria it took from your request. Nothing runs yet. Edit the criteria if you need to. See [Review and edit the criteria](#review-and-edit-the-criteria).
   </Step>
-  <Step title="Refine with follow-up questions">
-    Keep the conversation going to narrow the list. For example: "Only people open to contract roles" or "Why isn't Jason Lee in the list?"
+  <Step title="Run the search">
+    Click **Run search**. Ask AI scores candidates against your criteria and opens the **Candidates** panel. You can watch its progress, such as **Scoring 12 of 80**.
+  </Step>
+  <Step title="Refine with follow-ups">
+    Keep the conversation going to change the search. For example: "Only people who speak German" or "Drop the fintech requirement."
   </Step>
 </Steps>
 
-Below the top matches, **more matches** lists extra candidates that were ranked but not reviewed individually. Click it to expand the list.
+<Note>
+  Ask AI shows the criteria step for the first request in a new candidate search. Follow-up messages update the search straight away. Questions about your data, such as "How many open jobs do we have?", get an answer straight away too.
+</Note>
 
-Click a candidate card to open their profile. When you go back, Ask AI reopens where you left off.
+## Review and edit the criteria
+
+The criteria card has two parts:
+
+| Part | What it does |
+|---|---|
+| **Filters** | Decide who gets considered. For example, **Location** is any of London, **Experience (years)** over 5, or **Skills** is any of React. |
+| **Ranking criteria** | Describe what a strong match looks like, most important first. Ask AI scores each candidate against every criterion. |
+
+You can change the card before you run the search:
+
+- **Filters:** click a filter to change it, click **×** to remove it, or click **Add filter**. Candidate filters include **Location**, **Job title**, **Experience (years)**, **Language**, **Level**, **Skills**, **Industry** and **Salary**. You can have up to 8 filters.
+- **Match all filters:** when it's on, candidates must meet every filter. When it's off, candidates who meet at least one filter are considered, and those meeting more rank higher.
+- **Ranking criteria:** click a line to edit it, drag to reorder, remove one, or click **Add criterion**. You can have up to 6 ranking criteria.
+- **Score the top:** choose **40** or **80** candidates to score in detail. The default is 80. Ask AI picks the most relevant candidates that pass your filters, then scores that many against your criteria.
+
+The card shows how many candidates meet your filters, so you can widen or narrow the search before you run it. If few candidates have a field recorded, such as a language, Ask AI warns you that the filter may hide good matches. You can turn a filter like that into a ranking criterion instead.
+
+Click **Reset** to undo your edits and go back to the criteria Ask AI suggested. Click **Run search** when you're ready.
+
+## Refine the search
+
+After the first search, your follow-up messages change the criteria and run the search again. Ask AI shows an **Updated your search** card that lists what changed, such as a filter added or a criterion removed, and how the number of candidates changed.
+
+- Click **Undo** to go back to the previous criteria.
+- Click **Edit criteria** to change the criteria yourself. Changes re-run the search when you click **Run search**.
+
+You can also ask about the results, such as "Why isn't Jason Lee in the list?"
+
+## Review the ranked candidates
+
+The **Candidates** panel lists candidates sorted by match. Each card shows:
+
+- A match level: **Very strong match**, **Strong match**, **Good match** or **Partial match**
+- How the candidate scores on each of your ranking criteria
+- **Why they match**, with the evidence Ask AI found
+- **Experience**, **Education**, **Salary**, **Skills** and **Projects**, where available
+
+Below the scored candidates, Ask AI may list more matches that were ranked by relevance but not reviewed in detail. Click the list to expand it.
+
+Click a candidate card to open their profile. When you go back, Ask AI reopens where you left off. To keep Ask AI open, click the **Open in new tab** icon on the card instead.
+
+If you run several searches in one conversation, use the arrows at the top of the panel to move between result sets.
 
 <Note>
   Candidate search needs permission to view all candidates. If your role doesn't have it, Ask AI replies "You don't have permission to search candidates."
 </Note>
+
+## Add a job or job description
+
+Give Ask AI a job so it knows what you're hiring for. Every search in the conversation uses it.
+
+Click **+** next to the message box, then choose:
+
+- **Link an open job:** search for and pick one of your open jobs. The job appears as a chip above the message box. Click **×** on the chip to remove it.
+- **Upload a job description:** choose a PDF or Word file up to 10MB. You can also drag the file onto the message box.
+
+Ask AI reads an uploaded job description and pins it as a card at the top of the conversation, with the role, industries and a summary. From the card, you can:
+
+- **Replace file** to upload a different job description
+- **Save as job** to open **Add Job** with the details already filled in
+- Remove the job description
+
+<Tip>
+  To find the best candidates for one specific job, you can also use the **Matching Candidates** card on the job page. See [Matching candidates to jobs](/candidates/matching-candidates-to-jobs).
+</Tip>
 
 ## Choose a mode
 
 | Mode | Best for |
 |---|---|
 | **Fast** | Quick answers with a short summary. |
-| **Auto** | Everyday searches. This is the default. |
-| **Deep Thinking** | Harder searches where you want Ask AI to reason through each candidate before it answers. It takes longer. |
-
-## Attach a job for context
-
-Attach an open job so Ask AI ranks candidates against that role.
-
-1. Click **Add context** above the message box.
-2. Search for and select a job from **Open Jobs**.
-3. Type your request and send it.
-
-You can attach more than one job. Click a job chip to remove it.
-
-<Tip>
-  To find the best candidates for one specific job, you can also use the **Matching candidates** card on the job page. See [Matching candidates to jobs](/candidates/matching-candidates-to-jobs).
-</Tip>
+| **Auto** | Everyday searches, balancing speed and detail. This is the default. |
+| **Deep thinking** | Harder searches where you want a longer, more detailed answer. It takes longer. |
 
 ## Add candidates to a project
 
-1. In **Candidate Results**, click the actions menu on a candidate card.
-2. Click **Add to Project**.
-3. Select a project, or choose **Create new project** from the dropdown.
-4. Click **Add to Project**.
+1. In the **Candidates** panel, click the **Add to project** icon (a folder with a plus) on a candidate card.
+2. Select a project, or choose **Create new project** from the dropdown.
+3. Click **Add to Project**.
 
 See [Creating a project](/projects/creating-a-project) to learn more about projects.
 
@@ -87,14 +145,15 @@ Answers only include data you have permission to see.
   Ask AI only answers questions about your Connekt data. For anything else, it replies that it can help you search for candidates, companies, job openings or placement data.
 </Info>
 
-## Manage your saved searches
+## Manage your searches
 
-Ask AI saves every conversation under **Searches** in the left panel. It names each search automatically from your first message.
+Ask AI saves every conversation in the **AI Search** sidebar, grouped by date. It names each search automatically from your first message.
 
-- **Start a new search:** click **New Search**.
+- **Start a new search:** click **New search**.
+- **Find a search:** type in **Filter searches**.
 - **Reopen a search:** click it in the list.
 - **Rename a search:** open the **⋯** menu next to it and click **Rename**. Type the new name and press **Enter**.
-- **Delete a search:** open the **⋯** menu, click **Delete**, then confirm with **Delete Session**. You can't undo this.
+- **Delete a search:** open the **⋯** menu, click **Delete**, then confirm with **Delete search**. You can't undo this.
 
 Your searches are private to you.
 

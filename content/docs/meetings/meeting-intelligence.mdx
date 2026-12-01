@@ -1,40 +1,43 @@
 ---
 title: "Meeting intelligence with Connekt Notetaker"
 sidebarTitle: "Overview"
-description: "Record, transcribe and summarise your calls with the Connekt Notetaker Chrome extension, in Stealth or Meeting Bot mode, and review them in Meetings."
+description: "Record, transcribe and summarise your calls with Connekt Notetaker, from the Chrome extension or automatically from your calendar, and review them in Meetings."
 ---
 
 Connekt Notetaker records your calls, transcribes them and writes an AI summary. Every recording lands on the **Meetings** page in Connekt, where you can review it, link it to candidates, jobs, companies and contacts, and turn it into tasks and record updates.
 
-Connekt Notetaker is a Chrome extension. It's separate from the [Connekt Chrome extension](/integrations/chrome-extension), which captures LinkedIn profiles.
+You can record with the Connekt Notetaker Chrome extension, or let the notetaker join the calls on your calendar automatically. The extension is separate from the [Connekt Chrome extension](/integrations/chrome-extension), which captures LinkedIn profiles.
 
-## Two ways to record
+## Ways to record
 
-You choose a mode each time you start a recording from the extension popup.
+In the Chrome extension, you choose a mode each time you start a recording from the popup.
 
 | | **Stealth** | **Meeting Bot** |
 | --- | --- | --- |
 | How it records | Captures the meeting tab's audio and video plus your microphone, from your own browser | Sends a bot that joins the call as a separate participant |
 | Visible to others | No | Yes, it appears in the participant list |
 | Live transcript and checklist | Yes, in the live panel | No, transcript and summary arrive after the call |
-| Needs admitting | No | Yes, if the meeting has a waiting room |
+| Needs admitting | No | Yes, if the meeting has a waiting room or lobby |
+
+With your calendar connected, the notetaker can also join your Google Meet and Microsoft Teams calls on its own, as a visible participant like Meeting Bot. You choose which meetings it joins in **Settings → Calendar & scheduling → Notetaker**. See [Notetaker auto-join](/meetings/notetaker-auto-join).
 
 ## Supported platforms
 
-| Platform | Stealth | Meeting Bot |
-| --- | --- | --- |
-| Google Meet | Yes | Yes |
-| Zoom (web client in Chrome) | Yes | No |
-| Microsoft Teams (web, in Chrome) | Yes | No |
-| Zoom, Teams or other desktop apps | No | No |
+| Platform | Stealth | Meeting Bot | From your calendar |
+| --- | --- | --- | --- |
+| Google Meet | Yes | Yes | Yes |
+| Microsoft Teams | Yes, on the web in Chrome | Yes | Yes |
+| Zoom | Yes, on the web client in Chrome | No | No |
 
 <Note>
-  Connekt Notetaker only works with meetings open in a Chrome tab. If you join Zoom or Teams through the desktop app, Connekt Notetaker can't record it. Join from the browser instead.
+  The Chrome extension only records meetings open in a Chrome tab. If you join through the Zoom or Teams desktop app, the extension can't record the call. Join from the browser instead, or for Meet and Teams calls on your calendar, let the notetaker join from your calendar.
 </Note>
+
+On Microsoft Teams, the bot joins as a guest, so someone in the call has to admit it from the lobby.
 
 ## What to know before you start
 
-- **You start every recording yourself.** Connekt Notetaker doesn't join meetings automatically or on a schedule. Open the popup on the meeting tab and click to start.
+- **You choose what gets recorded.** In the Chrome extension, you start every recording yourself. The notetaker only joins calendar meetings on its own if you set an auto-join rule or switch it on for a meeting. Auto-join is off by default.
 - **Recordings use notetaker hours.** Each recording's length counts towards your workspace's monthly notetaker hours, including uploaded recordings. Connekt never stops a recording because you've run out. See [Usage and add-ons](/billing/usage-and-add-ons) to check your balance and top up.
 - **In-person meetings.** To record a meeting in the room rather than a call, use the Connekt mobile app. See [Recording meetings on mobile](/mobile/recording-meetings).
 - **You can also upload.** Already have a recording? Upload it from the **Meetings** page to get a transcript and summary.
@@ -49,6 +52,9 @@ You choose a mode each time you start a recording from the extension popup.
   <Card title="Recording meetings" icon="video" href="/meetings/recording-meetings">
     Install the extension, start a recording in Stealth or Meeting Bot mode, and upload recordings.
   </Card>
+  <Card title="Notetaker auto-join" icon="calendar-clock" href="/meetings/notetaker-auto-join">
+    Send the notetaker to Meet and Teams calls on your calendar automatically.
+  </Card>
   <Card title="Reviewing meetings" icon="file-lines" href="/meetings/reviewing-meetings">
     Find meetings, read the AI summary and transcript, ask questions and download files.
   </Card>
@@ -59,7 +65,7 @@ You choose a mode each time you start a recording from the extension popup.
     Choose a built-in template or create your own prompts and question lists.
   </Card>
   <Card title="Sharing and privacy" icon="share-nodes" href="/meetings/sharing-and-privacy">
-    Control who can see a meeting, share a public link and delete recordings.
+    Choose which teammates can see a meeting, share a public link and delete recordings.
   </Card>
   <Card title="Troubleshooting" icon="triangle-exclamation" href="/meetings/troubleshooting">
     Fix microphone, connection, bot and processing problems.

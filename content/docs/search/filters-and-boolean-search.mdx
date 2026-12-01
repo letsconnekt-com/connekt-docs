@@ -1,10 +1,10 @@
 ---
 title: "Filter lists and use Boolean search"
 sidebarTitle: "Filters and Boolean search"
-description: "Search a list with AND, OR and NOT, add field filters, bookmark filtered views from the URL, and choose which columns each table shows."
+description: "Search a list with AND, OR and NOT, filter it with the filter bar, sort it, and arrange the table's columns."
 ---
 
-Every main list in Connekt has its own search box and **Filter** button. Use them to narrow Candidates, Companies, Contacts, Jobs or the placement lists under **Deals** down to exactly the records you need. On Candidates, Companies, Contacts and Jobs, your search and filters are also saved in the page URL, so you can bookmark a view or share it with a teammate.
+Every main list in Connekt has its own search box and filter bar. Use them to narrow Candidates, Companies, Contacts, Jobs or the placement lists under **Deals** down to exactly the records you need. To come back to the same list later, save it as a [view](/search/saved-views).
 
 ## Search a list
 
@@ -43,74 +43,113 @@ Connekt highlights operators as you type, so you can check your query before you
   Connekt won't run a search that starts with **AND** or **OR**, ends with an operator, or has two operators in a row. A message under the box explains what to fix.
 </Warning>
 
-## Add filters
+## Filter a list
 
-Filters narrow a list by specific fields, such as status, owner, location or dates.
+Filters narrow a list by specific fields, such as status, owner, location or dates. They live in the filter bar above the table.
 
 <Steps>
-  <Step title="Click Filter">
-    Click **Filter** next to the search box.
+  <Step title="Open the filter bar">
+    Click **Filter** above the table. The bar opens below it. Connekt remembers whether you left the bar open on each list.
   </Step>
-  <Step title="Choose a field">
-    Under **Add filter**, pick the field you want to filter on.
+  <Step title="Pick a field">
+    In the bar, click **+ Filter**, or press **F** on your keyboard when you're not typing in a box. Search the **Filter by…** list or browse its groups, such as **Status and ownership**, **Location** and **Dates**, then click a field.
   </Step>
-  <Step title="Set the condition">
-    Choose a condition and enter or select a value. The conditions depend on the field type.
+  <Step title="Set the condition and value">
+    Choose a condition and pick or type a value. Results update as you pick, so there's no button to apply the filter.
   </Step>
-  <Step title="Apply it">
-    Click **Apply filter**. The filter appears as a chip, and the **Filter** button shows how many filters are active.
+  <Step title="Close the filter">
+    Click **Done**, or click anywhere outside it. The filter stays in the bar as a pill that shows its value.
   </Step>
 </Steps>
 
-Add more filters the same way. To remove one, click **×** on its chip. To remove them all, click **Clear all filters**.
+When filters are on, the **Filter** button shows how many are active, and the bar shows how many records match, such as **42 matches**. With no filters, it shows the total, such as **1,280 total**.
+
+- **Change a filter:** click its pill.
+- **Remove a filter:** click **×** on its pill, or open it and click **Remove**.
+- **Remove all filters:** click **Clear All** in the bar. Your search text stays.
+
+If no records match, Connekt suggests removing the last filter you added, or you can click **Clear all filters**.
+
+### See how many records each option matches
+
+When you filter on a pick list, such as **Status** or **Owner**, each option shows how many records you'd get if you picked it. The counts take your other filters and your search into account.
+
+<Note>
+  To filter by **City**, add a **Country** filter first. The city list only shows cities in the countries you picked.
+</Note>
+
+### Pin the filters you use most
+
+Pinned fields always appear in the bar, ready to fill in. To pin a field, click **+ Filter**, hover over the field, and click the pin icon (**Pin to bar**). Click it again to **Unpin from bar**. Your pinned fields are personal and saved for each list.
+
+### Browse every filter
+
+Click **All filters** at the right of the bar to open a panel with every field you can filter on. Your current filters are listed first under **Applied**. Use **Search filters…** to find a field. When you're done, click the **Show** button, which shows how many records match. Click **Clear All** to remove every filter.
+
+### Filter from a column
+
+Hover over a column heading, click its **⋮** menu (**Column options**), and choose **Filter…**. Connekt opens that field in the filter bar.
 
 ### Conditions by field type
 
 | Field type | Conditions |
 |---|---|
 | Text | contains, does not contain, is, is not, starts with, ends with, is empty, is not empty |
-| Pick lists, such as status or owner | is, is not, is any of, is none of, is empty, is not empty |
+| Pick lists, such as status or owner | is any of, is none of, is, is not, is empty, is not empty |
 | Numbers, such as salary | equals, greater than, less than, between, in list |
-| Dates | Today, Yesterday, Last 7 days, Last 30 days, This month, Last month, This year, Last year, or a custom date (on, before, after, between) |
-| Yes/no, such as **Off Limits** | is true, is false |
+| Dates | Today, Yesterday, Last 7 days, Last 30 days, This month, Last month, This year, Last year, or **Custom range** (on, before, after or between dates) |
+| Yes/no, such as **Off Limits** | Any, Yes, No |
 
-You can filter candidates by fields such as **Status**, **Source**, **Level**, **Skills**, **Industries**, **City**, **Country**, **Languages**, **Owner**, **Researcher** and **Last Note Date**. Each list has its own set of filterable fields.
+Each list has its own set of filterable fields. On Candidates, you can filter by fields such as **Status**, **Source**, **Level**, **Skills**, **Industries**, **City**, **Country**, **Languages**, **Owner**, **Researcher** and **Last Note Date**.
 
 <Tip>
   Combine a Boolean search with filters. For example, search `python OR golang`, then filter **Country** is "Singapore" and **Status** is any of your active statuses.
 </Tip>
 
-## Bookmark or share a filtered view
+## Bookmark or share a filtered list
 
-On **Candidates**, **Companies**, **Contacts** and **Jobs**, Connekt saves your search and filters in the page URL as you apply them.
+Connekt keeps your search, filters and selected view in the page URL as you work.
 
-- Bookmark the page in your browser to come back to the same view later.
+- Bookmark the page in your browser to come back to the same list later.
 - Copy the URL and send it to a teammate. They see the same search and filters, limited to the records they have permission to see.
 
 The **My** / **All** toggle at the top of the list, such as **My Candidates** and **All Candidates**, is saved in the URL too.
 
-<Note>
-  Connekt doesn't have a saved-filters list inside the app. Use browser bookmarks to keep views you use often. Searches and filters on the placement lists under **Deals** aren't saved in the URL.
-</Note>
+For lists you use often, save a view instead. Views appear in the view picker at the top of the list, and you can share them with your team. See [Saved views](/search/saved-views).
 
-## Choose which columns you see
+## Sort a list
+
+Use the sort menu above the table to pick **Newest first**, **Oldest first** or **Recently updated**.
+
+To sort by a column, click its heading. Click again to reverse the order. You can also open the column's **⋮** menu and choose **Sort Ascending**, **Sort Descending** or **Clear Sort**. While a column sort is on, the sort menu shows **Custom sort**.
+
+## Arrange the table
 
 You can change the table layout on Candidates, Companies, Contacts, Jobs, Tasks and the placement lists under **Deals**.
 
-Click the arrow next to any column heading to:
+Hover over a column heading and click its **⋮** menu (**Column options**) to:
 
-- **Sort Ascending** or **Sort Descending**, or **Clear Sort**
-- **Pin Column** to the left or right so it stays visible as you scroll
+- **Pin Column**, then **Pin Left** or **Pin Right**, so it stays visible as you scroll. Choose **Unpin** to release it.
 - **Add Column to Left** or **Add Column to Right**, including your [custom fields](/advanced/custom-fields)
 - **Hide Column**
 
-You can also drag a column's edge to resize it.
+You can also:
 
-After you change the layout, click **Save Layout** above the table to keep it. Your saved layout is personal and doesn't change what teammates see.
+- **Reorder columns:** drag a column heading to a new position.
+- **Resize a column:** drag the edge of its heading.
+
+Connekt saves your layout automatically, including which columns you see, their order and width, and the sort. There's no button to save it. Your layout is personal and doesn't change what teammates see.
+
+<Info>
+  Columns that AI fills in show a sparkles icon in their heading. See [AI-filled fields](/advanced/custom-fields#ai-filled-fields).
+</Info>
 
 ## Related pages
 
 <CardGroup cols={2}>
+  <Card title="Saved views" icon="layer-group" href="/search/saved-views">
+    Save a search and filters, and share them with your team.
+  </Card>
   <Card title="Global search" icon="magnifying-glass" href="/search/search-history">
     Find any record from any page with ⌘K / Ctrl+K.
   </Card>

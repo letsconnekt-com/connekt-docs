@@ -34,7 +34,7 @@ Companies hold everything about a client or target employer: contacts, jobs, pla
     - **Fee Terms:** your fee structure, for example "30% base".
   </Step>
   <Step title="Fill in custom fields">
-    If your admin has added custom fields for companies, they appear on the form. Admins manage them in **Settings → Field Configuration**. See [Custom fields](/advanced/custom-fields).
+    If your admin has added custom fields for companies, they appear on the form. Admins manage them in **Settings → Fields**. See [Custom fields](/advanced/custom-fields).
   </Step>
   <Step title="Save">
     Click **Create Company**. The company's record opens.
@@ -47,7 +47,7 @@ If the name, website or LinkedIn URL matches an existing company, Connekt shows 
 
 ## After you create the company
 
-The company record has tabs for **Notes**, **Activity**, **News**, **Invoice Instructions**, **Jobs**, **Contacts**, **Placements**, **Attachments**, **Tasks** and **Meetings**.
+The company record has tabs for **Notes**, **Activity**, **News**, **Invoice Instructions**, **Meetings**, **Jobs**, **Contacts**, **Placements**, **Invoices**, **Attachments** and **Tasks**. The **Invoices** tab lists invoices issued from the company's placements. You only see it if you can view all invoices.
 
 <CardGroup cols={2}>
   <Card title="Add contacts" icon="user-plus" href="/companies/managing-contacts">
@@ -62,7 +62,17 @@ The company record has tabs for **Notes**, **Activity**, **News**, **Invoice Ins
   <Card title="Record invoice instructions" icon="file-lines">
     Use the **Invoice Instructions** tab to note how this client wants to be invoiced.
   </Card>
+  <Card title="Add billing entities" icon="building" href="/placements/invoice-settings#add-billing-entities-to-a-company">
+    In **Billing & Invoicing**, add the legal entities this client pays invoices from.
+  </Card>
+  <Card title="Invoice placements" icon="sterling-sign" href="/placements/invoices">
+    Generate and track invoices for this client's placements.
+  </Card>
 </CardGroup>
+
+<Tip>
+  Upload the client's signed agreement to the **Attachments** tab, then click **Read billing details**. AI reads the billing entities and terms from it for you to review. See [Read billing details from an agreement](/placements/invoice-settings#read-billing-details-from-an-agreement).
+</Tip>
 
 ## Change the owner
 
