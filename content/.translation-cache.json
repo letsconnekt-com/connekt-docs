@@ -1,20 +1,20 @@
 {
   "ja": {
     "billing/plans-compared.mdx": {
-      "source": "cfa57e956fe87c2c",
-      "output": "ebe15ae6fb3ddc97"
+      "source": "57cdabfed102c5b4",
+      "output": "73e7093a59c9d9dd"
     },
     "account/profile-and-email-signature.mdx": {
       "source": "a8eef1ad4d0ed07c",
       "output": "24cc8bdbdb71d77f"
     },
     "account/security-faq.mdx": {
-      "source": "31f7510fea794daf",
-      "output": "14385843a8424d91"
+      "source": "c285eee23bc83ba0",
+      "output": "ebc82c5f14ba6d23"
     },
     "account/security-and-2fa.mdx": {
-      "source": "e3f4682417b6533a",
-      "output": "04834c53c25dbdd9"
+      "source": "7dd0fb4a59bdb9c8",
+      "output": "6c634f1fc8590e75"
     },
     "advanced/activity-and-usage.mdx": {
       "source": "3946a7ce49254a62",
@@ -53,8 +53,8 @@
       "output": "b4a62c7b70189bf3"
     },
     "billing/usage-and-add-ons.mdx": {
-      "source": "cc7efd02bd837046",
-      "output": "1dc9b91681d346dc"
+      "source": "93e8528f05112b6a",
+      "output": "16382d2b33f730c2"
     },
     "candidates/adding-a-candidate.mdx": {
       "source": "6f5e331ad49d0b88",
@@ -81,8 +81,8 @@
       "output": "d96898bbbd17d8c4"
     },
     "companies/adding-a-company.mdx": {
-      "source": "6058e5b5e35cb90e",
-      "output": "5bf06c6943091c07"
+      "source": "1dd0159e9caf02e3",
+      "output": "6c6852259d65db64"
     },
     "candidates/merging-duplicates.mdx": {
       "source": "fb2f933ad15336b4",
@@ -97,8 +97,8 @@
       "output": "d25645d403399dab"
     },
     "dashboard/understanding-metrics.mdx": {
-      "source": "e7665e8c7968b37b",
-      "output": "c92e5b9ba0ccbd95"
+      "source": "cc47e0e86d3ba385",
+      "output": "42950a4056852d26"
     },
     "dashboard/goal-progress.mdx": {
       "source": "ed320c15745edfff",
@@ -157,8 +157,8 @@
       "output": "60ca5306ee4cf40d"
     },
     "integrations/connecting-email.mdx": {
-      "source": "f2c259e4f5e873cb",
-      "output": "13ac562ddef3b490"
+      "source": "1b3f825ba999fd6c",
+      "output": "1649c9f8f0aaf94b"
     },
     "integrations/zapier-and-make.mdx": {
       "source": "25398232d452f497",
@@ -185,8 +185,8 @@
       "output": "229c0cfd9d3f1345"
     },
     "meetings/meeting-intelligence.mdx": {
-      "source": "dac6e4e68c655aab",
-      "output": "5b6da6c0453482dc"
+      "source": "54f42dd682b4d711",
+      "output": "aca2b8e17af31aba"
     },
     "jobs/creating-a-job.mdx": {
       "source": "42f17a3212ef729f",
@@ -197,12 +197,12 @@
       "output": "41ad141733ae8783"
     },
     "meetings/reviewing-meetings.mdx": {
-      "source": "df0b6eafe8e535a2",
-      "output": "a7e94c06c89c08e2"
+      "source": "6b6bc4a55470614e",
+      "output": "d7babf0484353209"
     },
     "meetings/recording-meetings.mdx": {
-      "source": "b0d0c28859613a9a",
-      "output": "02d9da570e4bd3c1"
+      "source": "f3a33b18e1e02ecb",
+      "output": "c16d6e682c1df574"
     },
     "meetings/summary-templates.mdx": {
       "source": "b5b6d88cc6d23a55",
@@ -213,8 +213,8 @@
       "output": "c7a25217291dceab"
     },
     "meetings/troubleshooting.mdx": {
-      "source": "df23638ab3ef0729",
-      "output": "0c5cfb40ba6eaea7"
+      "source": "2fd500200f0a5c59",
+      "output": "fc5fceb1fc7b1684"
     },
     "mobile/recording-meetings.mdx": {
       "source": "6a82cf556c9cd69e",
@@ -225,12 +225,12 @@
       "output": "1ec8252fa173b942"
     },
     "mobile/signing-in-and-security.mdx": {
-      "source": "077829b1004b7933",
-      "output": "fafd4ac48d9a9816"
+      "source": "dc944eb8a64b94dc",
+      "output": "db665dcdf318cbed"
     },
     "outreach/templates-and-analytics.mdx": {
-      "source": "f791e43cc29f85f5",
-      "output": "925ec5a49675a502"
+      "source": "2716db4f7edf9320",
+      "output": "98bf6f8544419c4c"
     },
     "mobile/using-the-mobile-app.mdx": {
       "source": "76212111a4218783",
@@ -245,16 +245,16 @@
       "output": "94a7dee9a82f6f19"
     },
     "outreach/email-sequences.mdx": {
-      "source": "cc492d12b8bd7eb1",
-      "output": "09252d25f6afdd76"
+      "source": "d4e8c3e4e9a229e7",
+      "output": "1921255fb1b4a54b"
     },
     "placements/deal-splits.mdx": {
       "source": "8fa0666610309aaf",
       "output": "fdcd36c810cd7935"
     },
     "placements/placement-statuses.mdx": {
-      "source": "9317cd5365b6b262",
-      "output": "226cf35bfac1c9ca"
+      "source": "73b7e86bc4dfab04",
+      "output": "db639526e9439c1e"
     },
     "search/ask-ai.mdx": {
       "source": "2c88c04a1e44ca6b",
@@ -305,8 +305,8 @@
       "output": "b8173e3fc5571066"
     },
     "team/teams-and-hierarchy.mdx": {
-      "source": "f6f9ecbf11a18238",
-      "output": "8cf537f4a6743911"
+      "source": "da88a2fc49e249f6",
+      "output": "b3041bbcf1dfb0b4"
     },
     "time-off/approving-leave.mdx": {
       "source": "3f9afe978f7c04d3",
@@ -321,8 +321,8 @@
       "output": "4d139cb4081d7622"
     },
     "time-off/requesting-time-off.mdx": {
-      "source": "846b8cc095f0fd39",
-      "output": "eeda639cc8a35a39"
+      "source": "d00aa93a7ab03ce4",
+      "output": "3369eefc93d28cad"
     },
     "time-off/team-balances.mdx": {
       "source": "3fe64ab265f054ce",
@@ -341,8 +341,8 @@
       "output": "dfdfbd366872bdd3"
     },
     "advanced/organization-settings.mdx": {
-      "source": "f5f0ba317d06e6a5",
-      "output": "aab17aa843f67673"
+      "source": "93ecca1841509c9c",
+      "output": "e3c37b08f093fb7f"
     },
     "billing/data-retention.mdx": {
       "source": "2cb0971bec32d78a",
@@ -353,12 +353,12 @@
       "output": "ba0dc8b2606b5e89"
     },
     "calendar/availability-and-booking-pages.mdx": {
-      "source": "71c37300dc9e4cac",
-      "output": "4f4b1932d712582e"
+      "source": "f2acd386f160ede5",
+      "output": "fdd148db02e0866a"
     },
     "calendar/using-the-calendar.mdx": {
-      "source": "673efff68ba0c65b",
-      "output": "de3309a750427952"
+      "source": "2343cf29567877e3",
+      "output": "db69f3b5e200b275"
     },
     "candidates/formatted-cvs.mdx": {
       "source": "a292c04a5596bdce",
@@ -369,8 +369,8 @@
       "output": "72fe165a07066e3a"
     },
     "dashboard/analytics-and-reporting.mdx": {
-      "source": "fd10a440bbcd854b",
-      "output": "cb636d142ad98a98"
+      "source": "622d2018659800e1",
+      "output": "987058729854926b"
     },
     "integrations/connect-ai-apps-mcp.mdx": {
       "source": "a9b20d338f3e7e46",
@@ -385,28 +385,28 @@
       "output": "f58be05f70d288e1"
     },
     "jobs/applications.mdx": {
-      "source": "8d27092ae9d0f13f",
-      "output": "08db1895627e8f69"
+      "source": "e45b002c3d565c51",
+      "output": "6f1a244ba0202e00"
     },
     "jobs/publishing-a-job.mdx": {
       "source": "e23f1946f043946d",
       "output": "05abcb0c7741cc9e"
     },
     "meetings/notetaker-auto-join.mdx": {
-      "source": "43e25b10d7a494f9",
-      "output": "3e53d9e95a736c39"
+      "source": "dd52af199b3256d7",
+      "output": "f61c3944ed365e4f"
     },
     "outreach/email-tracking.mdx": {
       "source": "5117fe6f0bec9627",
       "output": "f0a2d2592687d20b"
     },
     "placements/invoice-settings.mdx": {
-      "source": "4f93e527587c7e95",
-      "output": "9ef292bcd11c63c5"
+      "source": "22ea25a6ed9264ba",
+      "output": "c1c7f202bbc0fe6a"
     },
     "placements/invoices.mdx": {
-      "source": "45664ed761979d57",
-      "output": "b698b93dfe8fc95c"
+      "source": "9ee1fb3ad8be9812",
+      "output": "fd81103db068c72a"
     },
     "projects/client-reports.mdx": {
       "source": "f21aa214406d1953",
