@@ -3,6 +3,7 @@
   "pages": [
     "search-history",
     "filters-and-boolean-search",
+    "saved-views",
     "ask-ai"
   ]
 }

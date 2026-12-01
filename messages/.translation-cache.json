@@ -14,7 +14,7 @@
     },
     "Copied Anchor Link(heading anchor)(aria-label)": {
       "hash": "2576ae8fb3396be5",
-      "text": "アンカーリンクをコピーしました"
+      "text": "見出しへのリンクをコピーしました"
     },
     "Copied Link(accordion)(aria-label)": {
       "hash": "b9173920bbf8773b",
@@ -22,7 +22,7 @@
     },
     "Copied Markdown(page actions)": {
       "hash": "9c3970394e55f5eb",
-      "text": "Markdownをコピーしました"
+      "text": "Markdown をコピーしました"
     },
     "Copied Text(code block)(aria-label)": {
       "hash": "75a5d50a9fe912cc",
@@ -30,7 +30,7 @@
     },
     "Copy Anchor Link(heading anchor)(aria-label)": {
       "hash": "6999a51263ff3a5b",
-      "text": "アンカーリンクをコピー"
+      "text": "見出しへのリンクをコピー"
     },
     "Copy Link(accordion)(aria-label)": {
       "hash": "724e78a3254c899d",
@@ -38,7 +38,7 @@
     },
     "Copy Markdown(page actions)": {
       "hash": "47ffe39e75566b38",
-      "text": "Markdownをコピー"
+      "text": "Markdown をコピー"
     },
     "Copy Text(code block)(aria-label)": {
       "hash": "8195c1caa5035a44",
@@ -54,7 +54,7 @@
     },
     "Edit on GitHub(edit page)": {
       "hash": "8dbf35488c3f2644",
-      "text": "GitHubで編集"
+      "text": "GitHub で編集"
     },
     "Hide Sidebar(sidebar)": {
       "hash": "9709a3b2e51f0ef3",
@@ -102,27 +102,27 @@
     },
     "Open in ChatGPT(page actions)": {
       "hash": "c27a47a5c24fdd0f",
-      "text": "ChatGPTで開く"
+      "text": "ChatGPT で開く"
     },
     "Open in Claude(page actions)": {
       "hash": "9512e37d4a154733",
-      "text": "Claudeで開く"
+      "text": "Claude で開く"
     },
     "Open in Cursor(page actions)": {
       "hash": "af29fb46ae908eb1",
-      "text": "Cursorで開く"
+      "text": "Cursor で開く"
     },
     "Open in GitHub(page actions)": {
       "hash": "4fb78818bd18432c",
-      "text": "GitHubで開く"
+      "text": "GitHub で開く"
     },
     "Open in Scira AI(page actions)": {
       "hash": "d488d0e2510b998b",
-      "text": "Scira AIで開く"
+      "text": "Scira AI で開く"
     },
     "Open(page actions)": {
       "hash": "ed077f3d8125d60d",
-      "text": "表示"
+      "text": "開く"
     },
     "Page Not Found(404 not found page)": {
       "hash": "cb2f00d1e554baf9",
@@ -142,7 +142,7 @@
     },
     "Read {url}, I want to ask questions about it.(page actions)": {
       "hash": "619e3673b5ff957f",
-      "text": "内容について質問したいので、{url}を読んでください。"
+      "text": "{url}を読んでください。内容について質問したいです。"
     },
     "Returns(type table)": {
       "hash": "16dcaa923f16b449",
@@ -206,7 +206,7 @@
     },
     "meta:companies/meta.json#title": {
       "hash": "1c9c8c7702468921",
-      "text": "企業とコンタクト"
+      "text": "企業と取引先担当者"
     },
     "meta:dashboard/meta.json#title": {
       "hash": "1508badcea29e6c5",
@@ -214,7 +214,7 @@
     },
     "meta:documents/meta.json#title": {
       "hash": "0c9618e9849a62c6",
-      "text": "署名"
+      "text": "電子署名"
     },
     "meta:getting-started/meta.json#title": {
       "hash": "d00eca1bae674280",
@@ -246,7 +246,7 @@
     },
     "meta:meta.json#---Companies & Contacts---": {
       "hash": "970252541995ccc7",
-      "text": "企業・コンタクト"
+      "text": "企業・取引先担当者"
     },
     "meta:meta.json#---Jobs---": {
       "hash": "2f17a0f8d518e491",
@@ -278,7 +278,7 @@
     },
     "meta:meta.json#---Sign (Documents & E-Signing)---": {
       "hash": "ef2a2aaa20ea5eaa",
-      "text": "署名（書類・電子署名）"
+      "text": "電子署名（書類・電子契約）"
     },
     "meta:meta.json#---Search & AI---": {
       "hash": "8e3c69d784ac8e8b",
@@ -358,7 +358,7 @@
     },
     "Step-by-step guides for every part of Connekt — from setting up your workspace to managing pipelines, placements, and your whole team.(site description)": {
       "hash": "65c44d486cd6d4f6",
-      "text": "ワークスペースの設定から、パイプライン、成約、チーム全体の管理まで、Connekt の各機能の使い方をステップごとに解説します。"
+      "text": "ワークスペースの設定からパイプライン、成約、チーム全体の管理まで、Connekt の各機能の使い方を手順に沿ってご案内します。"
     },
     "Help Centre(share image label)": {
       "hash": "1771af9d4cc49b52",
@@ -370,7 +370,7 @@
     },
     "AI can be inaccurate, please verify the answers.(AI chat panel)": {
       "hash": "6d3e5b6e49b991b9",
-      "text": "AIの回答は正確でない場合があります。内容を確認してください。"
+      "text": "AIの回答は不正確な場合があります。内容をご確認ください。"
     },
     "Close(AI chat panel close button, aria-label)": {
       "hash": "7d9eb7acb13e2462",
@@ -410,11 +410,11 @@
     },
     "{count} search results(AI chat search status)": {
       "hash": "398897e02b4f888f",
-      "text": "{count}件の検索結果"
+      "text": "検索結果{count}件"
     },
     "Start a new chat below.(AI chat empty state)": {
       "hash": "e091db5f88bdfaea",
-      "text": "以下から新しいチャットを開始してください。"
+      "text": "下の入力欄から新しいチャットを開始してください。"
     },
     "Request Failed: {name}(AI chat error)": {
       "hash": "36b29e002bb5c830",
@@ -471,6 +471,14 @@
     "Close Search(search dialog)(aria-label)": {
       "hash": "713e7816521d6091",
       "text": "検索を終了"
+    },
+    "meta:calendar/meta.json#title": {
+      "hash": "d5d0a30b517e3bea",
+      "text": "カレンダー"
+    },
+    "meta:meta.json#---Calendar---": {
+      "hash": "d5d0a30b517e3bea",
+      "text": "カレンダー"
     }
   }
 }
