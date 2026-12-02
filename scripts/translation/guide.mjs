@@ -8,7 +8,7 @@ export const COMMON_RULES = `Rules:
 - Security, privacy, consent, data-retention and billing statements must be translated faithfully and literally enough that their claim does not change (no stronger or weaker promise).
 - Use the recruitment meaning of every term. Follow the glossary exactly; it overrides any other rendering.
 - Never translate brand, product and feature names: Connekt, Connekt Notetaker, Notetaker, Meeting Bot, Stealth, Ask AI, Gmail, Outlook, Google Meet, Zoom, Microsoft Teams, Zapier, Make, Chrome, LinkedIn, iPhone, iPad, iOS, Android, App Store, Google Play. Keep CSV, PDF, ZIP, Word, Excel, AI, CRM, ATS, API, KPI, 2FA, SSO in Latin letters. Keep people's names, company names and email addresses in examples as they are.
-- UI labels: text in **bold** is usually a label in the Connekt app (a page, menu, tab, button, setting or field), and "→" separates the steps of a menu path (**Settings → Plan**). Write each label exactly as the Connekt app shows it in your language: when the "App UI labels" list below contains the label, use that rendering verbatim. Otherwise translate it as a short, natural UI label. Keep the ** markers and the → arrows. Bold text that is not a UI label (an emphasised phrase) is translated normally and stays bold.
+- UI labels: text in **bold** is usually a label in the Connekt app (a page, menu, tab, button, setting or field), and "→" separates the steps of a menu path (**Settings → Plan**). Write each label the way the Connekt app shows it in your language: the "App UI labels" list below gives the app's renderings, each with the app keys it comes from. One English label can have several renderings for different contexts (Open is 開く as a button but 募集中 as a job status), so pick the rendering whose keys match the context of the sentence. When the glossary covers the term, the glossary wins over the app label. Otherwise translate it as a short, natural UI label. Keep the ** markers and the → arrows. Bold text that is not a UI label (an emphasised phrase) is translated normally and stays bold.
 
 MDX rules (the input is an MDX file; the output must be the same file with the prose translated):
 - Reply with the complete translated file only: no code fences around it, no notes.
@@ -59,6 +59,7 @@ export const LOCALES = {
 
 export const GLOSSARY = {
   ja: {
+    // Decided with a native Japanese reviewer (Help Centre QA, Dec 2026). These override the app's UI labels.
     Candidate: "候補者",
     "Job (a client's open role)": "求人 (never ジョブ or 仕事)",
     Position: "ポジション",
@@ -66,59 +67,91 @@ export const GLOSSARY = {
     "Off-limits (candidate must not be approached)": "接触禁止 (never 立ち入り禁止)",
     "Submit a candidate / Submission (to a client)": "推薦 / 候補者を推薦 (never 提出)",
     Client: "クライアント",
-    Company: "企業",
-    "Contact (a person at a client company)": "取引先担当者 (never コンタクト; contact details/information = 連絡先)",
-    "Deal (BD opportunity)": "商談",
+    Company: "企業 (Company as a goal scope, meaning your own organisation = 全社)",
+    "Contact (a person at a client company)": "コンタクト (Companies & Contacts = 企業・コンタクト; contact details/information = 連絡先 / 連絡先情報)",
+    "Primary Contact": "メイン担当者",
+    "Hiring manager (at the client)": "採用責任者",
+    "Deal (BD opportunity)": "商談 (Create Deals permission = 商談の作成)",
     "BD (business development)": "営業 (BD Status = 営業ステータス, BD Regions = 営業担当エリア)",
     Pipeline: "パイプライン",
     "Project (a client search)": "プロジェクト",
-    Shortlist: "ショートリスト",
+    "Shortlist / Short list": "選考候補リスト (Long list = 初期候補リスト; the submission status Shortlisted = ショートリスト登録済み)",
     Outreach: "アウトリーチ",
     "Sequence (automated email series)": "シーケンス",
-    "Owner (the user responsible for a record)": "担当者 (never 所有者; Transfer ownership = 担当者を変更)",
+    "Owner (the user responsible for a record)": "担当者 (record ownership / ownership transfer = 所有者（担当者）/ 所有者（担当者）の変更)",
+    "Workspace owner": "ワークスペースのオーナー",
     "Recruiter (an agency user of Connekt)": "リクルーター (採用担当者 only for HR or hiring staff at the client company)",
-    "Role (a user's permission role)": "役割 (never ロール)",
-    "Super Admin": "スーパー管理者",
+    "Role (a user's permission role)": "ロール (never 役割; Roles & Permissions = ロールと権限; User roles = ユーザーロール; custom roles = カスタムロール)",
+    "Operations (role)": "オペレーション (never 業務状況 or 業務管理; Operations users = オペレーションのロールを持つユーザー)",
+    "Manager (role)": "マネージャー (never 上司; a team's manager position = チームマネージャー)",
+    "Office leader / Office leadership": "オフィス責任者",
+    "Office (a branch of the agency)": "オフィス (also in invoicing; never 拠点)",
+    "Super Administrator": "スーパー管理者",
+    "Active users": "アクティブなユーザー",
     Consultant: "コンサルタント",
     Interview: "面接",
     Offer: "内定",
     Fee: "紹介手数料",
+    Commission: "コミッション (never 歩合報酬)",
     "Resume / CV": "履歴書 (also when the source says CV)",
-    "Formatted CV (a CV re-laid out on the agency template)": "書式調整済み履歴書 (never 整形済み)",
-    "Audit log event names (keys under auditLog.events)": "noun phrases such as 候補者の作成 or 書類の署名者へのメール再送; never end them with しました",
-    "Photo (of a person on a CV or profile)": "顔写真",
-    "Document (a file to share or sign)": "書類 (a section or page title may be ドキュメント)",
-    "Office (a branch of the agency)": "オフィス (拠点 in invoicing, where the office issues invoices)",
-    "Office leader / Office leadership": "拠点責任者",
-    "Start date (of a hire)": "入社日 (就業開始日 on invoices)",
+    "Formatted CV": "書式を整えた履歴書 (the action Format CV = 履歴書の書式を調整する; never 書式調整済み or 整形済み)",
+    "Job title / title (of a person)": "職種・役職 (the Job Title field of a job = 求人名)",
+    "Notice period": "退職通知期間",
+    "Photo": "写真 (a person's portrait on a CV = 顔写真; Profile Picture = プロフィール画像)",
+    "Document (a file to share or sign)": "書類 (Create Documents permission = ドキュメントの作成)",
+    "Sign (web e-signature feature) / eSign (mobile)": "Sign（電子署名） / eSign（電子署名） on first mention, then 電子署名; never leave Sign alone in English inside Japanese prose",
+    "Internal / external signers": "社内署名者 / 社外署名者",
+    Countersign: "副署する",
+    "Start date (of a hire)": "入社日 (also on invoices; the start date of leave = 休暇開始日, of a delegation = 委任開始日, of a goal = 開始日)",
+    "Target Start Date": "入社希望日",
     "Level (seniority)": "職位",
-    "Source (where a candidate came from)": "登録経路",
+    "Source (where a candidate came from)": "登録経路 (the source of a meeting recording = 記録方法)",
     Salary: "年収",
-    "Current salary": "現在の年収",
-    "Expected salary": "希望年収",
-    "Two-factor authentication": "2段階認証",
-    "Active (status)": "有効",
-    Seats: "利用可能ユーザー数",
-    "Audit log": "操作履歴",
-    "Activity (the log of events on a record, or an Activity tab)": "活動履歴",
+    "Base salary": "基本給",
+    "Two-factor authentication": "2段階認証 (half-width 2; never 2FA認証)",
+    "Sign in / Sign out": "ログイン / ログアウト",
+    "Active (company status) / Inactive": "取引中 / 取引停止中 (a generic enabled state = 有効)",
+    "Open (job status)": "募集中 (never 開く, which is only the action of opening something)",
+    "Under Review / Phone Screening / Technical Assessment / Hired": "書類選考中 / 電話による事前選考 / 技術スキル評価 / 採用決定",
+    "Converted (application)": "推薦済み",
+    "Convert a submission to a placement": "推薦から成約を作成する (never 成約に変換)",
+    "Starting Soon (placement status)": "入社予定",
+    "Backed Out (placement status)": "成約取消 (Backed out before the start date = 入社前の辞退・採用取消)",
+    "Flat Fee (deal split) / Estimated split": "固定配分額 / 見込配分",
+    "Deal value / Probability": "成約見込額 / 成約確度",
+    "Pending": "depends on context: task = 未着手, client decision = 判断待ち, document = 署名待ち, leave request = 承認待ち",
+    Seats: "シート / シート数 (per seat = 1シートあたり; never 利用可能ユーザー数)",
+    "Billing interval": "請求間隔 (billing cycle = 請求サイクル)",
+    "Audit log": "監査ログ",
+    "Activity (the log of events on a record, or an Activity tab)": "活動履歴 (a logged activity = 活動)",
     "Connect (an email, calendar or other external account / integration)": "連携 (Connect email = メールアカウントを連携; never 接続 for accounts)",
-    "Placement type": "成約種別",
-    "Enrich / Enrichment (filling in contact or company data)": "情報補完",
+    "Meeting": "ミーティング (never 会議 or 商談 for a Connekt meeting)",
+    "Meeting Notes": "ミーティングメモ (never 議事録 or 会議記録)",
+    "Recording (audio and video)": "録音・録画",
+    Reminder: "リマインダー",
+    "Personalization tokens": "差し込み用トークン",
+    "Placement type": "成約種別 (Predefined = 標準種別)",
+    "Enrich / Enrichment (filling in contact or company data)": "連絡先情報の補完 (short: 情報補完)",
     "Billing contact": "請求担当者",
+    "Billing entity": "請求先法人",
+    "Invoice: Sent / Sent by / Post / Number / Due date / Payment terms / Payment status": "送付済み / 送付方法 / 郵送 / 請求書番号 / 支払期日 / 支払条件 / 支払いステータス",
     "Careers page": "採用ページ",
-    "Conversations (email threads with a person)": "スレッド (Conversations tab on a record = メール履歴)",
+    "Conversations (email threads with a person)": "メールスレッド",
+    "Custom fields": "カスタムフィールド",
+    "Leave policy": "休暇規定",
+    "Screenshot Protection": "スクリーンショット・画面録画の禁止",
+    "Goals / Metric Targets": "売上目標 / 指標別目標",
+    "Default / by default": "デフォルト / デフォルトでは",
+    "Removed from a list": "〜に表示されなくなります (use 削除 only when something is actually deleted)",
     Dropdown: "プルダウン",
     Today: "本日",
-    Discard: "変更を破棄",
+    "Discard (unsaved edits)": "変更を破棄 (discarding a recording = 録音を破棄)",
+    "Ask AI (the AI assistant in the Connekt app)": "AIに質問（Ask AI） on first mention, then AIに質問 (the Ask AI button of this help centre stays Ask AI)",
     "Save changes": "変更を保存",
     "Expected bonus": "希望賞与",
-    "Notice period": "退職予告期間",
-    "Talent pool": "タレントプール",
     "Time off": "休暇",
     Workspace: "ワークスペース",
     "Recruitment agency": "人材紹介会社",
-    "eSign / Sign (the built-in e-signature feature)":
-      "電子署名 (a short standalone feature label or list item may be 署名; signing a contract or offer = 契約書に署名; never leave Sign or eSign in English in Japanese text)",
     Demo: "デモ",
     "Free trial": "無料トライアル",
     "Client portal": "クライアントポータル",
@@ -241,10 +274,15 @@ function glossaryLines(locale) {
     .join("\n");
 }
 
-/** UI-label hints from the product app's catalog: [english, translation][] */
+/** UI-label hints from the product app's catalog: [english, [{ text, keys }]][] (most used rendering first). */
 function labelLines(labels) {
   if (!labels.length) return "(none for this text)";
-  return labels.map(([english, translated]) => `- ${english} → ${translated}`).join("\n");
+  return labels
+    .map(([english, renderings]) => {
+      if (renderings.length === 1) return `- ${english} → ${renderings[0].text}`;
+      return `- ${english} → ${renderings.map(({ text, keys }) => `${text} (${keys.join(", ")})`).join(" | ")}`;
+    })
+    .join("\n");
 }
 
 /** System prompt for translating one MDX page. */
@@ -261,7 +299,7 @@ ${spec.style}
 Glossary:
 ${glossaryLines(locale)}
 
-App UI labels (how the Connekt app shows these labels in ${spec.name}; use them verbatim for bold UI labels):
+App UI labels (how the Connekt app shows these labels in ${spec.name}, with the app keys for context; the glossary wins where they differ):
 ${labelLines(labels)}`;
 }
 
@@ -279,14 +317,14 @@ Rules:
 - The key gives context: text in parentheses after the label (for example "Search(search dialog)" or "Close(...aria-label)") says where the string appears. "meta:" keys are sidebar group and section names of the Help Centre.
 - Keep placeholders like {url}, {count} or {name} exactly, with the same names.
 - Never translate brand and product names: Connekt, Ask AI, ChatGPT, Claude, Cursor, GitHub, Scira AI, Markdown. Keep AI in Latin letters.
-- Follow the glossary for recruitment terms, and use the app's labels below where they match.
+- Follow the glossary for recruitment terms, and use the app's labels below where they match and the glossary doesn't cover the term.
 
 ${spec.style}
 
 Glossary:
 ${glossaryLines(locale)}
 
-App UI labels (how the Connekt app shows these labels in ${spec.name}):
+App UI labels (how the Connekt app shows these labels in ${spec.name}, with the app keys for context; the glossary wins where they differ):
 ${labelLines(labels)}
 
 Input is a JSON array of {"id", "key", "text"}. Reply with only a JSON object {"translations": {"<id>": "<translation>", ...}} containing every id.`;

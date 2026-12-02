@@ -395,33 +395,40 @@ export function boldLabels(body) {
 export const APP_MESSAGES_DIR = process.env.CONNEKT_APP_MESSAGES_DIR ?? path.resolve(ROOT, "..", "connekt", "frontend", "messages");
 
 /**
- * English UI text → the app's rendering in `lang` (the most common one when a label has several), or null when the app's
- * catalogs aren't available. Only short labels count (sentences are not UI labels).
+ * English UI text → every rendering the app uses for it in `lang`, most used first, each with up to three of the app keys
+ * it comes from (the keys tell the translator the context: `statusLabels.jobStatus.OPEN` vs `careersSettings.open`).
+ * Null when the app's catalogs aren't available. Only short labels count (sentences are not UI labels).
  */
 export function loadAppLabels(lang) {
   const enFile = path.join(APP_MESSAGES_DIR, "en.json");
   const trFile = path.join(APP_MESSAGES_DIR, `${APP_LOCALE[lang]}.json`);
   if (!fs.existsSync(enFile) || !fs.existsSync(trFile)) return null;
-  const pairs = [];
-  const walkPair = (en, tr) => {
+  const byLabel = new Map();
+  const walkPair = (en, tr, keyPath) => {
     if (typeof en === "string") {
-      if (typeof tr === "string" && en.length <= 60 && !en.includes("{")) pairs.push([en.trim(), tr.trim()]);
+      if (typeof tr !== "string" || en.length > 60 || en.includes("{")) return;
+      const label = en.trim();
+      if (!byLabel.has(label)) byLabel.set(label, new Map());
+      const renderings = byLabel.get(label);
+      const text = tr.trim();
+      if (!renderings.has(text)) renderings.set(text, []);
+      renderings.get(text).push(keyPath);
       return;
     }
-    if (en && typeof en === "object" && tr && typeof tr === "object") for (const key of Object.keys(en)) walkPair(en[key], tr[key]);
+    if (en && typeof en === "object" && tr && typeof tr === "object") {
+      for (const key of Object.keys(en)) walkPair(en[key], tr[key], keyPath ? `${keyPath}.${key}` : key);
+    }
   };
-  walkPair(readJson(enFile), readJson(trFile));
-  const counts = new Map();
-  for (const [en, tr] of pairs) {
-    if (!counts.has(en)) counts.set(en, new Map());
-    counts.get(en).set(tr, (counts.get(en).get(tr) ?? 0) + 1);
+  walkPair(readJson(enFile), readJson(trFile), "");
+  const labels = new Map();
+  for (const [label, renderings] of byLabel) {
+    const sorted = [...renderings].sort((a, b) => b[1].length - a[1].length);
+    labels.set(label, sorted.map(([text, keys]) => ({ text, keys: keys.slice(0, 3) })));
   }
-  const best = new Map();
-  for (const [en, options] of counts) best.set(en, [...options].sort((a, b) => b[1] - a[1])[0][0]);
-  return best;
+  return labels;
 }
 
-/** [english, translation] pairs for the labels that the app has, capped so prompts stay small. */
+/** [english, renderings] pairs for the labels that the app has, capped so prompts stay small. */
 export function labelHints(appLabels, texts, limit = 150) {
   if (!appLabels) return [];
   const out = [];
