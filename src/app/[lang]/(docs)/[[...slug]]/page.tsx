@@ -5,7 +5,7 @@ import { getMDXComponents } from "@/components/mdx";
 import type { Metadata } from "next";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import { appName, getPageImageUrl, getPageMarkdownUrl } from "@/lib/shared";
-import { isLanguage, LANGUAGE_META, LANGUAGES, type Language } from "@/lib/i18n";
+import { DEFAULT_LANGUAGE, isLanguage, LANGUAGE_META, LANGUAGES, type Language } from "@/lib/i18n";
 import { isTranslated } from "@/lib/source-i18n";
 import { getT } from "@/lib/translations";
 
@@ -64,7 +64,8 @@ export async function generateMetadata(props: PageProps<"/[lang]/[[...slug]]">):
       const { hreflang, extraHreflang = [] } = LANGUAGE_META[l];
       for (const tag of [hreflang, ...extraHreflang]) languages[tag] = localized.url;
     }
-    languages["x-default"] = englishUrl;
+    // some pages exist in one language only (content/locale-only)
+    if (source.getPage(page.slugs, DEFAULT_LANGUAGE)) languages["x-default"] = englishUrl;
   }
 
   return {

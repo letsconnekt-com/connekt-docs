@@ -19,7 +19,7 @@ import {
   frontmatterProblems,
   hashText,
   listEnglishMeta,
-  listEnglishPages,
+  listSourcePages,
   localizedFile,
   MESSAGES_DIR,
   PAGES_CACHE_PATH,
@@ -37,7 +37,6 @@ const warnings = [];
 
 const en = readJson(path.join(MESSAGES_DIR, "en.json"), {});
 const pagesCache = readJson(PAGES_CACHE_PATH, {});
-const pages = listEnglishPages();
 const metas = listEnglishMeta();
 
 // en.json must list every Fumadocs UI key, so new UI strings get translated after an upgrade
@@ -80,15 +79,16 @@ for (const lang of TARGET_LANGUAGES) {
   if (metaMissing) warnings.push(`${lang}: ${metaMissing}/${metas.length} sidebar files (meta.${lang}.json) missing`);
 
   // pages
+  const pages = listSourcePages(lang);
   let untranslated = 0;
   const stale = [];
-  for (const rel of pages) {
+  for (const { rel, file: sourceFile } of pages) {
     const file = path.join(CONTENT_DIR, localizedFile(rel, lang));
     if (!fs.existsSync(file)) {
       untranslated += 1;
       continue;
     }
-    const englishSource = fs.readFileSync(path.join(CONTENT_DIR, rel), "utf8");
+    const englishSource = fs.readFileSync(sourceFile, "utf8");
     const english = splitFrontmatter(englishSource);
     const translated = splitFrontmatter(fs.readFileSync(file, "utf8"));
     const name = localizedFile(rel, lang);

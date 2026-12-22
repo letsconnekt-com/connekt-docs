@@ -92,7 +92,7 @@ From the top bar, you can **Download draft** or **Delete draft**. Deleting a dra
 Issuing locks the invoice and assigns its number. Connekt also saves the PDF to the placement's attachments and sets the placement's **Invoice Number** and **Invoice Date**. Nothing is emailed yet.
 
 <Note>
-  You can't issue an invoice until the issuing office has a legal name and address, the invoice has at least one line, and a bank account is selected. Issued invoices can't be edited, only voided.
+  You can't issue an invoice until the issuing office has a legal name and address, the invoice has at least one line, and a bank account is selected. You can't change the lines, dates or amounts of an issued invoice. To correct them, void it and issue a new one. To correct names, addresses or bank details, see [Update the details on an issued invoice](#update-the-details-on-an-issued-invoice).
 </Note>
 
 ## Send the invoice
@@ -118,6 +118,27 @@ Click **Mark paid** on the invoice or in an invoice list. You can also click **M
 
 If you change the placement's payment status to **Invoice sent** or **Payment received** yourself, its latest invoice is marked **Sent** or **Paid** to match. See [Placement and payment statuses](/placements/placement-statuses).
 
+## Update the details on an issued invoice
+
+If a client's address, your office details or your bank details were wrong when you issued an invoice, you can update them without a new invoice number. This works for **Issued** and **Sent** invoices and needs the **Manage Invoices** permission.
+
+<Steps>
+  <Step title="Correct the details at the source">
+    Change the company's billing entity, the office or the bank account. See [Invoice settings](/placements/invoice-settings).
+  </Step>
+  <Step title="Choose Update invoice details">
+    Open the invoice, click **⋯** and choose **Update invoice details**.
+  </Step>
+  <Step title="Check what changes">
+    Compare **On the invoice** with **Now**, then confirm. Connekt replaces the PDF with a corrected one.
+  </Step>
+  <Step title="Send the new PDF">
+    If the client already has the old invoice, send them the corrected PDF.
+  </Step>
+</Steps>
+
+The invoice number, dates and amounts stay the same.
+
 ## Void or duplicate an invoice
 
 Open an issued invoice and click **⋯**. You can also click **Download PDF** to download the issued invoice.
@@ -132,7 +153,7 @@ When you void an invoice, the placement's invoice number goes back to its latest
 | Status | What it means |
 |---|---|
 | **Draft** | Not issued yet. You can still edit or delete it. |
-| **Issued** | Locked and numbered, but not sent. |
+| **Issued** | Numbered, with its lines and amounts locked, but not sent. |
 | **Sent** | Sent to the client. |
 | **Paid** | The client has paid. |
 | **Void** | Cancelled. It stays on record. |

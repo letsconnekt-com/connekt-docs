@@ -33,6 +33,8 @@ Open http://localhost:3000.
 2. Add the slug to `content/docs/<section>/meta.json` in the position it should appear.
 3. Run `pnpm translate`, then `pnpm check:i18n`.
 
+For a page that should exist in one language only (for example, Japan compliance in Japanese), put the English source in `content/locale-only/<lang>/<section>/<slug>.mdx` instead. `pnpm translate` writes the published page to `content/docs/<section>/<slug>.<lang>.mdx`. Add the slug to `meta.json` as usual (English skips it) and a redirect for the other languages in `localeOnly` in `next.config.mjs`. Don't link to the page from English pages.
+
 ## Languages
 
 The Help Centre is available in English (default) and Japanese, using [Fumadocs i18n](https://www.fumadocs.dev/docs/next/internationalization). Simplified Chinese, Traditional Chinese (Hong Kong) and Korean are set up but switched off for now (see [Enabling another language](#enabling-another-language)). Languages and URLs match the marketing site (www.letsconnekt.com).

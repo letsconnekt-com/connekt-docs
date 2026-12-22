@@ -1,0 +1,145 @@
+---
+title: "Set up Japan compliance and prepare the Form No. 8 report"
+sidebarTitle: "Japan compliance"
+description: "Turn on MHLW occupation codes, record what the annual job placement business report needs, and prepare, finalize and export Form No. 8 from Connekt."
+---
+
+Connekt helps licensed placement agencies in Japan keep the records behind the annual job placement business report (Form No. 8, 職業紹介事業報告書). You assign Ministry of Health, Labour and Welfare (MHLW) occupation codes as you work, and Connekt counts the figures for you.
+
+## Before you start
+
+- **An active office in Japan.** The Japan settings appear when your workspace has one. See [Offices and teams](/team/teams-and-hierarchy).
+- **Plan.** Occupation codes are available on every plan. The Form No. 8 report needs the **Business** plan. See [Plans compared](/billing/plans-compared).
+- **Role.** Only Super Administrators and Administrators can change these settings.
+
+<Info>
+  Connekt prepares the figures from your records. You're responsible for checking the report before you file it. If you're not sure how to report something, ask your labour bureau.
+</Info>
+
+## Turn on Japan compliance
+
+<Steps>
+  <Step title="Open the settings">
+    Go to **Settings → Organization** and find **Japan compliance**.
+  </Step>
+  <Step title="Turn on MHLW occupation codes">
+    Turn on **MHLW occupation codes**. It's off by default. The list has 108 codes from the 2022 revision.
+  </Step>
+  <Step title="Choose whether AI assigns codes">
+    **Assign codes with AI** is on by default. AI fills in missing codes. It never replaces a code that someone chose or imported.
+  </Step>
+  <Step title="Choose who sees it">
+    Under **Who sees Japan compliance**, choose members of your Japan offices or everyone. Members of your Japan offices is the default. Keep **Also show to organization admins** on if admins outside Japan need it.
+  </Step>
+</Steps>
+
+To code the candidates, jobs and placements you already have, use **Assign codes to existing records** and click **Assign with AI**.
+
+### Add your licence details
+
+Fill in these sections, then click **Save changes**. The report uses them.
+
+| Section | What to enter |
+|---|---|
+| **Licence and office** | The legal name of the business, the representative's name, the licence number, and the name and address of the licensed office. Also the fee system and the number of placement staff. |
+| **Overseas placement** | Whether your licence covers placements to or from other countries, and the partner countries registered on it. |
+| **Job seekers and job orders** | Whether registrations and job orders end after a set number of days without activity. The default is **No expiry**. |
+| **Refund policy** | Whether you refund part of the fee when a hire leaves early, and the details to print. |
+| **Report contact** | The person the labour bureau can contact about the report. |
+
+<Note>
+  If you set an expiry, you need to tell candidates and clients about it in advance.
+</Note>
+
+## Keep your records ready for the report
+
+### Candidates
+
+- **Desired occupation code:** the occupation the candidate wants. Choose a code, or click **Suggest with AI**. If AI set the code, check it and click **Confirm**.
+- **Address:** enter a postal code and Connekt fills in the prefecture and address. This also works on jobs and on a contact's mailing address.
+
+### Jobs and placements
+
+The **Japan compliance** section on a job has these fields. A placement starts with the values from its job, and you can change them.
+
+- **Occupation code**
+- **Employment term:** permanent, fixed term of 4 months or more, temporary (1 to 4 months), or daily (under 1 month)
+- **Number of days:** for temporary and daily work
+
+If you use your own placement types, choose which ones count as a hire. Go to **Settings → Fields → Placement Types**, edit the type and set **Counts as a hire**.
+
+### Job seeker registration
+
+The report counts only people who asked you to find them work. Connekt records the date of the first qualifying event as the registration date.
+
+| Counts as a job seeker | Doesn't count on its own |
+|---|---|
+| The person applied through your careers page | A recruiter added them |
+| You submitted the person to a job | They were sourced or saved from LinkedIn, a job board or the Chrome extension |
+| | They were imported from a file |
+| | They replied to outreach |
+
+A registration ends when the person is placed, withdraws or reaches the expiry you set. To end it yourself, click **Mark as no longer looking** on the candidate's page. You can also select several candidates in the list and do it from there.
+
+### 6-month check
+
+The report asks whether people hired on a permanent basis were still employed after six months. When a check is due, Connekt creates a task for the placement's main recruiter.
+
+<Steps>
+  <Step title="Open the placement">
+    Open the task or the placement, and find the **6-month check** card.
+  </Step>
+  <Step title="Choose the employment status">
+    Choose whether the person is still employed, resigned or was dismissed, or that you don't know. If they left, enter the date under **Left on**.
+  </Step>
+  <Step title="Save">
+    Click **Save check**.
+  </Step>
+</Steps>
+
+## Import codes and addresses from a file
+
+When you import a CSV file, you can match columns to the MHLW occupation code, prefecture and postal code. A **Review values** step then shows how Connekt read each value, including older 2-digit codes. Values it can't match are left blank and listed, so you can correct them later. See [Bulk import](/candidates/bulk-import).
+
+## Create Japanese CVs
+
+When you format a CV, you can choose two Japanese formats: a resume (履歴書), which is a two-page form with a photo box, and a work history (職務経歴書). See [Formatted CVs](/candidates/formatted-cvs).
+
+## Prepare the Form No. 8 report
+
+Go to **Analytics & Reporting → Reports → Japan compliance report (Form No. 8)**. You need permission to view reports or the operations dashboard, and you need to be someone who sees Japan compliance.
+
+Each report covers April to March and is due on 30 April. The list shows whether each year's report is not started, a draft or final.
+
+<Steps>
+  <Step title="Check data">
+    Work through the items under **Needs attention**, such as missing occupation codes. You can fix records without leaving the report. You can also continue without fixing everything.
+  </Step>
+  <Step title="Office details">
+    Check the number of placement staff on 31 March, your refund policy, staff training and the report contact.
+  </Step>
+  <Step title="Preview">
+    Check the figures as they'll appear on the form. Click a number to see the records behind it.
+  </Step>
+  <Step title="Finalize and export">
+    When everything is right, an Administrator finalizes the report. This freezes the numbers, so later changes to your records don't affect it.
+  </Step>
+</Steps>
+
+If you need to correct a final report, an Administrator can click **Edit report**. The report goes back to draft and Connekt recalculates the numbers from your current records, so finalize it again before you file. Earlier versions are kept under **Previous versions**.
+
+### Export and file the report
+
+| Export | Use it to |
+|---|---|
+| **Official form (Excel)** | File online through e-Gov with a gBizID. |
+| **PDF for printing** | File by post. Send the original and 2 copies. |
+| **Records behind the numbers (CSV)** | Check the figures or keep them for your records. |
+
+<Warning>
+  Connekt doesn't file the report for you. Send it to your labour bureau by 30 April.
+</Warning>
+
+### Fees in other currencies
+
+The report shows fee income in thousands of yen. If you charged fees in another currency, enter an exchange rate in the report. That rate applies only to this report and doesn't change your placements or other reports.

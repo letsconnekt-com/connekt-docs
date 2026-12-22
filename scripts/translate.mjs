@@ -7,6 +7,7 @@
  *   checked: it must compile as MDX and keep English's components, attributes, links, code, headings, lists and tables.
  *   Failures are retried with the problems listed, then left untranslated (English fallback) and reported.
  *   Headings get English's anchor ids (`## 料金 [#pricing]`) and links point at the same language (`/ja/...`).
+ *   Pages for one language only have their English source in content/locale-only/<lang>/<path>.mdx.
  * - Strings: messages/en.json (site UI) → messages/<lang>.json, and sidebar labels in meta.json → meta.<lang>.json.
  * - Incremental: content/.translation-cache.json and messages/.translation-cache.json store a hash of each English source,
  *   so reruns only send new or changed pages and strings.
@@ -31,7 +32,7 @@ import {
   hashText,
   labelHints,
   listEnglishMeta,
-  listEnglishPages,
+  listSourcePages,
   loadAppLabels,
   localizedFile,
   localizeLinks,
@@ -223,8 +224,8 @@ async function pageProblems(english, translated, lang) {
   return [...problems, ...structureProblems(en.body, tr.body, lang)];
 }
 
-async function translatePage(rel, lang, appLabels, apiKey) {
-  const english = fs.readFileSync(path.join(CONTENT_DIR, rel), "utf8");
+async function translatePage(rel, file, lang, appLabels, apiKey) {
+  const english = fs.readFileSync(file, "utf8");
   const { body: enBody } = splitFrontmatter(english);
   const system = buildPagePrompt(lang, labelHints(appLabels, boldLabels(enBody)));
   let cost = 0;
@@ -264,9 +265,9 @@ async function translatePages(lang, cache, appLabels, { dryRun, force, apiKey, p
   const localeCache = (cache[lang] ??= {});
   const stats = { cost: 0, failed: [], kept: [], written: 0 };
   const pending = [];
-  for (const rel of listEnglishPages()) {
+  for (const { rel, file } of listSourcePages(lang)) {
     if (filters.length && !filters.some((filter) => rel.includes(filter))) continue;
-    const source = hashText(fs.readFileSync(path.join(CONTENT_DIR, rel), "utf8"));
+    const source = hashText(fs.readFileSync(file, "utf8"));
     const outFile = path.join(CONTENT_DIR, localizedFile(rel, lang));
     const entry = localeCache[rel];
     if (!force && fs.existsSync(outFile)) {
@@ -278,14 +279,14 @@ async function translatePages(lang, cache, appLabels, { dryRun, force, apiKey, p
         continue;
       }
     }
-    pending.push({ rel, source, outFile });
+    pending.push({ rel, file, source, outFile });
   }
   console.log(`${lang}: ${pending.length} pages to translate with ${MODELS[lang]}`);
   if (dryRun || pending.length === 0) return stats;
 
   let done = 0;
-  await pool(pending, async ({ rel, source, outFile }) => {
-    const result = await translatePage(rel, lang, appLabels, apiKey);
+  await pool(pending, async ({ rel, file, source, outFile }) => {
+    const result = await translatePage(rel, file, lang, appLabels, apiKey);
     stats.cost += result.cost;
     done += 1;
     if (result.text === null) {
