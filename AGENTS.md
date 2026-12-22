@@ -8,7 +8,7 @@
 - Frontmatter supports `title`, `description`, and `sidebarTitle` (shorter sidebar label)
 - Mintlify-style components (`<Steps>`, `<Step title>`, `<Card icon>`, `<CardGroup cols>`, `<AccordionGroup>`, `<Accordion title>`, `<Tabs>`, `<Tab title>`, `<Note>`, `<Tip>`, `<Info>`, `<Warning>`) are mapped to Fumadocs UI in `src/components/mdx.tsx`
 - Card `icon` values are Font Awesome names, mapped to Lucide icons in `src/components/fa-icons.tsx` — add new names there
-- Translations: `<page>.<lang>.mdx` and `meta.<lang>.json` next to the English files (Japanese, `ja`; `zh`, `zh-hk` and `ko` are set up but disabled), produced by `pnpm translate`. Write and edit English only, then run `pnpm translate` and `pnpm check:i18n`. Don't edit the `.ja.mdx` etc. files when changing content; see README → Languages
+- Translations: `<page>.<lang>.mdx` and `meta.<lang>.json` next to the English files (Japanese, `ja`; `zh`, `zh-hk` and `ko` are set up but disabled), produced by `pnpm translate`. Write and edit English only, then run `pnpm translate` and `pnpm check:i18n`. Don't edit the `.ja.mdx` etc. files when changing content; see README → Languages. Pages for one language only (Japan compliance) have their English source in `content/locale-only/<lang>/`; don't link to them from English pages
 - Fumadocs reference for AI tools: https://www.fumadocs.dev/llms.txt
 - Run `pnpm dev` to preview locally, `pnpm build` to verify
 
@@ -24,11 +24,13 @@ Match the labels in the Connekt app exactly:
 | **Share with Company** | Share with Client |
 | **Add …** (Add Candidate, Add Job) | Create … |
 | **Settings → Connected accounts** | Settings → Integrations, Settings → Communication |
-| **Settings → Billing → Plan** / **Settings → Billing → Usage** | Settings → Plan, Settings → Usage |
+| **Settings → Billing → Plan** / **Usage** / **History** | Settings → Plan, Settings → Usage |
+| **credits** (one balance for the Notetaker, enrichment and Agents) | notetaker hours, enrich credits |
+| **Agents** (web search and scheduled agents) | AI agents, Sourcing agent |
 | **Settings → Users** | Settings → Manage Users |
 | **Settings → Roles & Permissions** | Settings → Permissions |
 | **Settings → Offices & Teams** | Settings → Organization (for teams), Settings → Offices |
-| **Settings → Organization** (profile, revenue reporting, default timezone, AI language, mobile app security) | Settings → Revenue & FX, Security → Screenshot Protection |
+| **Settings → Organization** (profile, revenue reporting, default timezone, fiscal year, AI language, mobile app security) | Settings → Revenue & FX, Security → Screenshot Protection |
 | **Settings → Fields** | Field Configuration |
 | **Settings → Import & Export** | Data Import/Export, Data Import |
 | **Settings → API** | API Key, Zapier API Token |

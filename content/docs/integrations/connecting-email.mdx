@@ -1,26 +1,26 @@
 ---
 title: "Connect your email and calendar"
 sidebarTitle: "Email and calendar"
-description: "Connect your Google or Microsoft account so Connekt can sync and send your email and show your calendar."
+description: "Connect Google, Microsoft or any email account that supports IMAP so Connekt can sync and send your email, and show your Google or Microsoft calendar."
 ---
 
-Connect your Google or Microsoft account so Connekt can work with your email and calendar. With email connected, your conversations with candidates and contacts appear on their records, and you can send from the [Inbox](/outreach/using-the-inbox) and [Outreach](/outreach/email-sequences). With calendar connected, you see your events in Connekt, create meeting links and send the notetaker to your calls.
+Connect your email account so Connekt can work with your email and calendar. You can use Google, Microsoft or any other provider that supports IMAP. With email connected, your conversations with candidates and contacts appear on their records, and you can send from the [Inbox](/outreach/using-the-inbox) and [Outreach](/outreach/email-sequences). With calendar connected, you see your events in Connekt, create meeting links and send the notetaker to your calls.
 
 Each team member connects their own account. You manage it in **Settings → Connected accounts**.
 
 ## Before you start
 
-- **One account at a time.** You can connect one Google or one Microsoft account. It's used for both email and calendar.
+- **One account at a time.** You can connect one Google, Microsoft or IMAP account. A Google or Microsoft account is used for both email and calendar.
 - **Google** works with Google Workspace and Gmail. You get Gmail email, Google Calendar and Google Meet links.
 - **Microsoft** works with Microsoft 365 and Outlook. You get Outlook email, Outlook calendar and Microsoft Teams links. Teams links need a work or school Microsoft 365 account. Personal Outlook.com accounts still get email and calendar.
-- Both Google and Microsoft accounts can sync and send email.
+- **Other email (IMAP)** works with any provider that supports IMAP. It's for email only. The Calendar page, booking pages and notetaker auto-join need a Google or Microsoft account.
 - **Calendar needs the Team plan or higher.** Email works on every plan. See [Plans compared](/billing/plans-compared).
 
 ## Connect your account
 
 <Steps>
   <Step title="Open Connected accounts">
-    Go to **Settings → Connected accounts**. The **Email and calendar** section shows a card for **Google** and one for **Microsoft**.
+    Go to **Settings → Connected accounts**. The **Email and calendar** section shows a card for **Google**, **Microsoft** and **Other email (IMAP)**.
   </Step>
   <Step title="Click Connect">
     Click **Connect** on the provider you use.
@@ -39,6 +39,26 @@ Each team member connects their own account. You manage it in **Settings → Con
 <Note>
   Make sure your browser allows pop-ups from Connekt. If the sign-in window is blocked or you close it early, you see **Sign-in was cancelled or timed out**. Click **Connect** and try again.
 </Note>
+
+### Connect another email provider with IMAP
+
+Use this if your email isn't with Google or Microsoft.
+
+<Steps>
+  <Step title="Click Connect">
+    In **Settings → Connected accounts**, click **Connect** on **Other email (IMAP)**.
+  </Step>
+  <Step title="Continue to the sign-in page">
+    Click **Continue to Other email (IMAP)**. A window opens.
+  </Step>
+  <Step title="Enter your mail server details">
+    Enter your email address, password and mail server details, then finish the steps shown. Your email provider or IT team can give you the server details.
+  </Step>
+</Steps>
+
+<Tip>
+  Some providers need an app password instead of your normal password. Check your provider's help pages if your password isn't accepted.
+</Tip>
 
 ## Your account card
 
@@ -85,19 +105,19 @@ Sometimes Google or Microsoft ends Connekt's access to your account. Your card t
 
 Click **Reconnect** and sign in to the same account. Connekt picks up where it left off.
 
-## Switch to the other provider
+## Switch to another provider
 
-Connekt uses one email and calendar account at a time. To move from Google to Microsoft, or the other way:
+Connekt uses one email and calendar account at a time. To move to another provider, for example from Google to Microsoft:
 
 <Steps>
   <Step title="Start the switch">
-    On the other provider's card, click **Switch to Microsoft** or **Switch to Google**.
+    On the new provider's card, click the **Switch to** button, for example **Switch to Microsoft**.
   </Step>
   <Step title="Confirm">
-    Read what happens, then click **Remove and connect Microsoft** (or **Google**). Connekt removes your current account first.
+    Read what happens, then click **Remove and connect** followed by the provider. Connekt removes your current account first.
   </Step>
   <Step title="Connect the new account">
-    The **Connect** dialog opens for the new provider. Choose **Email**, **Calendar** or both, and sign in.
+    The **Connect** dialog opens for the new provider. Choose what Connekt can use, and sign in.
   </Step>
 </Steps>
 
@@ -152,6 +172,9 @@ Your full mailbox, including people who aren't in Connekt, is in the [Inbox](/ou
 ## Troubleshooting
 
 <AccordionGroup>
+  <Accordion title="I use IMAP and can't see a calendar">
+    An IMAP account connects email only. To use the calendar, booking pages or notetaker auto-join, switch to a Google or Microsoft account.
+  </Accordion>
   <Accordion title="The card says Needs attention">
     Look at the card for a signed-out message or a failed sync. Click **Reconnect** or **Reauthenticate** and sign in to the same account again.
   </Accordion>

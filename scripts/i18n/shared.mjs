@@ -17,6 +17,8 @@ import YAML from "yaml";
 
 export const ROOT = path.resolve(import.meta.dirname, "..", "..");
 export const CONTENT_DIR = path.join(ROOT, "content", "docs");
+/** English sources of pages that exist in one language only: `<lang>/<path>.mdx`. They're translated but never published in English. */
+export const LOCALE_ONLY_DIR = path.join(ROOT, "content", "locale-only");
 export const MESSAGES_DIR = path.join(ROOT, "messages");
 export const STRINGS_CACHE_PATH = path.join(MESSAGES_DIR, ".translation-cache.json");
 export const PAGES_CACHE_PATH = path.join(ROOT, "content", ".translation-cache.json");
@@ -81,11 +83,29 @@ function fileLanguage(file) {
 }
 
 /** English pages, relative to content/docs (`billing/plans-compared.mdx`). */
-export function listEnglishPages() {
+function listEnglishPages() {
   return walk(CONTENT_DIR)
     .filter((file) => file.endsWith(".mdx") && fileLanguage(file) === null)
     .map((file) => path.relative(CONTENT_DIR, file))
     .sort();
+}
+
+/** Pages published only in `lang`: their English source is in content/locale-only/<lang>, their translation in content/docs. */
+function listLocaleOnlyPages(lang) {
+  const dir = path.join(LOCALE_ONLY_DIR, lang);
+  if (!fs.existsSync(dir)) return [];
+  return walk(dir)
+    .filter((file) => file.endsWith(".mdx"))
+    .map((file) => path.relative(dir, file))
+    .sort();
+}
+
+/** Every page to translate into `lang`: [{ rel, file }], `file` being its English source. */
+export function listSourcePages(lang) {
+  return [
+    ...listEnglishPages().map((rel) => ({ rel, file: path.join(CONTENT_DIR, rel) })),
+    ...listLocaleOnlyPages(lang).map((rel) => ({ rel, file: path.join(LOCALE_ONLY_DIR, lang, rel) })),
+  ];
 }
 
 /** English meta files, relative to content/docs (`meta.json`, `billing/meta.json`). */
