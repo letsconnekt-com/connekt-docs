@@ -1,0 +1,31 @@
+---
+title: "Idempotency"
+description: "Retry Connekt API requests safely with the Idempotency-Key header, so a record is only created once."
+---
+
+If the connection drops during a `POST`, you can't tell whether the record was created. Send an `Idempotency-Key` header and you can repeat the request safely.
+
+```bash
+curl -X POST https://api.letsconnekt.com/api/public/v1/companies \
+  -H "Authorization: Bearer $CONNEKT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: 8f14e45f-ceea-467f-a1d6-9b2f4c7e0a31" \
+  -d '{"name": "Acme Corp"}'
+```
+
+The first successful response is kept for 24 hours. If you send the same request with the same key again, you get that response back and nothing new is created. Repeated responses have the header `Idempotent-Replayed: true`.
+
+## Rules
+
+- Works on `POST` requests. `GET` and `PATCH` requests ignore the header.
+- Use a new value for every new operation. A random UUID is a good choice. The maximum length is 255 characters.
+- Reuse the value only to retry the same request, with the same body.
+- Values belong to the API key that sent them.
+- Failed requests aren't kept, so you can fix the problem and use the same value again.
+
+## Errors
+
+| Status | Code | What to do |
+|---|---|---|
+| 409 | `idempotency_in_progress` | The first request is still running. Wait a moment, then retry. |
+| 409 | `idempotency_key_reused` | The value was already used for a different request. Use a new one. |

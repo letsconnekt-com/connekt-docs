@@ -1,0 +1,148 @@
+---
+title: "SDKs"
+description: "Use the Connekt API from TypeScript or Python with typed methods, automatic retries and webhook checks."
+---
+
+The SDKs wrap the Connekt API in typed methods. They send your key, retry failed requests safely, page through lists and check webhook signatures.
+
+| Language | Package | Needs |
+|---|---|---|
+| TypeScript and JavaScript | `@letsconnekt/sdk` | Node.js 18 or later |
+| Python | `letsconnekt` | Python 3.9 or later |
+
+Use them on a server, not in a web page. A key in a web page is visible to everyone who opens it.
+
+<Info>
+  The SDK packages are coming soon. Until they're published, the install commands below won't work. You can call the API directly with any HTTP client.
+</Info>
+
+## Install
+
+<Tabs>
+  <Tab title="TypeScript">
+```bash
+npm install @letsconnekt/sdk
+```
+  </Tab>
+  <Tab title="Python">
+```bash
+pip install letsconnekt
+```
+  </Tab>
+</Tabs>
+
+## Make a request
+
+Both clients read your key from the `CONNEKT_API_KEY` environment variable. You can also pass it when you create the client.
+
+<Tabs>
+  <Tab title="TypeScript">
+```ts
+import { Connekt } from "@letsconnekt/sdk";
+
+const connekt = new Connekt();
+
+const { data } = await connekt.account.getMe();
+console.log(data);
+```
+  </Tab>
+  <Tab title="Python">
+```python
+from letsconnekt import Connekt
+
+connekt = Connekt()
+
+me = connekt.account.get_me()
+print(me["data"])
+```
+  </Tab>
+</Tabs>
+
+Methods are grouped like the endpoints in the sidebar. Python also has an `AsyncConnekt` client with the same methods.
+
+## Go through a list
+
+`list` returns one page. `listAll` in TypeScript and `list_all` in Python fetch further pages as you go.
+
+<Tabs>
+  <Tab title="TypeScript">
+```ts
+for await (const candidate of connekt.candidates.listAll({ limit: 100 })) {
+  console.log(candidate.id);
+}
+```
+  </Tab>
+  <Tab title="Python">
+```python
+for candidate in connekt.candidates.list_all(limit=100):
+    print(candidate["id"])
+```
+  </Tab>
+</Tabs>
+
+## Handle errors
+
+A failed request raises a `ConnektError` with the API's [error code](/api-reference/requests-and-errors#error-codes) and request id.
+
+<Tabs>
+  <Tab title="TypeScript">
+```ts
+import { ConnektError } from "@letsconnekt/sdk";
+
+try {
+  await connekt.account.getMe();
+} catch (error) {
+  if (error instanceof ConnektError) {
+    console.error(error.status, error.code, error.requestId);
+  }
+}
+```
+  </Tab>
+  <Tab title="Python">
+```python
+from letsconnekt import ConnektError
+
+try:
+    connekt.account.get_me()
+except ConnektError as error:
+    print(error.status, error.code, error.request_id)
+```
+  </Tab>
+</Tabs>
+
+The SDKs retry rate limits, server errors and network failures up to 2 times. They send an [idempotency key](/api-reference/idempotency) with every `POST`, so a retry doesn't create the record twice.
+
+## Check a webhook
+
+This checks the signature and returns the event. It raises a `ConnektError` if the request didn't come from Connekt. See [Webhooks](/api-reference/webhooks).
+
+<Tabs>
+  <Tab title="TypeScript">
+```ts
+import { parseWebhook } from "@letsconnekt/sdk";
+
+const event = parseWebhook({
+  payload: rawBody,
+  signature: request.headers["x-connekt-signature"],
+  secret: process.env.CONNEKT_WEBHOOK_SECRET,
+});
+```
+  </Tab>
+  <Tab title="Python">
+```python
+import os
+
+from letsconnekt import parse_webhook
+
+event = parse_webhook(
+    raw_body,
+    request.headers.get("X-Connekt-Signature"),
+    os.environ["CONNEKT_WEBHOOK_SECRET"],
+)
+```
+  </Tab>
+</Tabs>
+
+## Other languages
+
+The API works with any language that can send HTTPS requests. Every endpoint page has examples. You can also generate a client from the [OpenAPI document](https://api.letsconnekt.com/api/public/v1/openapi.json).

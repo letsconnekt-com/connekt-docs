@@ -1,7 +1,9 @@
 import { loader } from "fumadocs-core/source";
 import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
 import { docsRoute } from "./shared";
-import { i18n } from "./i18n";
+import { DEFAULT_LANGUAGE, i18n, isLanguage } from "./i18n";
+import { apiReferenceSource, openapi } from "./openapi";
+import { getT } from "./translations";
 import { defineDocs } from "fumadocs-mdx/macro";
 import { applyMdxPreset } from "fumadocs-mdx/config";
 import remarkCjkFriendly from "remark-cjk-friendly/parseOnly";
@@ -33,23 +35,56 @@ const docs = defineDocs({
 });
 
 // See https://fumadocs.dev/docs/headless/source-api for more info
-export const source = loader({
-  i18n,
-  baseUrl: docsRoute,
-  source: docs.toFumadocsSource(),
-  plugins: ({ typedPlugin }) => [
-    lucideIconsPlugin(),
-    typedPlugin({
-      name: "sidebar-title",
-      transformPageTree: {
-        file(node, filePath) {
-          // link items from meta.json have no file path
-          if (!filePath) return node;
-          const file = this.storage.read(filePath);
-          if (file?.format === "page" && file.data.sidebarTitle) node.name = file.data.sidebarTitle;
-          return node;
+// `page.type` is `docs` for MDX pages and `openapi` for the generated endpoint pages
+export const source = loader(
+  {
+    docs: docs.toFumadocsSource(),
+    openapi: await apiReferenceSource(),
+  },
+  {
+    i18n,
+    baseUrl: docsRoute,
+    plugins: ({ typedPlugin }) => [
+      lucideIconsPlugin(),
+      // method badges in the sidebar
+      openapi.loaderPlugin(),
+      typedPlugin({
+        name: "sidebar-title",
+        transformPageTree: {
+          file(node, filePath) {
+            // link items from meta.json have no file path
+            if (!filePath) return node;
+            const file = this.storage.read(filePath);
+            if (file?.format === "page" && "sidebarTitle" in file.data && file.data.sidebarTitle) node.name = file.data.sidebarTitle;
+            return node;
+          },
+        },
+      }),
+      {
+        name: "help-centre-tab",
+        transformPageTree: {
+          // The sidebar shows a tab per root folder. `api-reference` is one (its meta.json sets `root`), and everything else
+          // becomes the Help Centre tab here, so the help pages don't have to move into a folder of their own.
+          root(tree) {
+            const isTab = (node: (typeof tree.children)[number]) => node.type === "folder" && Boolean(node.root);
+            if (!tree.children.some(isTab)) return tree;
+
+            const t = getT(isLanguage(this.locale) ? this.locale : DEFAULT_LANGUAGE);
+            tree.children = [
+              {
+                type: "folder",
+                $id: `${tree.$id}:help-centre`,
+                root: true,
+                name: t("Help Centre", { note: "sidebar tab" }),
+                description: t("Guides for using Connekt", { note: "sidebar tab" }),
+                children: tree.children.filter((node) => !isTab(node)),
+              },
+              ...tree.children.filter(isTab),
+            ];
+            return tree;
+          },
         },
       },
-    }),
-  ],
-});
+    ],
+  },
+);

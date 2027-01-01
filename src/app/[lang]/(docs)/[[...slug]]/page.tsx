@@ -2,6 +2,7 @@ import { source } from "@/lib/source";
 import { DocsBody, DocsDescription, DocsPage, DocsTitle, MarkdownCopyButton, ViewOptionsPopover } from "fumadocs-ui/layouts/docs/page";
 import { notFound } from "next/navigation";
 import { getMDXComponents } from "@/components/mdx";
+import { OpenAPIPage } from "@/components/api-page";
 import type { Metadata } from "next";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import { appName, getPageImageUrl, getPageMarkdownUrl } from "@/lib/shared";
@@ -15,11 +16,27 @@ export default async function Page(props: PageProps<"/[lang]/[[...slug]]">) {
   const page = source.getPage(params.slug, params.lang);
   if (!page) notFound();
 
-  const MDX = page.data.body;
   const markdownUrl = getPageMarkdownUrl(page).url;
 
+  if (page.type === "openapi") {
+    return (
+      <DocsPage full>
+        <DocsTitle>{page.data.title}</DocsTitle>
+        <div className="flex flex-row gap-2 items-center border-b pb-6">
+          <MarkdownCopyButton markdownUrl={markdownUrl} />
+          <ViewOptionsPopover markdownUrl={markdownUrl} />
+        </div>
+        <DocsBody>
+          <OpenAPIPage {...page.data.getOpenAPIPageProps()} />
+        </DocsBody>
+      </DocsPage>
+    );
+  }
+
+  const { body: MDX, toc } = await page.data.load();
+
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full}>
+    <DocsPage toc={toc} full={page.data.full}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
       <div className="flex flex-row gap-2 items-center border-b pb-6">

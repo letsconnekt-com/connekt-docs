@@ -1,0 +1,127 @@
+---
+title: "Webhooks"
+description: "Get a signed request from Connekt when a record changes, check that it's genuine, and handle retries."
+---
+
+A webhook sends a request to your server when something happens in Connekt, such as a new candidate or a signed document. Use webhooks to keep another system up to date without checking for changes.
+
+<Info>
+  Webhooks need a key that belongs to a Super Administrator, an Administrator or a [service account](/api-reference/service-accounts) with one of those roles. A webhook sends events about every record in the workspace, including ones a colleague can't see.
+</Info>
+
+## Create a webhook
+
+Each webhook sends one event type to one address. The address must be public and use HTTPS. You can have up to 25 active webhooks for the same event.
+
+```bash
+curl -X POST https://api.letsconnekt.com/api/public/v1/webhooks \
+  -H "Authorization: Bearer $CONNEKT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"event": "candidate.created", "targetUrl": "https://example.com/connekt"}'
+```
+
+The response has a `signingSecret` that starts with `whsec_`. **It's shown only once.** Store it with your other secrets. You need it to [check the signature](#check-the-signature).
+
+A webhook stops when the person or service account that created it is deactivated or is no longer an administrator. It pauses while your organization can't use the API, or while personal keys are turned off if a person created it. Create long-running webhooks with a service account's key.
+
+To turn a webhook off or on, update its `isActive` field. To see what was sent and how your server answered, list the webhook's deliveries. All the endpoints are under **Webhooks** in the sidebar.
+
+## Events
+
+| Record | Events |
+|---|---|
+| Candidates | `candidate.created`, `candidate.updated`, `candidate.deleted` |
+| Companies | `company.created`, `company.updated`, `company.deleted` |
+| Contacts | `contact.created`, `contact.updated`, `contact.deleted` |
+| Jobs | `job.created`, `job.updated`, `job.deleted`, `job.published` |
+| Submissions | `submission.created`, `submission.updated`, `submission.deleted` |
+| Placements | `placement.created`, `placement.updated`, `placement.deleted`, `placement.payment_status_updated` |
+| Notes on any record | `note.created`, `note.updated` |
+| Candidate notes | `candidate.note.created`, `candidate.note.updated`, `candidate.note.deleted` |
+| Company notes | `company.note.created`, `company.note.updated`, `company.note.deleted` |
+| Contact notes | `contact.note.created`, `contact.note.updated`, `contact.note.deleted` |
+| Comments on notes | `comment.created`, `comment.updated`, `comment.deleted` |
+| Documents (Sign) | `document.created`, `document.sent`, `document.signed`, `document.completed`, `document.cancelled`, `document.expired` |
+| Job applications | `application.received`, `application.status_changed`, `application.converted` |
+| Bookings | `booking.created`, `booking.rescheduled`, `booking.cancelled` |
+| Calendar events | `calendar_event.created`, `calendar_event.updated`, `calendar_event.cancelled` |
+| Time off | `time_off.submitted`, `time_off.updated`, `time_off.approved`, `time_off.rejected`, `time_off.cancelled` |
+
+A note on a candidate, company or contact sends both the general event and the specific one, such as `note.created` and `candidate.note.created`. Subscribe to one of them.
+
+## What Connekt sends
+
+Connekt sends a `POST` request with a JSON body:
+
+```json
+{
+  "event": "candidate.created",
+  "timestamp": "2026-01-31T09:00:00.000Z",
+  "organization_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "data": {}
+}
+```
+
+`data` describes the record. Its fields depend on the event and aren't the same as the API's. When you need the full record in the API's format, read it from the API by its id.
+
+| Header | What it contains |
+|---|---|
+| `X-Connekt-Event` | The event, such as `candidate.created` |
+| `X-Connekt-Delivery` | An id for this delivery. It stays the same when Connekt retries. |
+| `X-Connekt-Timestamp` | When the request was sent, in Unix seconds |
+| `X-Connekt-Signature` | `sha256=` followed by the signature |
+
+## Check the signature
+
+Anyone can send a request to your address, so check that each one came from Connekt before you use it. The signature is an HMAC-SHA256 of the raw request body, made with the webhook's signing secret and written in hex.
+
+<Tabs>
+  <Tab title="JavaScript">
+```js
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+// rawBody is the body exactly as received, before JSON.parse
+export function isFromConnekt(rawBody, signature, secret) {
+  const expected = Buffer.from(
+    `sha256=${createHmac("sha256", secret).update(rawBody).digest("hex")}`,
+  );
+  const received = Buffer.from(signature ?? "");
+  return expected.length === received.length && timingSafeEqual(expected, received);
+}
+```
+  </Tab>
+  <Tab title="Python">
+```python
+import hashlib
+import hmac
+
+
+# raw_body is the body exactly as received, as bytes
+def is_from_connekt(raw_body: bytes, signature: str, secret: str) -> bool:
+    expected = "sha256=" + hmac.new(secret.encode(), raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, signature or "")
+```
+  </Tab>
+</Tabs>
+
+<Warning>
+  Use the body exactly as you received it. If your framework parses the JSON and you turn it back into text, the signature won't match.
+</Warning>
+
+The signature doesn't cover the headers. If you want to refuse old requests, use the `timestamp` in the body, not `X-Connekt-Timestamp`.
+
+The [SDKs](/api-reference/sdks) include a function that does this check for you.
+
+## Answer the request
+
+Return any `2xx` status within 30 seconds. Do slow work afterwards, not before you answer.
+
+If your server can't be reached or returns an error, Connekt tries up to 3 more times, after 1, 4 and 16 seconds. It doesn't retry after `400`, `401`, `403`, `404` or `410`. Redirects count as failures and aren't followed.
+
+- **The same event can arrive twice.** Save the `X-Connekt-Delivery` id and skip any you've already handled.
+- **Events can arrive out of order.** Read the record from the API if you need its latest state.
+- **Missed events aren't sent again.** After an outage, read the records that changed from the API.
+
+## Zapier and Make
+
+Zapier and Make create their own webhooks with the workspace's API token. The API doesn't list or change them. See [Zapier and Make](/integrations/zapier-and-make).

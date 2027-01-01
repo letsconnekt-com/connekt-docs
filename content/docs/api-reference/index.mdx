@@ -1,0 +1,79 @@
+---
+title: "Connekt API"
+sidebarTitle: "Introduction"
+description: "Read and update your Connekt workspace from your own tools with the Connekt REST API. Make your first request in a few minutes."
+---
+
+The Connekt API lets your own tools read and update your workspace: candidates, companies, contacts, jobs, submissions, placements, projects, notes, tasks and more. It's a REST API that takes and returns JSON.
+
+<Info>
+  The API needs the **Team plan or higher**. See [Plans compared](/billing/plans-compared).
+</Info>
+
+## Base URL
+
+Every path in this reference is relative to this address:
+
+```text
+https://api.letsconnekt.com/api/public/v1
+```
+
+Always use HTTPS.
+
+## Make your first request
+
+<Steps>
+  <Step title="Create an API key">
+    In Connekt, go to **Settings → API → Your keys** and create a personal key. See [Authentication](/api-reference/authentication).
+  </Step>
+  <Step title="Store the key">
+    Save it as an environment variable, so it stays out of your code.
+
+    ```bash
+    export CONNEKT_API_KEY="cnkt_api_..."
+    ```
+  </Step>
+  <Step title="Check that it works">
+    `GET /me` works with any valid key. It shows who the key acts as and what it can do.
+
+    ```bash
+    curl https://api.letsconnekt.com/api/public/v1/me \
+      -H "Authorization: Bearer $CONNEKT_API_KEY"
+    ```
+  </Step>
+</Steps>
+
+## What the API can do
+
+- **It acts as a person.** A personal key does what its owner can do in Connekt, and no more. For integrations that shouldn't depend on one person, use a [service account](/api-reference/service-accounts).
+- **It reads, creates and updates.** You can't delete CRM records such as candidates, companies or jobs through the API. Delete them in Connekt.
+- **You choose what each key can reach.** Give a key only the [scopes](/api-reference/permissions-and-scopes) it needs.
+
+## Which connection should I use?
+
+| You want to | Use |
+|---|---|
+| Build your own integration, script or sync | This API |
+| Automate work without code | [Zapier and Make](/integrations/zapier-and-make) |
+| Ask Claude, ChatGPT or another AI app about your data | [Connect AI apps (MCP)](/integrations/connect-ai-apps-mcp) |
+
+Each has its own key. A key for one doesn't work with the others.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Authentication" icon="key" href="/api-reference/authentication">
+    Create, use and revoke API keys.
+  </Card>
+  <Card title="Permissions and scopes" icon="shield-halved" href="/api-reference/permissions-and-scopes">
+    What a key can see and change.
+  </Card>
+  <Card title="Requests and errors" icon="code" href="/api-reference/requests-and-errors">
+    Response format, error codes and request ids.
+  </Card>
+  <Card title="SDKs" icon="cube" href="/api-reference/sdks">
+    Use the API from TypeScript or Python.
+  </Card>
+</CardGroup>
+
+The full specification is available as an [OpenAPI document](https://api.letsconnekt.com/api/public/v1/openapi.json), which you can import into tools such as Postman.

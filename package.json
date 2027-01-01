@@ -8,7 +8,8 @@
     "start": "next start",
     "types:check": "next typegen && tsc --noEmit",
     "translate": "node scripts/translate.mjs",
-    "check:i18n": "node scripts/check-i18n.mjs"
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "openapi:sync": "node scripts/openapi-sync.mjs"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.109",
@@ -17,9 +18,10 @@
     "ai": "^7.0.106",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.3.0",
-    "fumadocs-core": "16.15.14",
-    "fumadocs-mdx": "15.4.5",
-    "fumadocs-ui": "npm:@fumadocs/base-ui@16.15.14",
+    "fumadocs-core": "17.0.9",
+    "fumadocs-mdx": "16.1.7",
+    "fumadocs-openapi": "13.0.4",
+    "fumadocs-ui": "17.0.9",
     "hast-util-to-jsx-runtime": "^2.3.6",
     "lucide-react": "^1.47.0",
     "next": "16.3.5",

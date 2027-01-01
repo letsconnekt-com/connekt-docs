@@ -12,17 +12,21 @@ ConnektをZapierやMakeと連携すると、Connektと他のツールの間で�
 
 ## トークンを管理できるユーザー [#who-can-manage-the-token]
 
-スーパー管理者と管理者は、**設定 → API**でトークンの有効化、コピー、リセットができます。ワークスペースごとに1つのトークンが発行され、ワークスペース内のすべての自動化で共通して使用されます。
+スーパー管理者と管理者は、**設定 → API → Zapier・Make**でトークンの有効化、コピー、リセットができます。ワークスペースごとに1つのトークンが発行され、ワークスペース内のすべての自動化で共通して使用されます。
 
 <Warning>
   トークンを使うと、ワークスペースのデータにアクセスできます。トークンは機密情報として厳重に管理し、ZapierまたはMake以外には貼り付けないでください。
 </Warning>
 
+<Note>
+  独自の連携を開発する場合は、このトークンではなく、個人APIキーまたはサービスアカウントを使用してください。[Connekt API](/ja/api-reference)をご覧ください。
+</Note>
+
 ## APIトークンを取得する [#get-your-api-token]
 
 <Steps>
   <Step title="API設定を開く">
-    **設定 → API**に移動します。
+    **設定 → API → Zapier・Make**に移動します。
   </Step>
   <Step title="トークンを有効にする">
     **APIトークンを有効化**をオンにします。Connektがトークンを作成し、ステータスが**APIトークンは有効です**に変わります。
@@ -83,7 +87,7 @@ ConnektをZapierやMakeと連携すると、Connektと他のツールの間で�
 
 <Steps>
   <Step title="API設定を開く">
-    **設定 → API**に移動します。
+    **設定 → API → Zapier・Make**に移動します。
   </Step>
   <Step title="リセットする">
     **トークンをリセット**をクリックし、**続行**をクリックして確定します。
@@ -104,8 +108,8 @@ ConnektをZapierやMakeと連携すると、Connektと他のツールの間で�
 ## トラブルシューティング [#troubleshooting]
 
 <AccordionGroup>
-  <Accordion title="設定にAPIが表示されない">
-    **設定 → API**が表示されるのは、スーパー管理者と管理者のみです。管理者にお問い合わせください。
+  <Accordion title="設定にZapier・Makeが表示されない">
+    **設定 → API → Zapier・Make**が表示されるのは、スーパー管理者と管理者のみです。管理者にお問い合わせください。
   </Accordion>
   <Accordion title="APIページに鍵のアイコンが表示される">
     Proプランでは、**設定 → API**に**APIはTeamプラン以上で利用できます**と表示されます。**プランを表示**をクリックしてアップグレードするか、[プランの比較](/ja/billing/plans-compared)をご覧ください。

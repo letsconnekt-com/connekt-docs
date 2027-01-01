@@ -1,0 +1,84 @@
+---
+title: "Requests and errors"
+description: "The format of Connekt API requests and responses, every general error code, and how to use request ids."
+---
+
+## Requests
+
+- Send JSON bodies with `Content-Type: application/json`. Endpoints that take a file use `multipart/form-data`.
+- Fields use `camelCase`.
+- Ids are UUIDs.
+- Dates and times are ISO 8601, such as `2026-01-31T09:00:00Z`. Fields that hold a day accept `2026-01-31`.
+- A body with a field the endpoint doesn't know is refused, so a typo never goes unnoticed.
+- To update a record, send only the fields you want to change. Send at least one.
+
+## Responses
+
+A successful response has a `data` field. It's an object for one record and an array for a list. Longer lists also have [`pagination`](/api-reference/pagination).
+
+```json
+{
+  "data": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "name": "Acme Corp"
+  }
+}
+```
+
+New fields can appear in responses at any time. Ignore fields you don't recognise.
+
+## Errors
+
+A failed request has an `error` field instead of `data`:
+
+```json
+{
+  "error": {
+    "code": "validation_error",
+    "message": "The request is not valid.",
+    "requestId": "req_5f2c1a9e8b7d4c3f9a0e6d1b2c3d4e5f",
+    "issues": [
+      {
+        "location": "body",
+        "field": "email",
+        "message": "Invalid email address"
+      }
+    ]
+  }
+}
+```
+
+- `code` is stable. Use it in your code.
+- `message` is for people. Its wording can change.
+- `issues` lists each problem with your input. `location` is `path`, `query` or `body`. It's only present on validation errors.
+
+### Error codes
+
+| Status | Code | What it means |
+|---|---|---|
+| 400 | `validation_error` | A field is missing or wrong. See `issues`. |
+| 400 | `bad_request` | The request breaks another rule. See `message`. |
+| 401 | `missing_api_key`, `invalid_api_key` | See [Authentication](/api-reference/authentication#authentication-errors). |
+| 402 | `subscription_inactive` | The workspace's trial or subscription has ended. |
+| 403 | `insufficient_scope`, `permission_denied`, `feature_not_available` | See [Permissions and scopes](/api-reference/permissions-and-scopes#permission-errors). |
+| 403 | `personal_keys_disabled` | An administrator turned off personal API keys. |
+| 404 | `not_found` | The record doesn't exist, or you can't open it. |
+| 404 | `endpoint_not_found` | The path or method is wrong. |
+| 409 | `conflict` | The request conflicts with existing data, such as a duplicate. |
+| 409 | `idempotency_in_progress`, `idempotency_key_reused` | See [Idempotency](/api-reference/idempotency). |
+| 413 | `payload_too_large` | The body is too large. |
+| 422 | `unprocessable` | The request is well formed but can't be carried out. |
+| 429 | `rate_limited` | Too many requests. See [Rate limits](/api-reference/rate-limits). |
+| 500 and above | `internal_error` | Something went wrong on our side. |
+
+Some endpoints return a more specific code, such as `JOB_CLOSED`. If you don't recognise a code, go by the status.
+
+## When to retry
+
+Retry `429`, `500` and above, and network failures, waiting longer each time. When a response has a `Retry-After` header, wait that many seconds. When you retry a `POST`, send an [idempotency key](/api-reference/idempotency) so the record isn't created twice.
+
+Don't retry other `4xx` errors without changing the request.
+
+## Request ids
+
+Every response has an `X-Request-Id` header. Errors repeat it as `requestId`. Log it, and include it when you [contact support](/getting-started/getting-help).

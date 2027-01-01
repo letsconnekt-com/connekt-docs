@@ -12,17 +12,21 @@ Connect Connekt to Zapier or Make to automate work between Connekt and your othe
 
 ## Who can manage the token
 
-Super Administrators and Administrators can turn on, copy and reset the token in **Settings → API**. Your workspace has one token, and everyone's automations use it.
+Super Administrators and Administrators can turn on, copy and reset the token in **Settings → API → Zapier & Make**. Your workspace has one token, and everyone's automations use it.
 
 <Warning>
   The token gives access to your workspace's data. Keep it private, and only paste it into Zapier or Make.
 </Warning>
 
+<Note>
+  Building your own integration? Don't use this token. Create a personal API key or a service account instead. See the [Connekt API](/api-reference).
+</Note>
+
 ## Get your API token
 
 <Steps>
   <Step title="Open API settings">
-    Go to **Settings → API**.
+    Go to **Settings → API → Zapier & Make**.
   </Step>
   <Step title="Turn on the token">
     Turn on **Enable API Token**. Connekt creates your token, and the status changes to **API Token Is Enabled**.
@@ -83,7 +87,7 @@ Reset the token if you think someone else has it, or when you want to cut off ev
 
 <Steps>
   <Step title="Open API settings">
-    Go to **Settings → API**.
+    Go to **Settings → API → Zapier & Make**.
   </Step>
   <Step title="Reset">
     Click **Reset Token**, then click **Continue** to confirm.
@@ -104,8 +108,8 @@ To pause all automations, turn off **Enable API Token**. Connected apps can't re
 ## Troubleshooting
 
 <AccordionGroup>
-  <Accordion title="I can't see API in Settings">
-    Only Super Administrators and Administrators see **Settings → API**. Ask an administrator.
+  <Accordion title="I can't see Zapier & Make in Settings">
+    Only Super Administrators and Administrators see **Settings → API → Zapier & Make**. Ask an administrator.
   </Accordion>
   <Accordion title="The API page shows a lock">
     On the Pro plan, **Settings → API** shows **API is available on the Team plan and above**. Click **View plans** to upgrade, or see [Plans compared](/billing/plans-compared).

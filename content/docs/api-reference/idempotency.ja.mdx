@@ -1,0 +1,31 @@
+---
+title: "冪等性"
+description: "Idempotency-Keyヘッダーを使ってConnekt APIのリクエストを安全に再試行し、レコードの重複作成を防ぐ方法を説明します。"
+---
+
+`POST`の途中で接続が切れると、レコードが作成されたかどうかが分かりません。`Idempotency-Key`ヘッダーを送信すると、リクエストを安全に繰り返せます。
+
+```bash
+curl -X POST https://api.letsconnekt.com/api/public/v1/companies \
+  -H "Authorization: Bearer $CONNEKT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: 8f14e45f-ceea-467f-a1d6-9b2f4c7e0a31" \
+  -d '{"name": "Acme Corp"}'
+```
+
+最初に成功したレスポンスは24時間保存されます。同じ値で同じリクエストを再送信すると、保存されたレスポンスが返され、新しいレコードは作成されません。この場合、レスポンスには`Idempotent-Replayed: true`ヘッダーが含まれます。
+
+## ルール [#rules]
+
+- `POST`リクエストで使用できます。`GET`と`PATCH`のリクエストでは無視されます。
+- 新しい操作ごとに新しい値を使用してください。ランダムなUUIDが適しています。最大文字数は255文字です。
+- 同じ値を再利用できるのは、本文も含めて同じリクエストを再試行する場合だけです。
+- 値は、送信したAPIキーごとに区別されます。
+- 失敗したリクエストは保存されないため、問題を修正してから同じ値を使用できます。
+
+## エラー [#errors]
+
+| ステータス | コード | 対処方法 |
+|---|---|---|
+| 409 | `idempotency_in_progress` | 最初のリクエストを処理中です。少し待ってから再試行してください。 |
+| 409 | `idempotency_key_reused` | この値は別のリクエストで使用済みです。新しい値を使用してください。 |

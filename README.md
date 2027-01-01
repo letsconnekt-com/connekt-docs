@@ -19,7 +19,10 @@ Open http://localhost:3000.
 | `content/docs/meta.json`       | Sidebar groups and order (each folder also has its own `meta.json`) |
 | `src/components/mdx.tsx`       | MDX components (Steps, Cards, Callouts, Tabs, Accordions)        |
 | `src/components/fa-icons.tsx`  | Font Awesome → Lucide icon mapping for `<Card icon="…">`          |
-| `src/lib/source.ts`            | Content source and sidebar configuration                          |
+| `content/docs/api-reference/`  | Guides in the API Reference tab                                   |
+| `openapi/connekt-api.json`     | OpenAPI document the endpoint pages are generated from            |
+| `src/lib/openapi.ts`           | Turns the OpenAPI document into pages (`openapi-markdown.ts` writes their Markdown) |
+| `src/lib/source.ts`            | Content source, sidebar tabs and configuration                    |
 | `src/app/[lang]/(docs)/`       | Docs layout and page route, under the language segment           |
 | `src/lib/i18n.ts`              | Languages, URL prefixes, hreflang and Open Graph locales          |
 | `messages/`                    | UI strings (`en.json` is the source, the rest are translations)   |
@@ -34,6 +37,21 @@ Open http://localhost:3000.
 3. Run `pnpm translate`, then `pnpm check:i18n`.
 
 For a page that should exist in one language only (for example, Japan compliance in Japanese), put the English source in `content/locale-only/<lang>/<section>/<slug>.mdx` instead. `pnpm translate` writes the published page to `content/docs/<section>/<slug>.<lang>.mdx`. Add the slug to `meta.json` as usual (English skips it) and a redirect for the other languages in `localeOnly` in `next.config.mjs`. Don't link to the page from English pages.
+
+## API reference
+
+The endpoint pages under `/api-reference` are generated at build time from `openapi/connekt-api.json`: one page per operation, one sidebar group per tag, in the order of the document. The backend writes that document from its endpoint definitions, so change endpoint text there, not here. To update it:
+
+```bash
+pnpm openapi:sync ../connekt-database/backend/openapi/connekt-api.json
+pnpm openapi:sync https://api.letsconnekt.com/api/public/v1/openapi.json
+```
+
+The command lists the endpoints that were added or removed, and any new tag that needs a sidebar label in `messages/`. Page URLs come from the tag and the operation id, so renaming either one breaks links.
+
+- **Languages:** the guides, labels and groups are translated. Endpoint descriptions stay in English, and those pages canonicalize to the English URL.
+- **Markdown, search and Ask AI:** each endpoint is its own page in `llms.txt`, `.md` routes and search. Pages only load their own part of the document.
+- **Playground:** off, because its requests would read and change a customer's live data. To turn it on, remove `playground: { enabled: false }` in `src/components/api-page.tsx`, then add its strings to `messages/` (`pnpm check:i18n` skips them now). The API accepts requests from any origin, so it needs no proxy.
 
 ## Languages
 

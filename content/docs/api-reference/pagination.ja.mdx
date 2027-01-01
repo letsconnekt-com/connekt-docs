@@ -1,0 +1,65 @@
+---
+title: "ページネーション"
+description: "Connekt APIで件数の多い一覧を、pageとlimitを使ってページごとに取得する方法を説明します。"
+---
+
+件数の多い一覧は、ページに分けて返されます。次のクエリパラメーターでページを指定します。
+
+| パラメーター | デフォルト | 指定できる値 |
+|---|---|---|
+| `page` | 1 | 1以上 |
+| `limit` | 25 | 1〜100 |
+
+```bash
+curl "https://api.letsconnekt.com/api/public/v1/candidates?page=2&limit=50" \
+  -H "Authorization: Bearer $CONNEKT_API_KEY"
+```
+
+レスポンスで現在の位置を確認できます。
+
+```json
+{
+  "data": [],
+  "pagination": {
+    "page": 2,
+    "limit": 50,
+    "total": 134,
+    "hasMore": true
+  }
+}
+```
+
+- `total`は、すべてのページを合わせた該当レコードの件数です。
+- 次のページがある場合、`hasMore`は`true`です。
+
+参照データなどの短い一覧は一度にすべて返され、`pagination`は含まれません。
+
+## すべてのページを取得する [#get-every-page]
+
+`hasMore`が`false`になるまで、次のページを取得します。
+
+```js
+async function listAll(path) {
+  const records = [];
+
+  for (let page = 1; ; page++) {
+    const response = await fetch(
+      `https://api.letsconnekt.com/api/public/v1${path}?page=${page}&limit=100`,
+      { headers: { Authorization: `Bearer ${process.env.CONNEKT_API_KEY}` } },
+    );
+    if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+
+    const { data, pagination } = await response.json();
+    records.push(...data);
+    if (!pagination.hasMore) return records;
+  }
+}
+
+const candidates = await listAll("/candidates");
+```
+
+一覧の取得中にレコードが追加されると、同じレコードが2回返されることがあります。`id`を使って重複を除いてください。
+
+<Tip>
+  他のシステムを最新の状態に保つには、一覧全体を繰り返し取得する代わりに[Webhook](/ja/api-reference/webhooks)を使用してください。
+</Tip>

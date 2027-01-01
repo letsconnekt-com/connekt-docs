@@ -6,11 +6,11 @@
  * - a translated page that doesn't compile as MDX, or whose components, links, code, headings, lists or tables differ from English
  * - a translated page whose heading ids don't match English's (anchor links would break)
  * - a translated UI string with different placeholders, a meta.<lang>.json whose page list differs from English
- * Warnings (exit 1 with --strict): untranslated or stale pages, missing UI strings, en.json missing Fumadocs UI keys.
+ * Warnings (exit 1 with --strict): untranslated or stale pages, missing UI strings, en.json missing Fumadocs keys.
  */
 import fs from "node:fs";
 import path from "node:path";
-import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
 import {
   analyze,
   compileProblem,
@@ -39,15 +39,19 @@ const en = readJson(path.join(MESSAGES_DIR, "en.json"), {});
 const pagesCache = readJson(PAGES_CACHE_PATH, {});
 const metas = listEnglishMeta();
 
-// en.json must list every Fumadocs UI key, so new UI strings get translated after an upgrade
+// en.json must list every Fumadocs key the site shows, so new UI strings get translated after an upgrade
+async function fumadocsKeys(name, dir = "") {
+  const { default: keys } = await import(pathToFileURL(path.join(ROOT, "node_modules", name, "dist", dir, ".translations", "keys.json.js")).href);
+  return keys;
+}
 try {
-  const uiRequire = createRequire(path.join(ROOT, "node_modules", "fumadocs-ui", "package.json"));
-  const keysFile = path.join(path.dirname(uiRequire.resolve("fumadocs-ui/package.json")), "dist", ".translations", "keys.js");
-  const keys = [...fs.readFileSync(keysFile, "utf8").matchAll(/"((?:[^"\\]|\\.)+)"/g)].map((m) => JSON.parse(`"${m[1]}"`)).filter((key) => key !== "displayName");
+  // the API playground is off, so its strings never show
+  const isPlayground = (key) => /\((?:OAuth dialog|playground[^)]*|scalar API client)\)/.test(key);
+  const keys = [...(await fumadocsKeys("fumadocs-ui")), ...(await fumadocsKeys("fumadocs-openapi", "packages/shared-api/dist")), ...(await fumadocsKeys("fumadocs-openapi"))].filter((key) => key !== "displayName" && !isPlayground(key));
   const missing = keys.filter((key) => !(key in en));
-  if (missing.length) warnings.push(`messages/en.json is missing ${missing.length} Fumadocs UI key(s): ${missing.slice(0, 5).join(" | ")}`);
+  if (missing.length) warnings.push(`messages/en.json is missing ${missing.length} Fumadocs key(s): ${missing.slice(0, 5).join(" | ")}`);
 } catch {
-  warnings.push("could not read Fumadocs UI's translation keys to compare with messages/en.json");
+  warnings.push("could not read Fumadocs' translation keys to compare with messages/en.json");
 }
 
 for (const lang of TARGET_LANGUAGES) {

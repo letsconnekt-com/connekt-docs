@@ -1,10 +1,10 @@
-import { RootProvider } from "fumadocs-ui/provider/next";
 import { i18nProvider } from "fumadocs-ui/i18n";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { lang as rootLang } from "next/root-params";
 import "../global.css";
 import { Inter } from "next/font/google";
+import { RootProvider } from "@/components/root-provider";
 import { appName } from "@/lib/shared";
 import { isLanguage, LANGUAGE_META, LANGUAGES, type Language } from "@/lib/i18n";
 import { getT, SITE_DESCRIPTION, translations } from "@/lib/translations";
@@ -44,7 +44,9 @@ export default async function Layout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html lang={LANGUAGE_META[lang].htmlLang} className={inter.className} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
-        <RootProvider i18n={i18nProvider(translations, lang)}>{children}</RootProvider>
+        <RootProvider i18n={i18nProvider(translations, lang)} theme={{ hotKey: false }}>
+          {children}
+        </RootProvider>
       </body>
     </html>
   );
