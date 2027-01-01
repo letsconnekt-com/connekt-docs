@@ -1,0 +1,65 @@
+---
+title: "Pagination"
+description: "Page through long lists in the Connekt API with page and limit."
+---
+
+Long lists come in pages. Choose a page with these query parameters:
+
+| Parameter | Default | Allowed |
+|---|---|---|
+| `page` | 1 | 1 or higher |
+| `limit` | 25 | 1 to 100 |
+
+```bash
+curl "https://api.letsconnekt.com/api/public/v1/candidates?page=2&limit=50" \
+  -H "Authorization: Bearer $CONNEKT_API_KEY"
+```
+
+The response says where you are:
+
+```json
+{
+  "data": [],
+  "pagination": {
+    "page": 2,
+    "limit": 50,
+    "total": 134,
+    "hasMore": true
+  }
+}
+```
+
+- `total` is the number of matching records across all pages.
+- `hasMore` is `true` when there's another page.
+
+Short lists, such as reference data, come back whole and have no `pagination`.
+
+## Get every page
+
+Keep asking for the next page until `hasMore` is `false`:
+
+```js
+async function listAll(path) {
+  const records = [];
+
+  for (let page = 1; ; page++) {
+    const response = await fetch(
+      `https://api.letsconnekt.com/api/public/v1${path}?page=${page}&limit=100`,
+      { headers: { Authorization: `Bearer ${process.env.CONNEKT_API_KEY}` } },
+    );
+    if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+
+    const { data, pagination } = await response.json();
+    records.push(...data);
+    if (!pagination.hasMore) return records;
+  }
+}
+
+const candidates = await listAll("/candidates");
+```
+
+Records can be added while you page through a list, so one can appear twice. Use its `id` to skip repeats.
+
+<Tip>
+  To keep another system up to date, use [webhooks](/api-reference/webhooks) instead of reading the whole list again and again.
+</Tip>

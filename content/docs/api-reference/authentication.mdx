@@ -1,0 +1,85 @@
+---
+title: "Authentication"
+description: "Create a Connekt API key, send it as a bearer token, and revoke it when you no longer need it."
+---
+
+Every request needs an API key, except the one that downloads the [OpenAPI document](https://api.letsconnekt.com/api/public/v1/openapi.json). API keys start with `cnkt_api_`.
+
+## Create a personal key
+
+A personal key belongs to you and acts as you. Anyone on the Team plan or higher can create one, unless an administrator has turned personal keys off for the workspace.
+
+<Steps>
+  <Step title="Open your keys">
+    In Connekt, go to **Settings → API → Your keys** and click **Create key**.
+  </Step>
+  <Step title="Name the key">
+    Enter a **Name** you'll recognise, such as the tool it's for.
+  </Step>
+  <Step title="Choose when it expires">
+    Under **Expires after**, pick **30 days**, **90 days**, **180 days** or **365 days**. The default is 90 days.
+  </Step>
+  <Step title="Choose what it can do">
+    Under **What this key can do**, pick **Read only**, **All access** or **Choose by module**. See [Permissions and scopes](/api-reference/permissions-and-scopes).
+  </Step>
+  <Step title="Copy the key">
+    Click **Create key**. Connekt shows the full key once. Click **Copy key** and store it somewhere safe, such as a password manager or your server's secret store.
+  </Step>
+</Steps>
+
+You can have up to 10 active keys at a time.
+
+<Warning>
+  Treat an API key like a password. Don't put it in a web page, a mobile app or a code repository. Anyone who has it can read and change your workspace's data as you.
+</Warning>
+
+## Send the key
+
+Send the key in the `Authorization` header of every request, as a bearer token:
+
+```bash
+curl https://api.letsconnekt.com/api/public/v1/me \
+  -H "Authorization: Bearer $CONNEKT_API_KEY"
+```
+
+[Get the current key](/api-reference/account/get-me) returns the person or service account behind the key, their role, and the key's scopes and permissions. Use it to check that a key works.
+
+## The key acts as you
+
+- **Your permissions apply.** The key can only see and change what you can in Connekt. If your role changes, the next request follows the new role.
+- **Your name is on the work.** Records created with the key show you as the person who created them, and the Audit Log records changes made with the key.
+- **Your account must be active.** If you're deactivated, your keys stop working.
+
+For an integration that must keep running when people change role or leave, use a [service account](/api-reference/service-accounts).
+
+## Expiry
+
+An expired key stops working and can't be extended. Create a new key before the old one expires, switch your integration to it, then revoke the old key.
+
+## Revoke a key
+
+To revoke one of your keys, go to **Settings → API → Your keys**, click **Revoke** next to it, then click **Revoke key**. Super Administrators and Administrators can revoke any key in the workspace on **Settings → API → All keys**.
+
+A revoked key stops working from the next request and can't be turned back on.
+
+<Tip>
+  Revoke a key straight away if you think someone else has it, then create a new one.
+</Tip>
+
+## Turn off personal keys
+
+Super Administrators and Administrators can stop people using personal keys. On **Settings → API → All keys**, turn off **Allow personal API keys**.
+
+While it's off, nobody can create a personal key and existing ones are refused with `personal_keys_disabled`. They work again when you turn it back on. Service accounts and the Zapier and Make token aren't affected.
+
+## Authentication errors
+
+| Status | Code | What it means |
+|---|---|---|
+| 401 | `missing_api_key` | The `Authorization` header is missing or doesn't start with `Bearer`. |
+| 401 | `invalid_api_key` | The key is wrong, expired or revoked, or its owner is deactivated. |
+| 403 | `personal_keys_disabled` | An administrator turned off personal API keys. |
+| 403 | `feature_not_available` | The workspace's plan doesn't include the API. |
+| 402 | `subscription_inactive` | The workspace's trial or subscription has ended. |
+
+A Zapier and Make token or an MCP key gives `invalid_api_key` here. They work only with their own integrations.

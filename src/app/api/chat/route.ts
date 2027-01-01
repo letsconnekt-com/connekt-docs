@@ -26,12 +26,12 @@ const MAX_MESSAGES_SIZE = 50_000;
 const rateLimit = createRateLimiter({ limit: 20, windowMs: 10 * 60 * 1000 });
 
 /** System prompt per language, you can update it to provide more specific information */
-const systemPrompts = new Map<Language, Promise<string>>();
+const systemPrompts = new Map<Language, string>();
 
 function getSystemPrompt(lang: Language) {
   let prompt = systemPrompts.get(lang);
   if (!prompt) {
-    prompt = docsLlms.index(lang).then((index) => buildSystemPrompt(lang, index));
+    prompt = buildSystemPrompt(lang, docsLlms.index(lang));
     systemPrompts.set(lang, prompt);
   }
   return prompt;
@@ -51,12 +51,13 @@ function buildSystemPrompt(lang: Language, index: string) {
 
   return [
     "You are the AI assistant for the Connekt Help Centre, the documentation for Connekt, a recruitment CRM for staffing agencies and in-house hiring teams.",
-    "Answer questions about using Connekt, grounded only in the documentation.",
+    "Answer questions about using Connekt and building with its API, grounded only in the documentation.",
     "",
     "How to find information:",
     "- The page index below lists every documentation page with its URL and a short description. Use it to pick the relevant pages.",
     "- Call `get_page` with a page URL to read the full page before answering. Read more than one page when the question spans several topics.",
     "- Call `search` when you're unsure which page covers the question. It returns matching sections with their URLs.",
+    "- For questions about the API, use the pages under API Reference. Each endpoint has its own page: read it before giving a path, field or scope.",
     "",
     "How to answer:",
     "- Be concise and practical. Use numbered steps for procedures and bold for UI elements, as the docs do.",
@@ -118,7 +119,7 @@ export async function POST(req: Request) {
       get_page: createGetPageTool(lang),
     },
     // AI SDK 7 rejects system messages inside `messages`
-    instructions: await getSystemPrompt(lang),
+    instructions: getSystemPrompt(lang),
     messages: await convertToModelMessages<ChatUIMessage>(messages, {
       convertDataPart(part) {
         if (part.type === "data-client")
@@ -152,7 +153,7 @@ const createSearchTool = (lang: Language) => tool({
     return results.slice(0, limit).map((result) => ({
       url: result.url,
       type: result.type,
-      content: result.content.replace(/<\/?mark>/g, ""),
+      content: result.content,
     }));
   },
 }) satisfies SearchTool;

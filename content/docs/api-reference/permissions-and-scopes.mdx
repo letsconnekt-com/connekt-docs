@@ -1,0 +1,75 @@
+---
+title: "Permissions and scopes"
+description: "How scopes, your role and your plan decide what a Connekt API key can see and change, with a table of every scope."
+---
+
+Every request passes three checks. All three must allow it:
+
+1. **Your plan** includes the feature.
+2. **The key** has the scope for the endpoint.
+3. **Your role** allows the action, and you can open the record in Connekt.
+
+A scope never gives you more than your role. For example, a key with `candidates:write` can't create candidates if your role can't.
+
+## Scopes
+
+You choose a key's scopes under **What this key can do** when you create it. **Read only** gives it every `read` scope and **All access** gives it every scope. To pick them yourself, use **Choose by module**.
+
+A scope covers one area. `read` lists and opens records. `write` creates and updates them. `write` always includes `read`.
+
+| Scopes | What they cover |
+|---|---|
+| `candidates:read`, `candidates:write` | Candidate profiles |
+| `companies:read`, `companies:write` | Client and prospect companies |
+| `contacts:read`, `contacts:write` | People at companies |
+| `jobs:read`, `jobs:write` | Jobs |
+| `submissions:read`, `submissions:write` | Candidates submitted to jobs, and their status |
+| `placements:read`, `placements:write` | Placements and deals |
+| `projects:read`, `projects:write` | Projects and the candidates in them |
+| `notes:read`, `notes:write` | Notes on records |
+| `tasks:read`, `tasks:write` | Tasks you're on |
+| `activities:read`, `activities:write` | Logged calls, emails and meetings |
+| `calendar:read`, `calendar:write` | Your calendar events |
+| `meetings:read`, `meetings:write` | Meeting notes, summaries and transcripts |
+| `invoices:read`, `invoices:write` | Client invoices |
+| `outreach:read`, `outreach:write` | Email sequences and templates |
+| `search:read`, `search:write` | `read`: keyword search, and the results of AI searches and matching. `write`: start an AI search. |
+| `agents:read`, `agents:write` | Web searches for people, companies and jobs. These use your workspace's credits. |
+| `analytics:read` | Reports and performance figures |
+| `webhooks:read`, `webhooks:write` | [Webhooks](/api-reference/webhooks). Administrators only. |
+| `users:read` | People in your workspace |
+| `metadata:read` | Custom fields, skills, industries and other reference data |
+
+Some areas show details from others. For example, `search:read` returns names of candidates and companies, and `analytics:read` returns fees if your role can see them.
+
+Each endpoint page shows the scope it needs. There's no scope for deleting CRM records, because the API can't delete them.
+
+You can't change the scopes of a key. To give an integration different access, create a new key and revoke the old one.
+
+## What your role limits
+
+The API applies the same permissions as the app. See [User roles](/team/user-roles) and [Customising permissions](/team/customising-permissions).
+
+- **Actions your role doesn't allow** are refused with `permission_denied`.
+- **Records you can't open** return `404`, as if they didn't exist. For example, a Researcher only finds jobs they're assigned to.
+- **Lists** contain only the records you can see.
+- **Fee figures** are left out or empty if your role can't see them.
+
+A permission change applies to the next request. You don't need a new key.
+
+### Tasks
+
+You see a task only if you're on it: you created it, it's assigned to you, or you were added to it. This is true for every role, including administrators. Tasks you're not on are left out of lists, and opening one returns `404`.
+
+### Notes
+
+Everyone in the workspace can read every note, whatever their role. Don't put anything in a note that colleagues shouldn't see.
+
+## Permission errors
+
+| Status | Code | What to do |
+|---|---|---|
+| 403 | `insufficient_scope` | Create a key that has the scope named in the message. |
+| 403 | `permission_denied` | Ask an administrator to change your role or permissions. |
+| 403 | `feature_not_available` | Upgrade the workspace to a plan that includes the feature. |
+| 404 | `not_found` | Check the id. The record doesn't exist, or you can't open it. |

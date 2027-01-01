@@ -9,6 +9,8 @@
 - Mintlify-style components (`<Steps>`, `<Step title>`, `<Card icon>`, `<CardGroup cols>`, `<AccordionGroup>`, `<Accordion title>`, `<Tabs>`, `<Tab title>`, `<Note>`, `<Tip>`, `<Info>`, `<Warning>`) are mapped to Fumadocs UI in `src/components/mdx.tsx`
 - Card `icon` values are Font Awesome names, mapped to Lucide icons in `src/components/fa-icons.tsx` — add new names there
 - Translations: `<page>.<lang>.mdx` and `meta.<lang>.json` next to the English files (Japanese, `ja`; `zh`, `zh-hk` and `ko` are set up but disabled), produced by `pnpm translate`. Write and edit English only, then run `pnpm translate` and `pnpm check:i18n`. Don't edit the `.ja.mdx` etc. files when changing content; see README → Languages. Pages for one language only (Japan compliance) have their English source in `content/locale-only/<lang>/`; don't link to them from English pages
+- The site has two sidebar tabs. **API Reference** is `content/docs/api-reference/` (its `meta.json` sets `root`); every other page is in **Help Centre** (added in `src/lib/source.ts`)
+- Endpoint pages under `/api-reference/<group>/<operation>` are generated from `openapi/connekt-api.json`, which comes from the backend. Never edit that file or write endpoint pages by hand: fix the text in the backend, then run `pnpm openapi:sync <path or URL>`. See README → API reference
 - Fumadocs reference for AI tools: https://www.fumadocs.dev/llms.txt
 - Run `pnpm dev` to preview locally, `pnpm build` to verify
 
@@ -33,7 +35,8 @@ Match the labels in the Connekt app exactly:
 | **Settings → Organization** (profile, revenue reporting, default timezone, fiscal year, AI language, mobile app security) | Settings → Revenue & FX, Security → Screenshot Protection |
 | **Settings → Fields** | Field Configuration |
 | **Settings → Import & Export** | Data Import/Export, Data Import |
-| **Settings → API** | API Key, Zapier API Token |
+| **Settings → API → Your keys** / **All keys** / **Service accounts** / **Zapier & Make** | API Key, Zapier API Token |
+| **personal key** (acts as one person), **service account** (acts as an app), **API token** (only the Zapier and Make token) | using "API token" for a personal key |
 | **Settings → Meeting Templates** | Templates |
 | **Settings → Apps & Guides** | Downloads & Guides |
 | **Settings → Goals & Targets → Goals** / **Metric Targets** | Settings → Goals, Settings → Metric Targets |
@@ -63,7 +66,9 @@ Match the labels in the Connekt app exactly:
 - Support: only `getting-started/getting-help.mdx` lists contact details (in-app chat and support@letsconnekt.com). Other pages link to it.
 - Pages about recording meetings (web Notetaker and mobile) must include the recording-consent warning.
 - Security claims: only what the marketing site states (2FA, role permissions, audit log, screenshot blocking on mobile, encryption in transit and at rest, daily backups). No SOC 2, GDPR or ISO claims.
-- Don't document staff-only admin tools, internal organisation-only fields, env vars or developer internals.
+- Don't document staff-only admin tools, internal organisation-only fields, Connekt's own env vars or how Connekt is built.
+- The API reference is the one developer-facing section. It may cover endpoints, scopes, error codes, headers, webhooks and code samples. It leaves out the SDKs until they are published, and the groups in `HIDDEN_TAGS` (`scripts/openapi-sync.mjs`). Keep all other pages free of them, and link to `/api-reference` instead.
+- The API can't delete CRM records. Tasks are visible only to the people on them, and notes to everyone in the workspace. Say so wherever it matters.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

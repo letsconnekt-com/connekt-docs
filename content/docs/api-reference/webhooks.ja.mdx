@@ -1,0 +1,125 @@
+---
+title: "Webhook"
+description: "レコードが変更されたときにConnektから署名付きのリクエストを受け取り、送信元の確認と再試行への対応を行う方法を説明します。"
+---
+
+Webhookを使うと、候補者の新規作成や書類への署名など、Connektでイベントが発生したときに、自社のサーバーにリクエストが送信されます。変更を定期的に確認しなくても、他のシステムを最新の状態に保てます。
+
+<Info>
+  Webhookを使用するには、スーパー管理者または管理者のキー、またはそのいずれかのロールを持つ[サービスアカウント](/ja/api-reference/service-accounts)のキーが必要です。Webhookでは、一部のユーザーが閲覧できないレコードも含め、ワークスペース内のすべてのレコードのイベントが送信されます。
+</Info>
+
+## Webhookを作成する [#create-a-webhook]
+
+1つのWebhookは、1種類のイベントを1つのアドレスに送信します。アドレスは公開されていて、HTTPSを使用している必要があります。同じイベントに対して有効にできるWebhookは最大25個です。
+
+```bash
+curl -X POST https://api.letsconnekt.com/api/public/v1/webhooks \
+  -H "Authorization: Bearer $CONNEKT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"event": "candidate.created", "targetUrl": "https://example.com/connekt"}'
+```
+
+レスポンスには、`whsec_`で始まる`signingSecret`が含まれます。**表示されるのは一度だけです。** 他のシークレットと一緒に保存してください。[署名の確認](#check-the-signature)に必要です。
+
+Webhookは、作成したユーザーまたはサービスアカウントが無効化されるか、管理者でなくなると停止します。組織がAPIを利用できない間は一時停止します。ユーザーが作成したWebhookは、個人用キーがオフの間も一時停止します。長期間使用するWebhookは、サービスアカウントのキーで作成してください。
+
+Webhookのオンとオフを切り替えるには、`isActive`フィールドを更新します。送信内容とサーバーの応答を確認するには、Webhookの配信履歴を取得します。すべてのエンドポイントは、サイドバーの**Webhook**にあります。
+
+## イベント [#events]
+
+| レコード | イベント |
+|---|---|
+| 候補者 | `candidate.created`, `candidate.updated`, `candidate.deleted` |
+| 企業 | `company.created`, `company.updated`, `company.deleted` |
+| コンタクト | `contact.created`, `contact.updated`, `contact.deleted` |
+| 求人 | `job.created`, `job.updated`, `job.deleted`, `job.published` |
+| 推薦 | `submission.created`, `submission.updated`, `submission.deleted` |
+| 成約 | `placement.created`, `placement.updated`, `placement.deleted`, `placement.payment_status_updated` |
+| すべてのレコードのメモ | `note.created`, `note.updated` |
+| 候補者のメモ | `candidate.note.created`, `candidate.note.updated`, `candidate.note.deleted` |
+| 企業のメモ | `company.note.created`, `company.note.updated`, `company.note.deleted` |
+| コンタクトのメモ | `contact.note.created`, `contact.note.updated`, `contact.note.deleted` |
+| メモへのコメント | `comment.created`, `comment.updated`, `comment.deleted` |
+| Sign（電子署名）の書類 | `document.created`, `document.sent`, `document.signed`, `document.completed`, `document.cancelled`, `document.expired` |
+| 求人への応募 | `application.received`, `application.status_changed`, `application.converted` |
+| 予約 | `booking.created`, `booking.rescheduled`, `booking.cancelled` |
+| カレンダーの予定 | `calendar_event.created`, `calendar_event.updated`, `calendar_event.cancelled` |
+| 休暇申請 | `time_off.submitted`, `time_off.updated`, `time_off.approved`, `time_off.rejected`, `time_off.cancelled` |
+
+候補者、企業、コンタクトのメモの場合は、`note.created`と`candidate.note.created`のように、共通のイベントと個別のイベントの両方が送信されます。どちらか一方を登録してください。
+
+## 送信される内容 [#what-connekt-sends]
+
+Connektは、JSON形式の本文を含む`POST`リクエストを送信します。
+
+```json
+{
+  "event": "candidate.created",
+  "timestamp": "2026-01-31T09:00:00.000Z",
+  "organization_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+  "data": {}
+}
+```
+
+`data`にはレコードの内容が含まれます。フィールドはイベントによって異なり、APIのフィールドとは同じではありません。APIの形式で完全なレコードが必要な場合は、IDを使ってAPIから取得してください。
+
+| ヘッダー | 内容 |
+|---|---|
+| `X-Connekt-Event` | `candidate.created`などのイベント名 |
+| `X-Connekt-Delivery` | この配信のID。再試行時も同じ値です。 |
+| `X-Connekt-Timestamp` | リクエストの送信日時（Unix時間の秒数） |
+| `X-Connekt-Signature` | `sha256=`に続く署名 |
+
+## 署名を確認する [#check-the-signature]
+
+アドレスには誰でもリクエストを送信できるため、使用する前にConnektから送信されたものかどうかを確認してください。署名は、Webhookの署名シークレットを使ってリクエストの本文から計算したHMAC-SHA256を、16進数で表したものです。
+
+<Tabs>
+  <Tab title="JavaScript">
+```js
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+// rawBody is the body exactly as received, before JSON.parse
+export function isFromConnekt(rawBody, signature, secret) {
+  const expected = Buffer.from(
+    `sha256=${createHmac("sha256", secret).update(rawBody).digest("hex")}`,
+  );
+  const received = Buffer.from(signature ?? "");
+  return expected.length === received.length && timingSafeEqual(expected, received);
+}
+```
+  </Tab>
+  <Tab title="Python">
+```python
+import hashlib
+import hmac
+
+
+# raw_body is the body exactly as received, as bytes
+def is_from_connekt(raw_body: bytes, signature: str, secret: str) -> bool:
+    expected = "sha256=" + hmac.new(secret.encode(), raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, signature or "")
+```
+  </Tab>
+</Tabs>
+
+<Warning>
+  受信した本文をそのまま使用してください。フレームワークが解析したJSONを再び文字列に変換すると、署名が一致しなくなります。
+</Warning>
+
+署名の対象にヘッダーは含まれません。古いリクエストを拒否する場合は、`X-Connekt-Timestamp`ではなく、本文の`timestamp`を使用してください。
+
+## リクエストに応答する [#answer-the-request]
+
+30秒以内に`2xx`のステータスを返してください。時間のかかる処理は、応答した後に行います。
+
+サーバーに接続できない場合やエラーが返された場合、Connektは1秒後、4秒後、16秒後に最大3回再試行します。`400`、`401`、`403`、`404`、`410`の場合は再試行しません。リダイレクトは失敗として扱われ、リダイレクト先には送信されません。
+
+- **同じイベントが2回届くことがあります。** `X-Connekt-Delivery`のIDを保存し、処理済みのものは無視してください。
+- **イベントの順序は保証されません。** 最新の状態が必要な場合は、APIからレコードを取得してください。
+- **受信できなかったイベントは再送信されません。** 障害が発生した後は、変更されたレコードをAPIから取得してください。
+
+## ZapierとMake [#zapier-and-make]
+
+ZapierとMakeは、ワークスペースのAPIトークンを使って独自のWebhookを作成します。これらはAPIの一覧には表示されず、APIで変更することもできません。[ZapierとMake](/ja/integrations/zapier-and-make)をご覧ください。

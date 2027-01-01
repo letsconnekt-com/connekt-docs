@@ -1,0 +1,76 @@
+---
+title: "Connekt API"
+sidebarTitle: "概要"
+description: "Connekt REST APIを使うと、自社のツールからConnektのワークスペースのデータを取得・更新できます。最初のリクエストは数分で送信できます。"
+---
+
+Connekt APIを使うと、自社のツールからワークスペースのデータを取得・更新できます。候補者、企業、コンタクト、求人、推薦、成約、プロジェクト、メモ、タスクなどを扱えます。JSON形式でデータをやり取りするREST APIです。
+
+<Info>
+  APIを利用するには、**Teamプラン以上**が必要です。[プランの比較](/ja/billing/plans-compared)をご覧ください。
+</Info>
+
+## ベースURL [#base-url]
+
+このリファレンスに記載されているパスは、すべて次のアドレスからの相対パスです。
+
+```text
+https://api.letsconnekt.com/api/public/v1
+```
+
+必ずHTTPSを使用してください。
+
+## 最初のリクエストを送信する [#make-your-first-request]
+
+<Steps>
+  <Step title="APIキーを作成する">
+    Connektで**設定 → API → 自分のキー**に移動し、個人キーを作成します。[認証](/ja/api-reference/authentication)をご覧ください。
+  </Step>
+  <Step title="キーを保存する">
+    コードに直接書き込まないように、環境変数として保存します。
+
+    ```bash
+    export CONNEKT_API_KEY="cnkt_api_..."
+    ```
+  </Step>
+  <Step title="動作を確認する">
+    `GET /me`は、有効なキーであればどのキーでも使用できます。キーがどのユーザーとして動作し、何を実行できるかを確認できます。
+
+    ```bash
+    curl https://api.letsconnekt.com/api/public/v1/me \
+      -H "Authorization: Bearer $CONNEKT_API_KEY"
+    ```
+  </Step>
+</Steps>
+
+## APIでできること [#what-the-api-can-do]
+
+- **ユーザーとして動作します。** 個人キーで実行できるのは、キーの所有者がConnektで実行できる操作だけです。特定の個人に依存しない連携には、[サービスアカウント](/ja/api-reference/service-accounts)を使用してください。
+- **データの取得、作成、更新ができます。** 候補者、企業、求人などのCRMレコードは、APIでは削除できません。Connektの画面で削除してください。
+- **キーごとにアクセス範囲を選べます。** 必要な[スコープ](/ja/api-reference/permissions-and-scopes)だけをキーに付与してください。
+
+## 用途に合った連携方法を選ぶ [#which-connection-should-i-use]
+
+| 目的 | 使用するもの |
+|---|---|
+| 独自の連携、スクリプト、データ同期を開発する | このAPI |
+| コードを書かずに作業を自動化する | [ZapierとMake](/ja/integrations/zapier-and-make) |
+| Claude、ChatGPTなどのAIアプリからデータについて質問する | [AIアプリの連携（MCP）](/ja/integrations/connect-ai-apps-mcp) |
+
+キーはそれぞれ専用です。ある連携用のキーを、別の連携に使用することはできません。
+
+## 次のステップ [#next-steps]
+
+<CardGroup cols={2}>
+  <Card title="認証" icon="key" href="/ja/api-reference/authentication">
+    APIキーの作成、使用、無効化について説明します。
+  </Card>
+  <Card title="権限とスコープ" icon="shield-halved" href="/ja/api-reference/permissions-and-scopes">
+    キーで閲覧・変更できる範囲を説明します。
+  </Card>
+  <Card title="リクエストとエラー" icon="code" href="/ja/api-reference/requests-and-errors">
+    レスポンスの形式、エラーコード、リクエストIDについて説明します。
+  </Card>
+</CardGroup>
+
+すべての仕様は[OpenAPIドキュメント](https://api.letsconnekt.com/api/public/v1/openapi.json)として公開しており、Postmanなどのツールにインポートできます。各エンドポイントの説明は英語で掲載しています。

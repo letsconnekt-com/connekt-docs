@@ -1,4 +1,5 @@
 import type { TranslationExtension } from "fumadocs-core/i18n";
+import { openapiTranslations } from "fumadocs-openapi/i18n";
 import { uiTranslations } from "fumadocs-ui/i18n";
 import { i18n, LANGUAGE_META, type Language } from "./i18n";
 import en from "../../messages/en.json";
@@ -10,7 +11,7 @@ import ja from "../../messages/ja.json";
 
 /**
  * UI strings. Keys follow the Fumadocs format, "Label(context)(more context)"; the English text is the label.
- * `messages/en.json` lists every key (Fumadocs UI's plus ours), `pnpm translate` writes the other catalogs.
+ * `messages/en.json` lists every key (Fumadocs UI's, those the API reference shows, and ours), `pnpm translate` writes the other catalogs.
  */
 type Catalog = Partial<Record<string, string>>;
 
@@ -23,15 +24,16 @@ const catalogs: Record<Language, Catalog> = {
   // ko,
 };
 
-/** Our own keys (everything in en.json that Fumadocs UI doesn't define), registered so they reach the client payload. */
+/** Our own keys (everything in en.json that Fumadocs UI and Fumadocs OpenAPI don't define), registered so they reach the client payload. */
 function docsTranslations(): TranslationExtension<string> {
-  const builtIn = new Set<string>(uiTranslations().keys);
+  const builtIn = new Set<string>([...uiTranslations().keys, ...openapiTranslations().keys]);
   return { keys: Object.keys(en).filter((key) => !builtIn.has(key)) };
 }
 
 export const translations = i18n
   .translations()
   .extend(uiTranslations())
+  .extend(openapiTranslations())
   .extend(docsTranslations())
   .add(Object.fromEntries(Object.entries(catalogs).map(([lang, catalog]) => [lang, { ...catalog, displayName: LANGUAGE_META[lang as Language].endonym }])));
 

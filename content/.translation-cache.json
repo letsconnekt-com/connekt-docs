@@ -1,8 +1,8 @@
 {
   "ja": {
     "billing/plans-compared.mdx": {
-      "source": "a3423190fc1b51c8",
-      "output": "73e7093a59c9d9dd"
+      "source": "3d0caf82b6eb806d",
+      "output": "e38ae399a1c3fedf"
     },
     "account/profile-and-email-signature.mdx": {
       "source": "a8eef1ad4d0ed07c",
@@ -161,8 +161,8 @@
       "output": "1649c9f8f0aaf94b"
     },
     "integrations/zapier-and-make.mdx": {
-      "source": "25398232d452f497",
-      "output": "87b9d263a896727f"
+      "source": "3a30db0b99240691",
+      "output": "d8e731cbe1014050"
     },
     "integrations/notification-preferences.mdx": {
       "source": "ce81156c41304339",
@@ -233,8 +233,8 @@
       "output": "98bf6f8544419c4c"
     },
     "mobile/using-the-mobile-app.mdx": {
-      "source": "76212111a4218783",
-      "output": "3bf05c14ea99651f"
+      "source": "ccb3ad5c6c7f8f09",
+      "output": "462180daa6be6808"
     },
     "outreach/using-the-inbox.mdx": {
       "source": "be337b87f32da401",
@@ -293,8 +293,8 @@
       "output": "f3a3c237c2abd731"
     },
     "tasks/managing-tasks.mdx": {
-      "source": "44b6795077aecfcc",
-      "output": "478208510a1b8ce5"
+      "source": "5c52ba47869c55d4",
+      "output": "cee5d5eb92f8e0d6"
     },
     "team/deactivating-reactivating.mdx": {
       "source": "cfc914e64084d548",
@@ -373,8 +373,8 @@
       "output": "987058729854926b"
     },
     "integrations/connect-ai-apps-mcp.mdx": {
-      "source": "98159fe171998b5e",
-      "output": "6257cadb05837352"
+      "source": "2549cb4790be280c",
+      "output": "8ea601d12964a657"
     },
     "jobs/application-forms.mdx": {
       "source": "6408c9cdf1a67399",
@@ -423,6 +423,42 @@
     "advanced/japan-compliance.mdx": {
       "source": "c154b862699045d5",
       "output": "348ba1aed577d399"
+    },
+    "api-reference/authentication.mdx": {
+      "source": "01ca27c2a239a89b",
+      "output": "73322ec7dc69b5b4"
+    },
+    "api-reference/idempotency.mdx": {
+      "source": "2da12fc910cf0f13",
+      "output": "040f62eb90ae46a4"
+    },
+    "api-reference/index.mdx": {
+      "source": "75170df759064911",
+      "output": "f3214dd690d921db"
+    },
+    "api-reference/pagination.mdx": {
+      "source": "82eedf5006f1a128",
+      "output": "c530d9855864cef1"
+    },
+    "api-reference/permissions-and-scopes.mdx": {
+      "source": "a1e89fd726151056",
+      "output": "e3b3cc3f52917048"
+    },
+    "api-reference/rate-limits.mdx": {
+      "source": "6afed9c90eb4a2ce",
+      "output": "cf2a0d71a9cdc22d"
+    },
+    "api-reference/requests-and-errors.mdx": {
+      "source": "4b4ee76ccb6fb728",
+      "output": "eedd1536777a08d8"
+    },
+    "api-reference/service-accounts.mdx": {
+      "source": "dbb78f87c7e0f431",
+      "output": "ab3c31711f5c403a"
+    },
+    "api-reference/webhooks.mdx": {
+      "source": "f1ab38a09f27afb3",
+      "output": "d3fb0e5510831362"
     }
   }
 }

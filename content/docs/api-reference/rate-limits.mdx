@@ -1,0 +1,47 @@
+---
+title: "Rate limits"
+description: "How many Connekt API requests you can make each minute, and what to do when you reach the limit."
+---
+
+Each person or service account can make **120 requests per minute**. All their keys share that limit, so creating more keys doesn't raise it. To give an integration its own limit, use a [service account](/api-reference/service-accounts).
+
+## Check how much is left
+
+Every authenticated response has these headers:
+
+| Header | What it tells you |
+|---|---|
+| `RateLimit-Limit` | Requests allowed in the current minute |
+| `RateLimit-Remaining` | Requests you have left |
+| `RateLimit-Reset` | Seconds until the limit resets |
+
+## Limits on AI features
+
+Some AI features have a second limit for each person, shared with the app. Creating more keys doesn't raise it.
+
+| Feature | Limit |
+|---|---|
+| AI search and search by meaning | 100 requests every 15 minutes |
+| Matching candidates and jobs | 40 runs every 15 minutes |
+
+## When you reach the limit
+
+Further requests get status `429` with the code `rate_limited`. The `Retry-After` header says how many seconds to wait.
+
+```js
+async function request(url, options, attempts = 3) {
+  const response = await fetch(url, options);
+  if (response.status !== 429 || attempts <= 1) return response;
+
+  const seconds = Number(response.headers.get("Retry-After") ?? 1);
+  await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+  return request(url, options, attempts - 1);
+}
+```
+
+## Stay under the limit
+
+- Ask for up to 100 records per page. See [Pagination](/api-reference/pagination).
+- Use [webhooks](/api-reference/webhooks) to hear about changes instead of checking for them.
+- Spread large imports over time.
+- Keep reference data, such as custom fields, instead of reading it before every request.

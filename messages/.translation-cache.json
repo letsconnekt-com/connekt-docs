@@ -460,10 +460,6 @@
       "hash": "f8416d793a642faa",
       "text": "言語を選択"
     },
-    "Choose a language(language switcher)(aria-label)": {
-      "hash": "f8416d793a642faa",
-      "text": "言語を選択"
-    },
     "Close Banner(banner)(aria-label)": {
       "hash": "171f7f76bd02de06",
       "text": "バナーを閉じる"
@@ -479,6 +475,382 @@
     "meta:meta.json#---Calendar---": {
       "hash": "d5d0a30b517e3bea",
       "text": "カレンダー"
+    },
+    "Help Centre(sidebar tab)": {
+      "hash": "1771af9d4cc49b52",
+      "text": "ヘルプセンター"
+    },
+    "Guides for using Connekt(sidebar tab)": {
+      "hash": "75ae90c92c7e73c2",
+      "text": "Connektの使い方ガイド"
+    },
+    "Account(API reference group)": {
+      "hash": "7e1b0d5641f2640c",
+      "text": "アカウント"
+    },
+    "Candidates(API reference group)": {
+      "hash": "fdc9c0f69d6aa8ea",
+      "text": "候補者"
+    },
+    "Companies(API reference group)": {
+      "hash": "4923413b40d7212d",
+      "text": "企業"
+    },
+    "Contacts(API reference group)": {
+      "hash": "b450645debe2cf0a",
+      "text": "コンタクト"
+    },
+    "Jobs(API reference group)": {
+      "hash": "2f17a0f8d518e491",
+      "text": "求人"
+    },
+    "Submissions(API reference group)": {
+      "hash": "541db6ca80b322ad",
+      "text": "推薦"
+    },
+    "Placements(API reference group)": {
+      "hash": "af9851e88266de83",
+      "text": "成約"
+    },
+    "Projects(API reference group)": {
+      "hash": "04e2a9728af75840",
+      "text": "プロジェクト"
+    },
+    "Notes(API reference group)": {
+      "hash": "8a7525b1492fb848",
+      "text": "メモ"
+    },
+    "Tasks(API reference group)": {
+      "hash": "b3a60e61a5233d05",
+      "text": "タスク"
+    },
+    "Activities(API reference group)": {
+      "hash": "4d0076e6b4c71059",
+      "text": "活動履歴"
+    },
+    "Calendar(API reference group)": {
+      "hash": "d5d0a30b517e3bea",
+      "text": "カレンダー"
+    },
+    "Meetings(API reference group)": {
+      "hash": "bca705b63a3cf585",
+      "text": "ミーティング"
+    },
+    "Documents(API reference group)": {
+      "hash": "b4e929d8bcfe0418",
+      "text": "書類"
+    },
+    "Invoices(API reference group)": {
+      "hash": "b80355750958f901",
+      "text": "請求書"
+    },
+    "Outreach(API reference group)": {
+      "hash": "a5803fdf10e57e66",
+      "text": "アウトリーチ"
+    },
+    "Search(API reference group)": {
+      "hash": "49c266baaaa70981",
+      "text": "検索"
+    },
+    "Agents(API reference group)": {
+      "hash": "279b44d2ab4b40c0",
+      "text": "エージェント"
+    },
+    "Analytics(API reference group)": {
+      "hash": "94c116ee118a7299",
+      "text": "分析"
+    },
+    "Webhooks(API reference group)": {
+      "hash": "45808d75bf8911fa",
+      "text": "Webhook"
+    },
+    "Users(API reference group)": {
+      "hash": "6b0cc904d081a8c1",
+      "text": "ユーザー"
+    },
+    "Metadata(API reference group)": {
+      "hash": "9eddf573cb509f1f",
+      "text": "ステータスと項目"
+    },
+    "Authorization(operation page)": {
+      "hash": "ca5839e38a15433e",
+      "text": "認証"
+    },
+    "Callbacks(operation page)": {
+      "hash": "55cac01855a1896c",
+      "text": "コールバック"
+    },
+    "Close(operation page)": {
+      "hash": "7d9eb7acb13e2462",
+      "text": "閉じる"
+    },
+    "Code language(operation page)": {
+      "hash": "fe5f475f0ceee6d9",
+      "text": "コードの言語"
+    },
+    "Cookie Parameters(operation page)": {
+      "hash": "2314c4c25936dd59",
+      "text": "Cookieパラメーター"
+    },
+    "Default(operation page)": {
+      "hash": "21b111cbfe6e8fca",
+      "text": "デフォルト"
+    },
+    "Deprecated(operation page)": {
+      "hash": "6b2e8f83dd8e811e",
+      "text": "非推奨"
+    },
+    "Empty(operation page)": {
+      "hash": "c6c094bc0054f9cb",
+      "text": "空"
+    },
+    "Example Request(operation page)": {
+      "hash": "5059645a092e45d8",
+      "text": "リクエスト例"
+    },
+    "Example Requests(operation page)": {
+      "hash": "dd4d215e3d114688",
+      "text": "リクエスト例"
+    },
+    "Example Response(operation page)": {
+      "hash": "d708bbd482ecc136",
+      "text": "レスポンス例"
+    },
+    "Example request(operation page)": {
+      "hash": "ba15af9e002393bc",
+      "text": "リクエスト例"
+    },
+    "Example {key}(operation page)": {
+      "hash": "3f4d75b6f723c2f3",
+      "text": "例 {key}"
+    },
+    "Example(operation page)": {
+      "hash": "d029f87e3d80f8fd",
+      "text": "例"
+    },
+    "Header Parameters(operation page)": {
+      "hash": "b7110e054cc9c27f",
+      "text": "ヘッダーパラメーター"
+    },
+    "Media type(operation page)": {
+      "hash": "080d69147e5e9d09",
+      "text": "メディアタイプ"
+    },
+    "Path Parameters(operation page)": {
+      "hash": "52393d8fca1fcc4c",
+      "text": "パスパラメーター"
+    },
+    "Query Parameters(operation page)": {
+      "hash": "2867b24f4cdc9915",
+      "text": "クエリパラメーター"
+    },
+    "Request Body(operation page)": {
+      "hash": "ff5c0686b262228b",
+      "text": "リクエスト本文"
+    },
+    "Response Body(operation page)": {
+      "hash": "a0c337f9f992a98b",
+      "text": "レスポンス本文"
+    },
+    "Response status(operation page)": {
+      "hash": "1d018994c5d29819",
+      "text": "レスポンスのステータス"
+    },
+    "Schema(operation page)": {
+      "hash": "07b091a3fdc4e4c0",
+      "text": "スキーマ"
+    },
+    "Security scheme(operation page)": {
+      "hash": "f5f83c6854f4c1e5",
+      "text": "認証方式"
+    },
+    "Authorization(security scheme)": {
+      "hash": "ca5839e38a15433e",
+      "text": "Authorization"
+    },
+    "Basic <token>(security scheme)": {
+      "hash": "02a0c9e0c3fbd133",
+      "text": "Basic <token>"
+    },
+    "Bearer <token>(security scheme)": {
+      "hash": "316180d77157a5d7",
+      "text": "Bearer <token>"
+    },
+    "Client certificate(security scheme)": {
+      "hash": "88022741d37bc474",
+      "text": "クライアント証明書"
+    },
+    "Deprecated(security scheme)": {
+      "hash": "6b2e8f83dd8e811e",
+      "text": "非推奨"
+    },
+    "OpenID Connect(security scheme)": {
+      "hash": "50a8a027ce52903c",
+      "text": "OpenID Connect"
+    },
+    "Scope(security scheme)": {
+      "hash": "b073f6c68ef87211",
+      "text": "スコープ"
+    },
+    "Close(image zoom)(aria-label)": {
+      "hash": "7d9eb7acb13e2462",
+      "text": "閉じる"
+    },
+    "Image Thumbnails(image zoom)(aria-label)": {
+      "hash": "ca7b3da14cb17a0c",
+      "text": "画像のサムネイル"
+    },
+    "Image Viewer(image zoom)(aria-label)": {
+      "hash": "0944ad38232eab9a",
+      "text": "画像ビューアー"
+    },
+    "Images(image zoom)(aria-label)": {
+      "hash": "be7e2f20129365c2",
+      "text": "画像"
+    },
+    "Language(language switcher)": {
+      "hash": "a4fe65264ef7dbb3",
+      "text": "言語"
+    },
+    "Options(aria-label)": {
+      "hash": "d0db8b5e364b6989",
+      "text": "オプション"
+    },
+    "Search failed(search dialog)": {
+      "hash": "01ee45e5e1895f77",
+      "text": "検索できませんでした"
+    },
+    "Search failed, showing results for {query}(search dialog)": {
+      "hash": "151c97aa97ee2d36",
+      "text": "検索できませんでした。「{query}」の結果を表示しています"
+    },
+    "Skip to Content(skip link)": {
+      "hash": "9b704adadb804096",
+      "text": "本文へスキップ"
+    },
+    "Theme(site menu)": {
+      "hash": "efb52e7172b77731",
+      "text": "テーマ"
+    },
+    "Zoom In(image zoom)(aria-label)": {
+      "hash": "5a982cf9dc11b4ec",
+      "text": "拡大"
+    },
+    "Zoom Out(image zoom)(aria-label)": {
+      "hash": "24649ee0c7a92fd8",
+      "text": "縮小"
+    },
+    "carousel(image zoom)(aria-roledescription)": {
+      "hash": "7565e4480e567f25",
+      "text": "カルーセル"
+    },
+    "slide(image zoom)(aria-roledescription)": {
+      "hash": "b8a7e24e95497806",
+      "text": "スライド"
+    },
+    "{index} of {total}(image zoom)": {
+      "hash": "790f5dfff0cec7ee",
+      "text": "{total}枚中{index}枚目"
+    },
+    "meta:api-reference/meta.json#title": {
+      "hash": "0b40234a6136f15d",
+      "text": "APIリファレンス"
+    },
+    "meta:api-reference/meta.json#description": {
+      "hash": "61002d38769c7c29",
+      "text": "Connekt APIを使った開発"
+    },
+    "meta:api-reference/meta.json#---Get started---": {
+      "hash": "61e8d44ad423a4a0",
+      "text": "はじめに"
+    },
+    "meta:api-reference/meta.json#---Using the API---": {
+      "hash": "b3b167ea2b54c838",
+      "text": "APIの使い方"
+    },
+    "meta:api-reference/meta.json#---Endpoints---": {
+      "hash": "fce7fec2a58c8b49",
+      "text": "エンドポイント"
+    },
+    "Copied Link(schema UI)(aria-label)": {
+      "hash": "b9173920bbf8773b",
+      "text": "リンクをコピーしました"
+    },
+    "Copy Link(schema UI)(aria-label)": {
+      "hash": "724e78a3254c899d",
+      "text": "リンクをコピー"
+    },
+    "Default(schema UI)": {
+      "hash": "21b111cbfe6e8fca",
+      "text": "デフォルト"
+    },
+    "Deprecated(schema UI)": {
+      "hash": "6b2e8f83dd8e811e",
+      "text": "非推奨"
+    },
+    "Example(schema UI)": {
+      "hash": "d029f87e3d80f8fd",
+      "text": "例"
+    },
+    "Filter Properties(schema UI)": {
+      "hash": "7b4947287420542b",
+      "text": "項目を絞り込む"
+    },
+    "Format(schema UI)": {
+      "hash": "2f343666aaa88c44",
+      "text": "形式"
+    },
+    "Items(schema UI)": {
+      "hash": "fb8e7a1a3cb7b25d",
+      "text": "要素"
+    },
+    "Length(schema UI)": {
+      "hash": "adc95605a1b30c73",
+      "text": "長さ"
+    },
+    "Match(schema UI)": {
+      "hash": "03c0e806becb1425",
+      "text": "パターン"
+    },
+    "Multiple Of(schema UI)": {
+      "hash": "38c2f6c83a1fa864",
+      "text": "倍数"
+    },
+    "No property matching(schema UI)": {
+      "hash": "31bb9a6c5e52fa97",
+      "text": "一致する項目はありません"
+    },
+    "Properties(schema UI)": {
+      "hash": "ae43692b2a310b8e",
+      "text": "プロパティ"
+    },
+    "Range(schema UI)": {
+      "hash": "5de74a81b192304c",
+      "text": "範囲"
+    },
+    "Schema variant(schema UI)": {
+      "hash": "36400f61d76ce99f",
+      "text": "スキーマの種類"
+    },
+    "Show Path(schema UI)(aria-label)": {
+      "hash": "9884d34343dc04d1",
+      "text": "パスを表示"
+    },
+    "Show less(schema UI)": {
+      "hash": "94ea9b1d33a02975",
+      "text": "表示を減らす"
+    },
+    "Show {count} more(schema UI)": {
+      "hash": "e372f20a52883cff",
+      "text": "さらに{count}件を表示"
+    },
+    "Use the {name} type in TypeScript.(TypeScript definitions)": {
+      "hash": "7b6ff0ef53c54fbe",
+      "text": "TypeScriptで{name}型を使用します。"
+    },
+    "Value in(schema UI)": {
+      "hash": "0cda7bb1617ba49d",
+      "text": "指定できる値"
     }
   }
 }

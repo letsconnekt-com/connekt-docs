@@ -1,0 +1,47 @@
+---
+title: "レート制限"
+description: "1分間に送信できるConnekt APIのリクエスト数と、上限に達した場合の対処方法を説明します。"
+---
+
+ユーザーまたはサービスアカウントごとに送信できるのは、**1分間に120リクエスト**までです。上限はその人のすべてのキーで共有されるため、キーを増やしても上限は上がりません。連携ごとに上限を分けるには、[サービスアカウント](/ja/api-reference/service-accounts)を使用してください。
+
+## 残りのリクエスト数を確認する [#check-how-much-is-left]
+
+認証されたリクエストのレスポンスには、次のヘッダーが含まれます。
+
+| ヘッダー | 内容 |
+|---|---|
+| `RateLimit-Limit` | 現在の1分間に送信できるリクエスト数 |
+| `RateLimit-Remaining` | 残りのリクエスト数 |
+| `RateLimit-Reset` | 上限がリセットされるまでの秒数 |
+
+## AI機能の制限 [#limits-on-ai-features]
+
+一部のAI機能には、ユーザーごとの制限もあります。この制限はアプリと共通で、キーを増やしても上限は上がりません。
+
+| 機能 | 上限 |
+|---|---|
+| AI検索と意味による検索 | 15分間に100リクエスト |
+| 候補者と求人のマッチング | 15分間に40回 |
+
+## 上限に達した場合 [#when-you-reach-the-limit]
+
+上限を超えたリクエストには、ステータス`429`とコード`rate_limited`が返されます。`Retry-After`ヘッダーで、待機する秒数を確認できます。
+
+```js
+async function request(url, options, attempts = 3) {
+  const response = await fetch(url, options);
+  if (response.status !== 429 || attempts <= 1) return response;
+
+  const seconds = Number(response.headers.get("Retry-After") ?? 1);
+  await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+  return request(url, options, attempts - 1);
+}
+```
+
+## 上限を超えないようにする [#stay-under-the-limit]
+
+- 1ページあたり最大100件のレコードを取得します。[ページネーション](/ja/api-reference/pagination)をご覧ください。
+- 変更を定期的に確認する代わりに、[Webhook](/ja/api-reference/webhooks)で通知を受け取ります。
+- 大量のデータを取り込む場合は、時間を分散させます。
+- カスタムフィールドなどの参照データは、リクエストのたびに取得せず、保存して再利用します。

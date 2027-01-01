@@ -1,0 +1,20 @@
+{
+  "title": "APIリファレンス",
+  "description": "Connekt APIを使った開発",
+  "root": true,
+  "pages": [
+    "---はじめに---",
+    "index",
+    "authentication",
+    "permissions-and-scopes",
+    "service-accounts",
+    "---APIの使い方---",
+    "requests-and-errors",
+    "pagination",
+    "rate-limits",
+    "idempotency",
+    "webhooks",
+    "---エンドポイント---",
+    "...(endpoints)"
+  ]
+}

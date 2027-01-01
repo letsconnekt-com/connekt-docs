@@ -1,0 +1,20 @@
+{
+  "title": "API Reference",
+  "description": "Build with the Connekt API",
+  "root": true,
+  "pages": [
+    "---Get started---",
+    "index",
+    "authentication",
+    "permissions-and-scopes",
+    "service-accounts",
+    "---Using the API---",
+    "requests-and-errors",
+    "pagination",
+    "rate-limits",
+    "idempotency",
+    "webhooks",
+    "---Endpoints---",
+    "...(endpoints)"
+  ]
+}

@@ -4,7 +4,7 @@ sidebarTitle: "Connect AI apps (MCP)"
 description: "Connect Claude, ChatGPT, Gemini, Cursor and other AI apps to your Connekt data with MCP. Approve the connection, manage connected apps and create personal keys."
 ---
 
-MCP (Model Context Protocol) lets AI apps such as Claude, ChatGPT and Cursor look things up in Connekt while you chat with them. For example, you can ask Claude "Which of our open jobs have no submissions yet?" or "Summarise the notes on Jane Tan" and it answers from your Connekt data.
+MCP (Model Context Protocol) lets AI apps such as Claude, ChatGPT and Cursor work with Connekt while you chat with them. For example, you can ask Claude "Which of our open jobs have no submissions yet?" or "Summarise the notes on Jane Tan" and it answers from your Connekt data. If you allow it, the app can also add notes, create tasks and update records for you.
 
 <Info>
   Connecting AI apps needs the **Team or Business plan**. Anyone in the workspace can connect their own apps. See [Plans compared](/billing/plans-compared).
@@ -12,11 +12,11 @@ MCP (Model Context Protocol) lets AI apps such as Claude, ChatGPT and Cursor loo
 
 ## What a connected app can do
 
-- **It's read-only.** A connected app can look up records such as candidates, jobs, placements, meetings and notes, but it can't change anything in Connekt.
-- **It acts as you.** The app sees only what your role allows. If your role can only see your own contacts or your assigned jobs, so can the app.
+- **You choose what it can change.** Every connected app can look up records. It can only add or change things if you allow it. See [Choose what an app can do](#choose-what-an-app-can-do).
+- **It acts as you.** The app can only see and change what your role allows. If your role can only see your own contacts or your assigned jobs, so can the app.
 - **It's personal.** Each person connects their own apps. Your connections don't give anyone else access.
 
-A connected app can:
+Every connected app can look things up:
 
 | It can | For example |
 |---|---|
@@ -36,6 +36,22 @@ A connected app can:
 | Look up projects and the candidates in them | "Who is on the shortlist for the CFO search project?" |
 | Find matching candidates for a job, or jobs for a candidate | "Which of our candidates fit this job?" |
 | Check invoices, if you have permission to see them | "Which invoices are overdue?" |
+
+## Choose what an app can do
+
+You choose this when you approve an app or create a personal key.
+
+| Access | What the app can do |
+|---|---|
+| **View your records** | Look up candidates, jobs, companies, contacts, notes and reports. Always on. |
+| **Add notes, tasks and meetings** | Add notes, create and update tasks, log calls, and add or change events in your calendar |
+| **Update your pipeline** | Submit candidates, change submission, job and placement statuses, create projects and add candidates to them, and rank matches for a job |
+| **Create and edit records** | Create candidates, contacts, companies and jobs, and change their details. It can never delete them. |
+| **Search outside Connekt** | Search the web for people, companies and jobs that aren't in your records yet, and save the people you pick. This uses your workspace's credits. |
+
+<Tip>
+  Turn on only what you need. You can give a connected app more access later.
+</Tip>
 
 ## Open the MCP settings
 
@@ -144,8 +160,7 @@ Under **Connect an app**, pick your AI app to see its steps. Click **more** to s
 When an app signs in with your Connekt account, Connekt opens a page titled **Connect *app name* to Connekt**. It shows:
 
 - The account you're signed in as
-- That the app can view your Connekt records (candidates, jobs, companies, contacts, notes and reports) as you, limited to what your role allows
-- That the app can't change anything in Connekt
+- **What *app name* can do**, where you choose its access. It acts as you, so it can never do more than your role allows. See [Choose what an app can do](#choose-what-an-app-can-do).
 
 Click **Approve** to connect the app, or **Deny** to refuse. Connekt then sends you back to the app.
 
@@ -157,7 +172,9 @@ If you're not signed in to Connekt, you're asked to sign in first. If your accou
 
 ## Manage connected apps
 
-**Connected apps** lists the apps you've approved, with the date you connected each one. Each app acts as you and can only see what your role allows.
+**Connected apps** lists the apps you've approved, with what each one can do and the date you connected it. Each app acts as you, within what your role allows.
+
+To change what an app can do, click **Edit access** next to it, choose its access, then click **Save access**.
 
 To disconnect an app:
 
@@ -168,7 +185,7 @@ The app loses access straight away. It can ask to connect again later, and you'd
 
 ## Personal keys
 
-Personal keys are for apps that can't sign in with your Connekt account. Each key acts as you and can only see what your role allows.
+Personal keys are for apps that can't sign in with your Connekt account. Each key acts as you, within what your role allows.
 
 ### Create a key
 
@@ -182,6 +199,9 @@ Personal keys are for apps that can't sign in with your Connekt account. Each ke
   <Step title="Choose when it expires">
     Under **Expires after**, pick **30 days**, **90 days**, **180 days** or **365 days**. The default is 90 days.
   </Step>
+  <Step title="Choose what it can do">
+    Under **What this key can do**, choose the access the app needs. You can't change this later.
+  </Step>
   <Step title="Copy the key">
     Click **Create key**. Connekt shows the key in **Copy your new key**. Click **Copy key** and store it somewhere safe, then click **Done**.
   </Step>
@@ -192,6 +212,10 @@ Personal keys are for apps that can't sign in with your Connekt account. Each ke
 </Warning>
 
 You can have up to 10 active keys at a time.
+
+<Note>
+  Keys that Connekt creates for you under **Connect an app** are read-only. If the app should also make changes, create its key under **Personal keys** instead.
+</Note>
 
 ### Check and revoke keys
 
@@ -220,9 +244,11 @@ The key stops working straight away. Any app using it needs a new key.
   <Accordion title="The app stopped working">
     The key may have expired or been revoked, or the app's access was revoked. Check **Connected apps** and **Personal keys** on **Settings → MCP**, then reconnect the app or create a new key.
   </Accordion>
-  <Accordion title="The app asked me to change a record">
-    Connected apps are read-only. Make changes in Connekt itself.
+  <Accordion title="The app can't make a change">
+    Check what the app is allowed to do. For an app you signed in to, click **Edit access** under **Connected apps**. For an app that uses a key, create a new key with the access it needs. The app also can't do anything your role doesn't allow, and it can't delete records.
   </Accordion>
 </AccordionGroup>
+
+To build your own integration instead, see the [Connekt API](/api-reference).
 
 Need more help? See [Getting help](/getting-started/getting-help).

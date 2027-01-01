@@ -1,0 +1,84 @@
+---
+title: "リクエストとエラー"
+description: "Connekt APIのリクエストとレスポンスの形式、共通のエラーコード、リクエストIDの使い方を説明します。"
+---
+
+## リクエスト [#requests]
+
+- JSONの本文は`Content-Type: application/json`を指定して送信します。
+- フィールド名には`camelCase`を使用します。
+- IDはUUIDです。
+- 日時は`2026-01-31T09:00:00Z`のようなISO 8601形式です。日付を扱うフィールドでは`2026-01-31`も使用できます。
+- エンドポイントで定義されていないフィールドを含む本文は拒否されるため、入力ミスにすぐ気付けます。
+- レコードを更新するときは、変更するフィールドだけを送信します。1つ以上のフィールドが必要です。
+
+## レスポンス [#responses]
+
+成功したレスポンスには`data`フィールドがあります。1件のレコードの場合はオブジェクト、一覧の場合は配列です。件数の多い一覧には[`pagination`](/ja/api-reference/pagination)も含まれます。
+
+```json
+{
+  "data": {
+    "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+    "name": "Acme Corp"
+  }
+}
+```
+
+レスポンスには、今後新しいフィールドが追加されることがあります。認識できないフィールドは無視してください。
+
+## エラー [#errors]
+
+失敗したリクエストには、`data`の代わりに`error`フィールドがあります。
+
+```json
+{
+  "error": {
+    "code": "validation_error",
+    "message": "The request is not valid.",
+    "requestId": "req_5f2c1a9e8b7d4c3f9a0e6d1b2c3d4e5f",
+    "issues": [
+      {
+        "location": "body",
+        "field": "email",
+        "message": "Invalid email address"
+      }
+    ]
+  }
+}
+```
+
+- `code`は変わりません。コード内の判定にはこの値を使用してください。
+- `message`は人が読むための説明です。文言は変わることがあります。
+- `issues`には入力内容の問題点が1件ずつ含まれます。`location`は`path`、`query`、`body`のいずれかです。入力エラーの場合にのみ含まれます。
+
+### エラーコード [#error-codes]
+
+| ステータス | コード | 意味 |
+|---|---|---|
+| 400 | `validation_error` | フィールドが不足しているか、値が正しくありません。`issues`を確認してください。 |
+| 400 | `bad_request` | その他のルールに違反しています。`message`を確認してください。 |
+| 401 | `missing_api_key`, `invalid_api_key` | [認証](/ja/api-reference/authentication#authentication-errors)をご覧ください。 |
+| 402 | `subscription_inactive` | ワークスペースの無料トライアルまたはサブスクリプションが終了しています。 |
+| 403 | `insufficient_scope`, `permission_denied`, `feature_not_available` | [権限とスコープ](/ja/api-reference/permissions-and-scopes#permission-errors)をご覧ください。 |
+| 403 | `personal_keys_disabled` | 管理者が個人APIキーをオフにしています。 |
+| 404 | `not_found` | レコードが存在しないか、開く権限がありません。 |
+| 404 | `endpoint_not_found` | パスまたはメソッドが正しくありません。 |
+| 409 | `conflict` | 重複など、既存のデータと競合しています。 |
+| 409 | `idempotency_in_progress`, `idempotency_key_reused` | [冪等性](/ja/api-reference/idempotency)をご覧ください。 |
+| 413 | `payload_too_large` | 本文のサイズが大きすぎます。 |
+| 422 | `unprocessable` | リクエストの形式は正しいものの、処理できません。 |
+| 429 | `rate_limited` | リクエストが多すぎます。[レート制限](/ja/api-reference/rate-limits)をご覧ください。 |
+| 500以上 | `internal_error` | Connekt側で問題が発生しました。 |
+
+エンドポイントによっては、`JOB_CLOSED`のような、より具体的なコードを返す場合があります。認識できないコードの場合は、ステータスで判断してください。
+
+## 再試行する場合 [#when-to-retry]
+
+`429`、`500`以上のエラー、ネットワークエラーの場合は、間隔を徐々に延ばしながら再試行してください。レスポンスに`Retry-After`ヘッダーがある場合は、その秒数だけ待ちます。`POST`を再試行するときは、レコードが重複して作成されないように[冪等キー](/ja/api-reference/idempotency)を送信してください。
+
+その他の`4xx`エラーは、リクエストを変更せずに再試行しないでください。
+
+## リクエストID [#request-ids]
+
+すべてのレスポンスに`X-Request-Id`ヘッダーがあります。エラーの場合は、同じ値が`requestId`にも含まれます。ログに記録し、[サポートへの問い合わせ](/ja/getting-started/getting-help)の際にお知らせください。
