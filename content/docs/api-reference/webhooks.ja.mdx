@@ -110,8 +110,6 @@ def is_from_connekt(raw_body: bytes, signature: str, secret: str) -> bool:
 
 署名の対象にヘッダーは含まれません。古いリクエストを拒否する場合は、`X-Connekt-Timestamp`ではなく、本文の`timestamp`を使用してください。
 
-[SDK](/ja/api-reference/sdks)には、この確認を行う関数が含まれています。
-
 ## リクエストに応答する [#answer-the-request]
 
 30秒以内に`2xx`のステータスを返してください。時間のかかる処理は、応答した後に行います。

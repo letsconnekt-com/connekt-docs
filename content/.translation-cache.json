@@ -433,36 +433,32 @@
       "output": "040f62eb90ae46a4"
     },
     "api-reference/index.mdx": {
-      "source": "c4e20057cbecfc5b",
-      "output": "d9446e5d69248550"
+      "source": "75170df759064911",
+      "output": "f3214dd690d921db"
     },
     "api-reference/pagination.mdx": {
       "source": "82eedf5006f1a128",
       "output": "c530d9855864cef1"
     },
     "api-reference/permissions-and-scopes.mdx": {
-      "source": "0ae29975e5af3d8e",
-      "output": "2647612e4d6f4768"
+      "source": "a1e89fd726151056",
+      "output": "e3b3cc3f52917048"
     },
     "api-reference/rate-limits.mdx": {
-      "source": "dba3439c14372ba9",
-      "output": "3ccd48bb5b3f83b1"
+      "source": "6afed9c90eb4a2ce",
+      "output": "cf2a0d71a9cdc22d"
     },
     "api-reference/requests-and-errors.mdx": {
-      "source": "28f25d1335ad9486",
-      "output": "220675cc6c69096f"
-    },
-    "api-reference/sdks.mdx": {
-      "source": "654091865cf7e20b",
-      "output": "bc2b352a13890a4f"
+      "source": "4b4ee76ccb6fb728",
+      "output": "eedd1536777a08d8"
     },
     "api-reference/service-accounts.mdx": {
       "source": "dbb78f87c7e0f431",
       "output": "ab3c31711f5c403a"
     },
     "api-reference/webhooks.mdx": {
-      "source": "ff1149187b5cfa97",
-      "output": "c87d92e1cb17bdf1"
+      "source": "f1ab38a09f27afb3",
+      "output": "d3fb0e5510831362"
     }
   }
 }

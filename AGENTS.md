@@ -67,7 +67,7 @@ Match the labels in the Connekt app exactly:
 - Pages about recording meetings (web Notetaker and mobile) must include the recording-consent warning.
 - Security claims: only what the marketing site states (2FA, role permissions, audit log, screenshot blocking on mobile, encryption in transit and at rest, daily backups). No SOC 2, GDPR or ISO claims.
 - Don't document staff-only admin tools, internal organisation-only fields, Connekt's own env vars or how Connekt is built.
-- The API reference is the one developer-facing section. It may cover endpoints, scopes, error codes, headers, webhooks, SDKs and code samples. Keep all other pages free of them, and link to `/api-reference` instead.
+- The API reference is the one developer-facing section. It may cover endpoints, scopes, error codes, headers, webhooks and code samples. It leaves out the SDKs until they are published, and the groups in `HIDDEN_TAGS` (`scripts/openapi-sync.mjs`). Keep all other pages free of them, and link to `/api-reference` instead.
 - The API can't delete CRM records. Tasks are visible only to the people on them, and notes to everyone in the workspace. Say so wherever it matters.
 
 <!-- BEGIN:nextjs-agent-rules -->

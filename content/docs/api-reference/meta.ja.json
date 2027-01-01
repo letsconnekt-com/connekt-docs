@@ -8,7 +8,6 @@
     "authentication",
     "permissions-and-scopes",
     "service-accounts",
-    "sdks",
     "---APIの使い方---",
     "requests-and-errors",
     "pagination",

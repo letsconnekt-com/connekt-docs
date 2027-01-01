@@ -110,8 +110,6 @@ def is_from_connekt(raw_body: bytes, signature: str, secret: str) -> bool:
 
 The signature doesn't cover the headers. If you want to refuse old requests, use the `timestamp` in the body, not `X-Connekt-Timestamp`.
 
-The [SDKs](/api-reference/sdks) include a function that does this check for you.
-
 ## Answer the request
 
 Return any `2xx` status within 30 seconds. Do slow work afterwards, not before you answer.
